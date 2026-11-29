@@ -386,7 +386,19 @@ def utm(url, medium, campaign='jara_beta', content=''):
     out = base + ('&' if '?' in base else '?') + q
     return out + ('#' + frag if frag else '')
 
-def shell(r, title, desc, body, path, current='', image=None):
+
+def FOOT_FLAT(r):
+    return f'''<nav class="footer-links" aria-label="Footer"><a href="{r}ingredients/">All ingredients</a><a href="{r}plans/">Hair plans</a><a href="{r}products/">Products</a><a href="{r}properties/">By property</a><a href="{r}groups/">Ingredient families</a><a href="{r}label-decoder/">Full label breakdown</a><a href="{r}label-decoder/#compare">Compare labels</a><a href="{r}label-check/">Parabens &amp; phthalates</a><a href="{r}about/">How we write</a><a href="{r}about/#affiliate">Affiliate disclosure</a><a href="{utm('https://thegoodcoil.com', 'footer', 'ecosystem')}">The Good Coil</a><a href="{utm('https://itsjara.com', 'footer')}">JARA hair journal</a></nav>'''
+
+def FOOT_COLS(r):
+    L = lambda h, t: f'<a href="{r}{h}">{t}</a>'
+    return f'''<nav class="footer-links footer-cols" aria-label="Footer">
+    <div><h3>Browse</h3>{L('ingredients/','All ingredients')}{L('plans/','Hair plans')}{L('products/','Products')}{L('properties/','By property')}{L('groups/','Ingredient families')}</div>
+    <div><h3>Check a label</h3>{L('label-decoder/','Full label breakdown')}{L('label-decoder/#compare','Compare labels')}{L('label-check/','Parabens &amp; phthalates')}</div>
+    <div><h3>About</h3>{L('about/','How we write')}{L('about/#affiliate','Affiliate disclosure')}<a href="{utm('https://thegoodcoil.com', 'footer', 'ecosystem')}">The Good Coil</a><a href="{utm('https://itsjara.com', 'footer')}">JARA hair journal</a></div>
+  </nav>'''
+
+def shell(r, title, desc, body, path, current='', image=None, cols=False):
     """r = relative path to the site root, e.g. '../'."""
     cur = lambda k: ' aria-current="page"' if current == k else ''
     return f'''<!DOCTYPE html>
@@ -424,7 +436,7 @@ def shell(r, title, desc, body, path, current='', image=None):
 <footer class="site-footer">
   <form class="foot-search" action="{r}ingredients/" method="get" role="search"><label for="fq">Look up an ingredient</label><input id="fq" name="q" type="search" placeholder="Try glycerin, BTAC or shea" autocomplete="off"><button type="submit">Search</button></form>
   <div><a href="{r}" class="wordmark"><span class="brand-symbol" aria-hidden="true">◎</span> the<span class="brand-amp">good</span>coil</a><p>Good knowledge. Happy hair.<br>A journey that's yours.</p></div>
-  <nav class="footer-links" aria-label="Footer"><a href="{r}ingredients/">All ingredients</a><a href="{r}plans/">Hair plans</a><a href="{r}products/">Products</a><a href="{r}properties/">By property</a><a href="{r}groups/">Ingredient families</a><a href="{r}label-decoder/">Full label breakdown</a><a href="{r}label-decoder/#compare">Compare labels</a><a href="{r}label-check/">Parabens &amp; phthalates</a><a href="{r}about/">How we write</a><a href="{r}about/#affiliate">Affiliate disclosure</a><a href="{utm('https://thegoodcoil.com', 'footer', 'ecosystem')}">The Good Coil</a><a href="{utm('https://itsjara.com', 'footer')}">JARA hair journal</a></nav>
+  {FOOT_COLS(r) if cols else FOOT_FLAT(r)}
   <div class="footer-bottom"><span>© {datetime.date.today().year} The Good Coil</span><span>Descriptions, not verdicts: every head of hair is different.</span><span>Educational guidance, not medical advice.</span></div>
 </footer>
 <script src="{r}assets/tips.js" data-root="{r}" defer></script>
@@ -801,6 +813,8 @@ def main():
     import home
     home.build()                                            # the homepage at /
     home.build(out='previous-home/', root='../', quiet=False)  # the first one, noindex
+    import home_brief
+    home_brief.build()                                      # DRAFT homepage from the brief at /home-draft/ (noindex)
     import home_test
     home_test.build(out='home-test/', root='../', test=True)   # the standalone quiet page
     import test_program  # TEST layout at /test-program/
