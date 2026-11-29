@@ -11,6 +11,22 @@ EXAMPLE_SLUG = 'seht-all-purpose-conditioner'
 PICKS = ['Glycerin', 'Panthenol', 'Cetearyl Alcohol', 'Ceramide NP', 'Avocado Oil']
 
 
+def quiz_band(R):
+    return f'''<section class="hb-quiz" aria-label="Hair quiz"><div class="hb-quiz-in">
+  <div><h2>Not sure what your hair needs right now?</h2><p>A few questions about how your hair has been behaving lately. You get a plan and the ingredients worth reading about.</p></div>
+  <a class="btn" href="{B.utm(B.QUIZ_URL, 'home_quiz_band', 'hair_quiz')}">Take the 2-minute hair quiz</a>
+</div></section>'''
+
+
+def jara_band(R):
+    u = B.utm('https://itsjara.com', 'home_banner')
+    return f'''<aside class="hb-quiz hb-jara-band" aria-label="About JARA"><div class="hb-quiz-in">
+  <a class="hb-jshot" href="{u}" tabindex="-1" aria-hidden="true"><img src="{R}assets/img/jara-promo.jpg" alt="" width="1000" height="1000" loading="lazy"></a>
+  <div class="hb-jtxt"><span class="eyebrow">From the same team</span><h2>Found your ingredients? Track how your hair responds.</h2><p>JARA connects your wash days, products and monthly progress photos, so you can see which ingredients your hair actually likes.</p></div>
+  <a class="btn" href="{u}">Try JARA free</a>
+</div></aside>'''
+
+
 def build(out='home-draft/', root='../'):
     R = root
     pair = next(((p, its) for p, its in B.labels if p['_slug'] == EXAMPLE_SLUG), None) or H.pick_example()
@@ -21,16 +37,21 @@ def build(out='home-draft/', root='../'):
     plans = [json.load(open(f, encoding='utf-8')) for f in glob.glob(B.os.path.join(B.ROOT, 'content', 'guide-*.json'))]
     plans = [g for g in plans if not g.get('hidden')]
 
-    rows = ''
+    words = ''
     for n, t in enumerate(items):
         i = B.lookup(t)
-        top = ' class="hb-top"' if n < 5 else ''
-        label = f'<span>{e(i.get("category") or "")}</span>' if i and i.get('category') else ''
-        nm = f'<a href="{R}{i["_slug"]}/">{e(t)}</a>' if i else f'<b>{e(t)}</b>'
-        rows += f'<li{top}>{nm}{label}</li>'
-    card = f'''<figure class="btl hb-card" aria-labelledby="hb-name">
+        cls = ' class="hb-w hb-top"' if n < 5 else ' class="hb-w"'
+        words += (f'<a{cls} href="{R}{i["_slug"]}/">{e(t)}</a>' if i else f'<span{cls}>{e(t)}</span>') + (', ' if n < len(items) - 1 else '.')
+    CH = [('humectant', 'Humectants'), ('slip/detangler', 'Slip & detangling'), ('butter/oil', 'Oils & butters'), ('protein', 'Protein'), ('silicone', 'Silicones'), ('sulfate', 'Sulfates')]
+    hit = {k: 0 for k, _ in CH}
+    for t in items:
+        for g in B.groups_for(t, B.lookup(t)):
+            if g in hit: hit[g] += 1
+    chips = ''.join((f'<span class="mini-chip is-yes"><b>{e(nm)}</b><span>Yes &middot; {hit[k]}</span></span>' if hit[k] else f'<span class="mini-chip is-no"><b>{e(nm)}</b><span>None</span></span>') for k, nm in CH)
+    card = f'''<figure class="btl mini hb-card" aria-labelledby="hb-name">
       <div class="btl-top"><span>Example label</span><b id="hb-name"><a href="{R}products/{p['_slug']}/">{e(name)}</a></b><span class="hb-n">{len(items)} ingredients</span></div>
-      <ol class="hb-rows">{rows}</ol>
+      <div class="mini-q" role="group" aria-label="What is in it">{chips}</div>
+      <p class="mini-words hb-words">{words}</p>
       <p class="hb-key"><i aria-hidden="true"></i>Shaded = the first five, most of the bottle. Labels list ingredients from most to least, down to about 1%.</p>
       <div class="mini-links"><a href="{R}products/{p['_slug']}/">See every ingredient explained &rarr;</a><a href="{R}label-decoder/#compare">Compare with another product &rarr;</a></div>
     </figure>'''
@@ -47,11 +68,21 @@ def build(out='home-draft/', root='../'):
         i = picks[min(1, len(picks) - 1)][1]
         proof = f'<p class="hb-proof"><a href="{R}{i["_slug"]}/">{e(i["_title"])}</a> is on {freq.get(i["id"], 0)} of the {n_labels} labels we&rsquo;ve read.</p>'
 
-    labelled = ['Design Essentials', 'K18', 'Malibu C']
     ranked = sorted(B.ing, key=lambda i: (-freq.get(i['id'], 0), i['_title']))
-    basics = {'water', 'aqua', 'glycerin', 'cetearyl alcohol', 'cetyl alcohol'}
-    feat = [i for i in ranked if i.get('category') and i['_title'].lower() not in basics and not set(H.groups_of(i)) & {'base', 'safe', 'scent', 'help', 'ph', 'clean'}][:3]
-    feat_rows = ''.join(f'<li class="door-feat-r"><a href="{R}{i["_slug"]}/"><b>{e(i["_title"])}</b><span>{e(i["category"])}</span></a></li>' for i in feat)
+    BASIC = {'base', 'safe', 'scent', 'help', 'ph', 'clean'}
+    everyday = {'Glycerin', 'Cetearyl Alcohol', 'Cetyl Alcohol', 'Water', 'Aqua'}
+    featured = [i for i in B.ing if (B.col(i, 'featured') or '').strip().lower() in ('yes', 'y', 'true', 'x', '1')][:6]
+    if not featured:
+        seen = set()
+        for k in ['strength', 'water', 'slip', 'soft', 'hold', 'scalp']:
+            pool = [i for i in ranked if k in H.groups_of(i) and not set(H.groups_of(i)) & BASIC and i['id'] not in seen and i['_title'] not in everyday]
+            pool = [i for i in pool if not B.CLAIM_WORDS.search(' '.join(i.get(c, '') for c in ('what_it_does', 'buildup_sensitivity_notes', 'category')))]
+            if pool:
+                featured.append(pool[0]); seen.add(pool[0]['id'])
+    def job(i):
+        g = [x for x in H.groups_of(i) if x not in BASIC]
+        return H.GNAME[g[0]] if g else ''
+    labelled = [pp for pp, _ in B.labels][:4]
 
     body = f'''<section class="band" id="find">
   <div class="band-in">
@@ -82,31 +113,24 @@ def build(out='home-draft/', root='../'):
   </div>
 </section>
 
-<section class="hb-quiz" aria-label="Hair quiz"><div class="hb-quiz-in">
-  <div><h2>Not sure what your hair needs right now?</h2><p>A few questions about how your hair has been behaving lately. You get a plan and the ingredients worth reading about.</p></div>
-  <a class="btn" href="{B.utm(B.QUIZ_URL, 'home_quiz_band', 'hair_quiz')}">Take the 2-minute hair quiz</a>
-</div></section>
+{quiz_band(R)}
 
 <div class="wrap home-rest"><section class="hb-doors" aria-labelledby="hb-doors-h">
   <span class="eyebrow">Inside the library</span><h2 id="hb-doors-h">Three ways to find your answer.</h2>
   <div class="doors2">
-  <article class="door door-photo"><span class="door-n">{len(plans)}</span><h2>My Hair Plans</h2><p>Personal routines and reading plans for what your hair is going through.</p>
-    <ul><li>Personal routines</li><li>By property</li><li>By ingredient family</li></ul>
+  <a class="door door-photo" href="{R}plans/"><span class="door-n">{len(plans)}</span><h2>My Hair Plans</h2><p>Personalized routines and educational plans: what is going on, what to do each week, and what to look for on a label.</p>
     <img src="{R}assets/img/ends.jpg" alt="A woman with long dark curls holds the ends of a curl between her fingers." width="799" height="1344" loading="lazy">
-    <a class="door-go" href="{R}plans/">See the plans →</a></article>
-  <article class="door"><span class="door-n">{n_products}</span><h2>Product Finder</h2><p>Popular products, each label already read for you.</p>
-    <ul>{''.join(f'<li>{e(b)}</li>' for b in labelled)}</ul><a class="door-go" href="{R}products/">Find a product →</a></article>
-  <article class="door"><span class="door-n">{n_ing}</span><h2>Ingredient Guide</h2><p>One plain page per ingredient: what it is and what it does.</p>
-    <ul class="door-feat">{feat_rows}</ul><a class="door-go" href="{R}ingredients/">Open the guide →</a></article>
+    <span class="door-go">See the plans →</span></a>
+  <a class="door" href="{R}products/"><span class="door-n">{n_products}</span><h2>Product Finder</h2><p>Popular products, with {n_labels} labels read so far, each decoded ingredient by ingredient.</p>
+    <ul>{''.join(f'<li>{e(B.product_full_name(x))}</li>' for x in labelled)}</ul><span class="door-go">Find a product →</span></a>
+  <a class="door" href="{R}ingredients/"><span class="door-n">{n_ing}</span><h2>Ingredient Guide</h2><p>Look up any ingredient and what it does, from proteins to plant gels.</p>
+    <ul class="door-feat">{''.join(f'<li><b>{e(i["_title"])}</b><span>{e(job(i))}</span></li>' for i in featured)}</ul><span class="door-go">Open the guide →</span></a>
   </div>
 </section>
 
-<aside class="jara home-jara hb-jara" aria-label="About JARA"><div class="jara-in">
-  <a class="jara-shot" href="{B.utm('https://itsjara.com', 'home_banner')}" tabindex="-1" aria-hidden="true"><img src="{R}assets/img/jara-promo.jpg" alt="" width="1000" height="1000" loading="lazy"></a>
-  <div class="jara-txt"><span class="eyebrow">From the same team</span><h2>Found your ingredients? Track how your hair responds.</h2>
-  <p>JARA connects your wash days, products and monthly progress photos, so you can see which ingredients your hair actually likes.</p></div>
-  <a class="btn" href="{B.utm('https://itsjara.com', 'home_banner')}">Try JARA free</a>
-</div></aside>
+</div>
+{jara_band(R)}
+<div class="wrap home-rest hb-rest">
 
 <section class="hb-look" aria-labelledby="hb-look-h"><span class="eyebrow">Look up an ingredient</span>
   <h2 id="hb-look-h">One word on the label you keep wondering about?</h2>
@@ -115,9 +139,29 @@ def build(out='home-draft/', root='../'):
 </section>
 </div>
 
-<section class="hb-tag"><p>Good knowledge. Happy hair.<br><em>A journey that&rsquo;s yours.</em></p></section>
 <script>window.HB_ROOT={json.dumps(R)};</script><script src="{R}assets/home-brief.js" defer></script>'''
     html = B.shell(R, 'The Good Coil Library: read any hair-care label', 'Find a hair-care product or paste its ingredient list and see every ingredient explained by what it does.', body, out, 'home', cols=True)
     html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>').replace('<main id="main" class="wrap">', '<main id="main" class="home">', 1)
     B.write(out + 'index.html', html)
     B.shutil.copy(B.os.path.join(B.ROOT, 'src', 'home-brief.js'), B.os.path.join(B.OUT, 'assets', 'home-brief.js'))
+    inner_drafts()
+
+
+INNER = ['panthenol/', 'products/seht-all-purpose-conditioner/']
+
+
+def inner_drafts():
+    """Copies of one ingredient page and one product page under /home-draft/, wearing the new shared pieces:
+    the footer in three columns, then the full-width quiz and JARA bands. Content is the live page's own."""
+    import re
+    for path in INNER:
+        src = B.os.path.join(B.OUT, path, 'index.html')
+        if not B.os.path.exists(src):
+            continue
+        h = open(src, encoding='utf-8').read()
+        h = re.sub(r'(href|src|action|data-root)="\.\./', r'\1="../../', h)
+        R = '../' * (path.count('/') + 2)
+        h = re.sub(r'<nav class="footer-links".*?</nav>', lambda m: B.FOOT_COLS(R), h, flags=re.S)
+        h = h.replace('<footer', quiz_band(R) + '\n' + jara_band(R) + '\n<footer', 1)
+        h = h.replace('</head>', '<meta name="robots" content="noindex">\n</head>', 1)
+        B.write('home-draft/' + path + 'index.html', h)

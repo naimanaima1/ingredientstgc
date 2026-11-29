@@ -1734,3 +1734,17 @@ body:has(.iv2) .nav-cta{white-space:normal;text-align:center;line-height:1.2}
 .footer-cols div{display:flex;flex-direction:column;gap:10px}.footer-cols h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px}
 @media(max-width:760px){.hb-quiz-in{flex-direction:column;align-items:stretch;padding:26px 6%}.hb-quiz .btn{text-align:center}.hb-counts{gap:18px}.hb-counts b{font-size:42px}.hb-row{flex-direction:column}.hb-look form{flex-direction:column}.footer-cols{grid-template-columns:1fr}.hb-tag{padding:64px 6%}}
 .hb-doors .door img{height:230px}
+
+/* v2 of the draft homepage: printed-label card, full-width JARA band, no tagline band */
+.hb-words .hb-w{padding:2px 4px}
+.hb-words a.hb-w{color:var(--ink);font-weight:600;border-bottom:1px dotted currentColor}
+.hb-words .hb-w.hb-top{background:#dcf47366;font-weight:800}
+.hb-words{line-height:2.15}
+.hb-jara-band .hb-quiz-in{gap:22px;justify-content:flex-start}
+.hb-jara-band .hb-jtxt{flex:1;min-width:0}.hb-jara-band .eyebrow{color:var(--cobalt);margin-bottom:4px}
+.hb-jara-band h2{margin:0 0 4px}
+.hb-jshot{flex:none;width:84px;border:1px solid var(--ink);border-radius:6px;overflow:hidden;line-height:0}.hb-jshot img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.hb-rest .hb-look{margin-top:56px;margin-bottom:56px}
+.hb-doors .door-photo img{height:300px}
+@media(max-width:760px){.hb-jara-band .hb-quiz-in{align-items:flex-start}.hb-jshot{width:60px}.hb-jara-band .btn{align-self:stretch;text-align:center}}
+.hb-jshot img{height:auto;display:block}.hb-jshot{align-self:center}
