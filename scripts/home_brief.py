@@ -27,7 +27,7 @@ def jara_band(R):
 </div></aside>'''
 
 
-def build(out='home-draft/', root='../', variant=''):
+def build(out='home-draft/', root='../', variant='', rot=False):
     R = root
     pair = next(((p, its) for p, its in B.labels if p['_slug'] == EXAMPLE_SLUG), None) or H.pick_example()
     p, items = pair
@@ -74,10 +74,18 @@ def build(out='home-draft/', root='../', variant=''):
         return H.GNAME[g[0]] if g else ''
     labelled = [pp for pp, _ in B.labels][:4]
 
+    stat_items = [(n_labels, 'labels read so far'), (n_products, 'products'), (n_ing, 'ingredients explained')]
+    if rot:
+        eyebrow = ('<p class="eyebrow hb-rot" id="hb-rot" aria-label="The Library so far"><span class="little-dot"></span>'
+                   + ''.join(f'<span class="hb-rot-i{" is-on" if k == 0 else ""}"><b>{n}</b> {t}</span>' for k, (n, t) in enumerate(stat_items)) + '</p>')
+        counts = ''
+    else:
+        eyebrow = '<span class="eyebrow"><span class="little-dot"></span>The Good Coil Library</span>'
+        counts = ('<ul class="hb-counts" aria-label="The Library so far">' + ''.join(f'<li><b>{n}</b><span>{t}</span></li>' for n, t in stat_items) + '</ul>')
     body = f'''<section class="band" id="find">
   <div class="band-in">
     <div class="band-copy">
-      <span class="eyebrow"><span class="little-dot"></span>The Good Coil Library</span>
+      {eyebrow}
       <h1>Read any <span class="nw">hair-care</span> label</h1>
       <p class="band-lead">Find a product you use, or paste its ingredient list, and see what is in it. No scores, no verdicts.</p>
       <div class="mini-tabs" role="tablist" aria-label="How to read a label">
@@ -94,9 +102,7 @@ def build(out='home-draft/', root='../', variant=''):
         <textarea id="tt" rows="4" placeholder="Paste the list from the back of the bottle"></textarea>
         <button class="go" type="submit">Read it</button>
       </form>
-      <ul class="hb-counts" aria-label="The Library so far">
-        <li><b>{n_labels}</b><span>labels read so far</span></li><li><b>{n_products}</b><span>products</span></li><li><b>{n_ing}</b><span>ingredients explained</span></li>
-      </ul>
+      {counts}
       <p class="hb-small">Descriptions, not verdicts: every head of hair is different.</p>
     </div>
     <div class="band-card">{card}</div>
@@ -136,6 +142,7 @@ def build(out='home-draft/', root='../', variant=''):
     if not variant:
         build('home-draft/a/', '../../', 'tap')
         build('home-draft/b/', '../../', 'few')
+        build('home-draft/rotate/', '../../', 'tap', rot=True)
     B.shutil.copy(B.os.path.join(B.ROOT, 'src', 'home-brief.js'), B.os.path.join(B.OUT, 'assets', 'home-brief.js'))
     inner_drafts()
 
