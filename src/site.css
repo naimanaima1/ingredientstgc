@@ -1771,3 +1771,5 @@ body:has(.iv2) .nav-cta{white-space:normal;text-align:center;line-height:1.2}
 .hb-rot.js-rot .hb-rot-i{position:absolute;left:15px;top:0;opacity:0;transform:translateY(60%);transition:opacity .45s,transform .45s}
 .hb-rot.js-rot .hb-rot-i.is-on{opacity:1;transform:none}
 .hb-rot.js-rot .hb-rot-i{white-space:nowrap}.hb-rot.js-rot{height:1.6em}
+
+.foot-look{margin:0 0 36px;max-width:720px}.foot-look h2{font-size:clamp(24px,2.6vw,34px)}

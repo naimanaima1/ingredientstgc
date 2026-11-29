@@ -128,11 +128,7 @@ def build(out='home-draft/', root='../', variant='', rot=False):
 {jara_band(R)}
 <div class="wrap home-rest hb-rest">
 
-<section class="hb-look" aria-labelledby="hb-look-h"><span class="eyebrow">Look up an ingredient</span>
-  <h2 id="hb-look-h">One word on the label you keep wondering about?</h2>
-  <form action="{R}ingredients/" method="get" role="search"><label class="sr" for="hq">Ingredient</label><input id="hq" name="q" type="search" placeholder="Try glycerin, BTAC or shea" autocomplete="off"><button type="submit">Search</button></form>
-  <div class="hb-pills">{pills}</div>{proof}
-</section>
+
 </div>
 
 <script>window.HB_ROOT={json.dumps(R)};window.DX_ROOT={json.dumps(R)};window.MINI_EXAMPLE={json.dumps(ex, ensure_ascii=False)};window.HB_VARIANT={json.dumps(variant)};</script><script src="{R}assets/decoder.js" defer></script><script src="{R}assets/home-brief.js" defer></script>'''

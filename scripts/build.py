@@ -398,6 +398,26 @@ def FOOT_COLS(r):
     <div><h3>About</h3>{L('about/','How we write')}{L('about/#affiliate','Affiliate disclosure')}<a href="{utm('https://thegoodcoil.com', 'footer', 'ecosystem')}">The Good Coil</a><a href="{utm('https://itsjara.com', 'footer')}">JARA hair journal</a></div>
   </nav>'''
 
+_LOOK = {}
+def FOOT_LOOKUP(r):
+    """Footer ingredient look-up: headline, search, quick-pick pills, and a live proof line (all from the site's own data)."""
+    if 'pills' not in _LOOK:
+        picks = [i for i in (lookup(n) for n in ('Glycerin', 'Panthenol', 'Cetearyl Alcohol', 'Ceramide NP', 'Avocado Oil')) if i]
+        proof = ''
+        if len(picks) > 1:
+            pi = picks[1]
+            n = sum(1 for _, its in labels if any((lookup(t) or {}).get('id') == pi['id'] for t in its))
+            proof = (pi, n)
+        _LOOK['pills'] = (picks, proof)
+    picks, proof = _LOOK['pills']
+    pills = ''.join(f'<a href="{r}{i["_slug"]}/">{e(i["_title"])}</a>' for i in picks)
+    pf = f'<p class="hb-proof"><a href="{r}{proof[0]["_slug"]}/">{e(proof[0]["_title"])}</a> is on {proof[1]} of the {len(labels)} labels we&rsquo;ve read.</p>' if proof else ''
+    return (f'<section class="hb-look foot-look" aria-labelledby="fq-h"><span class="eyebrow">Look up an ingredient</span>'
+            f'<h2 id="fq-h">One word on the label you keep wondering about?</h2>'
+            f'<form action="{r}ingredients/" method="get" role="search"><label class="sr" for="fq">Ingredient</label><input id="fq" name="q" type="search" placeholder="Try glycerin, BTAC or shea" autocomplete="off"><button type="submit">Search</button></form>'
+            f'<div class="hb-pills">{pills}</div>{pf}</section>')
+
+
 def shell(r, title, desc, body, path, current='', image=None, cols=False):
     """r = relative path to the site root, e.g. '../'."""
     cur = lambda k: ' aria-current="page"' if current == k else ''
@@ -434,7 +454,7 @@ def shell(r, title, desc, body, path, current='', image=None, cols=False):
 {body}
 </main>
 <footer class="site-footer">
-  <form class="foot-search" action="{r}ingredients/" method="get" role="search"><label for="fq">Look up an ingredient</label><input id="fq" name="q" type="search" placeholder="Try glycerin, BTAC or shea" autocomplete="off"><button type="submit">Search</button></form>
+  {FOOT_LOOKUP(r)}
   <div><a href="{r}" class="wordmark"><span class="brand-symbol" aria-hidden="true">◎</span> the<span class="brand-amp">good</span>coil</a><p>Good knowledge. Happy hair.<br>A journey that's yours.</p></div>
   {FOOT_COLS(r) if cols else FOOT_FLAT(r)}
   <div class="footer-bottom"><span>© {datetime.date.today().year} The Good Coil</span><span>Descriptions, not verdicts: every head of hair is different.</span><span>Educational guidance, not medical advice.</span></div>
