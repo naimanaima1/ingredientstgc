@@ -120,4 +120,13 @@
       $('mini-cmp').href = R + 'label-decoder/#compare';
     }
   }
+
+  // rotating stat bar (draft): one stat at a time; static list if the visitor prefers reduced motion
+  const rot = $('hb-rot');
+  if (rot && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    const its = [...rot.querySelectorAll('.hb-rot-i')]; let k = 0, paused = false;
+    rot.classList.add('js-rot');
+    rot.addEventListener('mouseenter', () => paused = true); rot.addEventListener('mouseleave', () => paused = false);
+    setInterval(() => { if (paused) return; its[k].classList.remove('is-on'); k = (k + 1) % its.length; its[k].classList.add('is-on'); }, 3000);
+  }
 })();

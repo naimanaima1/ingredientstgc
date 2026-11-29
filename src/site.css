@@ -1762,3 +1762,12 @@ body:has(.iv2) .nav-cta{white-space:normal;text-align:center;line-height:1.2}
 .v-few .mini-chip.k-prot{border-bottom:5px solid var(--citrus)}.v-few .mini-chip.k-oil{border-bottom:5px solid var(--blue-mist)}.v-few .mini-chip.k-sil{border-bottom:5px solid #2548d759}.v-few .mini-chip.k-cln{border-bottom:5px solid #43273140}
 .v-few .mini-words.on .mini-w{opacity:.74}.v-few .mini-words.on .mini-w.lit{opacity:1;outline:1px solid var(--ink)}
 .hb-card .mini-chip.is-yes{min-height:58px}
+
+/* rotating stat bar in the eyebrow slot (draft) */
+.hb-rot{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin:0 0 14px}
+.hb-rot b{font-weight:800;color:var(--citrus)}
+.hb-rot.js-rot{position:relative;display:block;height:1.4em;overflow:hidden;padding-left:15px}
+.hb-rot.js-rot .little-dot{position:absolute;left:0;top:.5em}
+.hb-rot.js-rot .hb-rot-i{position:absolute;left:15px;top:0;opacity:0;transform:translateY(60%);transition:opacity .45s,transform .45s}
+.hb-rot.js-rot .hb-rot-i.is-on{opacity:1;transform:none}
+.hb-rot.js-rot .hb-rot-i{white-space:nowrap}.hb-rot.js-rot{height:1.6em}
