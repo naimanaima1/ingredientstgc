@@ -27,7 +27,7 @@ def jara_band(R):
 </div></aside>'''
 
 
-def build(out='home-draft/', root='../'):
+def build(out='home-draft/', root='../', variant=''):
     R = root
     pair = next(((p, its) for p, its in B.labels if p['_slug'] == EXAMPLE_SLUG), None) or H.pick_example()
     p, items = pair
@@ -38,7 +38,7 @@ def build(out='home-draft/', root='../'):
     plans = [g for g in plans if not g.get('hidden')]
 
     ex = {'n': name, 's': p['_slug'], 'i': items}
-    card = f'''<figure class="btl mini hb-card" id="card" aria-labelledby="btl-name">
+    card = f'''<figure class="btl mini hb-card{(' v-' + variant) if variant else ''}" id="card" aria-labelledby="btl-name">
       <div class="btl-top"><span id="mini-tag">Example label</span><b id="btl-name"><a href="{R}products/{p['_slug']}/">{e(name)}</a></b><span class="hb-n">{len(items)} ingredients</span></div>
       <div class="mini-q" id="mini-q" role="group" aria-label="Quick checks"></div>
       <p class="mini-words" id="mini-words">{e(', '.join(items))}</p>
@@ -129,10 +129,13 @@ def build(out='home-draft/', root='../'):
 </section>
 </div>
 
-<script>window.HB_ROOT={json.dumps(R)};window.DX_ROOT={json.dumps(R)};window.MINI_EXAMPLE={json.dumps(ex, ensure_ascii=False)};</script><script src="{R}assets/decoder.js" defer></script><script src="{R}assets/home-brief.js" defer></script>'''
+<script>window.HB_ROOT={json.dumps(R)};window.DX_ROOT={json.dumps(R)};window.MINI_EXAMPLE={json.dumps(ex, ensure_ascii=False)};window.HB_VARIANT={json.dumps(variant)};</script><script src="{R}assets/decoder.js" defer></script><script src="{R}assets/home-brief.js" defer></script>'''
     html = B.shell(R, 'The Good Coil Library: read any hair-care label', 'Find a hair-care product or paste its ingredient list and see every ingredient explained by what it does.', body, out, 'home', cols=True)
     html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>').replace('<main id="main" class="wrap">', '<main id="main" class="home">', 1)
     B.write(out + 'index.html', html)
+    if not variant:
+        build('home-draft/a/', '../../', 'tap')
+        build('home-draft/b/', '../../', 'few')
     B.shutil.copy(B.os.path.join(B.ROOT, 'src', 'home-brief.js'), B.os.path.join(B.OUT, 'assets', 'home-brief.js'))
     inner_drafts()
 

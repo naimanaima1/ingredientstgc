@@ -44,7 +44,22 @@
     $('mini-full').href = ROOT + 'label-decoder/' + (src ? '#p=' + encodeURIComponent(src.s) : '#t=' + encodeURIComponent(items.join(', ')));
     $('mini-cmp').href = ROOT + 'label-decoder/#compare=' + encodeURIComponent(key);
     $('mini-q').querySelectorAll('button').forEach(b => b.addEventListener('click', () => light(b.getAttribute('aria-pressed') === 'true' ? null : +b.dataset.i)));
-    light(null);
+    const V = window.HB_VARIANT;
+    if (V === 'few') {
+      // only the four things people most often avoid get a colour; each chip carries its swatch
+      const AVOID = [[2, 'k-prot'], [1, 'k-oil'], [3, 'k-sil'], [4, 'k-cln']];
+      AVOID.forEach(([ci, k]) => {
+        const cs = CHECKS[ci][1];
+        $('mini-words').querySelectorAll('.mini-w').forEach(w => {
+          const c = w.dataset.c.split(' ');
+          if (cs ? cs.some(x => c.includes(x)) : ['sulfate', 'strong', 'mild', 'cosurf', 'cleanser'].some(x => c.includes(x))) w.classList.add(k);
+        });
+        const b = $('mini-q').querySelector(`[data-i="${ci}"]`); if (b) b.classList.add(k);
+      });
+      $('mini-foot').textContent = 'Colored: protein, oils and butters, silicones, cleansers. Tap a check to focus on it.';
+    }
+    const first = $('mini-q').querySelector('button');
+    light(V === 'tap' && first ? +first.dataset.i : null);
   }
 
 

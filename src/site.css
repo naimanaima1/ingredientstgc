@@ -1750,3 +1750,15 @@ body:has(.iv2) .nav-cta{white-space:normal;text-align:center;line-height:1.2}
 .hb-jshot img{height:auto;display:block}.hb-jshot{align-self:center}
 
 .hb-card .mini-foot{margin-top:12px}
+
+/* Colour options for the example label card (draft): a = neutral until tapped, b = four colours only */
+.v-tap .mini-w,.v-few .mini-w{background:transparent;box-shadow:inset 0 -1px 0 var(--line)}
+.v-tap .mini-w.lit{background:var(--citrus);outline:1px solid var(--ink)}
+.v-tap .mini-words.on .mini-w{opacity:.74}.v-tap .mini-words.on .mini-w.lit{opacity:1}
+.v-few .mini-w.k-prot{background:var(--citrus)}
+.v-few .mini-w.k-oil{background:var(--blue-mist)}
+.v-few .mini-w.k-sil{background:#2548d72e}
+.v-few .mini-w.k-cln{background:#43273124;box-shadow:inset 0 0 0 1px #43273155}
+.v-few .mini-chip.k-prot{border-bottom:5px solid var(--citrus)}.v-few .mini-chip.k-oil{border-bottom:5px solid var(--blue-mist)}.v-few .mini-chip.k-sil{border-bottom:5px solid #2548d759}.v-few .mini-chip.k-cln{border-bottom:5px solid #43273140}
+.v-few .mini-words.on .mini-w{opacity:.74}.v-few .mini-words.on .mini-w.lit{opacity:1;outline:1px solid var(--ink)}
+.hb-card .mini-chip.is-yes{min-height:58px}
