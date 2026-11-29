@@ -115,7 +115,9 @@
   const ex = window.MINI_EXAMPLE;
   if (C && ex) {
     render(ex.i, ex, true);
-    $('mini-full').href = R + 'products/' + ex.s + '/';
-    $('mini-cmp').href = R + 'label-decoder/#compare';
+    if (window.HB_VARIANT !== undefined) {
+      $('mini-full').href = R + 'products/' + ex.s + '/';
+      $('mini-cmp').href = R + 'label-decoder/#compare';
+    }
   }
 })();

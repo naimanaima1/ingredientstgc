@@ -133,19 +133,23 @@ def build(out='', root='', quiet=True):
         lead = ('Find a product you use, or paste its ingredient list, and see what is in it. '
                 'No scores, no verdicts.')
         controls = f'''<div class="mini-tabs" role="tablist" aria-label="How to read a label">
-        <button type="button" role="tab" id="mt-find" aria-selected="true" aria-controls="mp-find">Find a product</button><button type="button" role="tab" id="mt-paste" aria-selected="false" aria-controls="t-form">Paste a list</button>
+        <button type="button" role="tab" id="mt-find" aria-selected="true" aria-controls="mp-find" tabindex="0">Find a product</button><button type="button" role="tab" id="mt-paste" aria-selected="false" aria-controls="t-form" tabindex="-1">Paste a list</button>
       </div>
-      <div class="finder mini-find" id="mp-find" role="tabpanel" aria-labelledby="mt-find">
-        <label for="tf">Your product</label>
-        <input id="tf" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="tf-list" placeholder="Start typing, e.g. Quench or Aunt Jackie's">
+      <form class="finder mini-find" id="mp-find" role="tabpanel" aria-labelledby="mt-find" autocomplete="off">
+        <label class="sr" for="tf">Search products</label>
+        <div class="hb-row"><input id="tf" type="text" role="combobox" aria-expanded="false" aria-controls="tf-list" placeholder="Search {n_products} products, e.g. &quot;K18&quot;"><button class="go" type="submit">Read it</button></div>
         <ul class="f-list t-list" id="tf-list" role="listbox" hidden></ul>
-        <p class="f-note">{n_found} labels read so far.</p>
-      </div>
+        <p class="hb-msg" id="hb-msg" role="status"></p>
+      </form>
       <form class="paste mini-paste" id="t-form" role="tabpanel" aria-labelledby="mt-paste" hidden>
-        <label for="tt">Paste the ingredient list from the bottle</label>
-        <textarea id="tt" rows="4" placeholder="Water, Glycerin, Cetearyl Alcohol, …"></textarea>
-        <button class="go" type="submit">Read this label</button>
-      </form>'''
+        <label class="sr" for="tt">Ingredient list</label>
+        <textarea id="tt" rows="4" placeholder="Paste the list from the back of the bottle"></textarea>
+        <button class="go" type="submit">Read it</button>
+      </form>
+      <ul class="hb-counts" aria-label="The Library so far">
+        <li><b>{len(B.labels)}</b><span>labels read so far</span></li><li><b>{n_products}</b><span>products</span></li><li><b>{len(B.ing)}</b><span>ingredients explained</span></li>
+      </ul>
+      <p class="hb-small">Descriptions, not verdicts: every head of hair is different.</p>'''
     else:
         lead = ('Paste the ingredient list from a bottle or a product page. Every ingredient in '
                 'our library is explained by what it does. No scores, no verdicts.')
@@ -165,7 +169,7 @@ def build(out='', root='', quiet=True):
       <div class="mini-links"><a id="mini-full" href="{R}label-decoder/#p={p['_slug']}">See every ingredient explained &rarr;</a><a id="mini-cmp" href="{R}label-decoder/#compare=p%3A{p['_slug']}">Compare with another product &rarr;</a></div>
     </figure>'''
         script = (f'<script>window.DX_ROOT={json.dumps(R)};window.MINI_EXAMPLE={json.dumps(ex, ensure_ascii=False)};</script>'
-                  f'<script src="{R}assets/decoder.js" defer></script><script src="{R}assets/mini.js" defer></script>')
+                  f'<script>window.HB_ROOT={json.dumps(R)};</script><script src="{R}assets/decoder.js" defer></script><script src="{R}assets/home-brief.js" defer></script>')
     else:
         card = f'''<figure class="btl" id="card" aria-labelledby="btl-name">
       <div class="cap" id="cap" aria-live="polite"><small>{e(first[1])}</small><b>{e(first[2])}</b><p>{e(first[3])}</p></div>
@@ -180,8 +184,7 @@ def build(out='', root='', quiet=True):
     body = f'''<section class="band" id="find">
   <div class="band-in">
     <div class="band-copy">
-      <span class="eyebrow"><span class="little-dot"></span>The Good Coil Library</span>
-      <h1>Read any hair-care label</h1>
+      <h1>Read any <span class="nw">hair-care</span> label</h1>
       <p class="band-lead">{lead}</p>
       {controls}
     </div>
