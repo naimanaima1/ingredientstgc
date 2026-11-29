@@ -37,23 +37,13 @@ def build(out='home-draft/', root='../'):
     plans = [json.load(open(f, encoding='utf-8')) for f in glob.glob(B.os.path.join(B.ROOT, 'content', 'guide-*.json'))]
     plans = [g for g in plans if not g.get('hidden')]
 
-    words = ''
-    for n, t in enumerate(items):
-        i = B.lookup(t)
-        cls = ' class="hb-w hb-top"' if n < 5 else ' class="hb-w"'
-        words += (f'<a{cls} href="{R}{i["_slug"]}/">{e(t)}</a>' if i else f'<span{cls}>{e(t)}</span>') + (', ' if n < len(items) - 1 else '.')
-    CH = [('humectant', 'Humectants'), ('slip/detangler', 'Slip & detangling'), ('butter/oil', 'Oils & butters'), ('protein', 'Protein'), ('silicone', 'Silicones'), ('sulfate', 'Sulfates')]
-    hit = {k: 0 for k, _ in CH}
-    for t in items:
-        for g in B.groups_for(t, B.lookup(t)):
-            if g in hit: hit[g] += 1
-    chips = ''.join((f'<span class="mini-chip is-yes"><b>{e(nm)}</b><span>Yes &middot; {hit[k]}</span></span>' if hit[k] else f'<span class="mini-chip is-no"><b>{e(nm)}</b><span>None</span></span>') for k, nm in CH)
-    card = f'''<figure class="btl mini hb-card" aria-labelledby="hb-name">
-      <div class="btl-top"><span>Example label</span><b id="hb-name"><a href="{R}products/{p['_slug']}/">{e(name)}</a></b><span class="hb-n">{len(items)} ingredients</span></div>
-      <div class="mini-q" role="group" aria-label="What is in it">{chips}</div>
-      <p class="mini-words hb-words">{words}</p>
-      <p class="hb-key"><i aria-hidden="true"></i>Shaded = the first five, most of the bottle. Labels list ingredients from most to least, down to about 1%.</p>
-      <div class="mini-links"><a href="{R}products/{p['_slug']}/">See every ingredient explained &rarr;</a><a href="{R}label-decoder/#compare">Compare with another product &rarr;</a></div>
+    ex = {'n': name, 's': p['_slug'], 'i': items}
+    card = f'''<figure class="btl mini hb-card" id="card" aria-labelledby="btl-name">
+      <div class="btl-top"><span id="mini-tag">Example label</span><b id="btl-name"><a href="{R}products/{p['_slug']}/">{e(name)}</a></b><span class="hb-n">{len(items)} ingredients</span></div>
+      <div class="mini-q" id="mini-q" role="group" aria-label="Quick checks"></div>
+      <p class="mini-words" id="mini-words">{e(', '.join(items))}</p>
+      <p class="mini-foot" id="mini-foot"></p>
+      <div class="mini-links"><a id="mini-full" href="{R}products/{p['_slug']}/">See every ingredient explained &rarr;</a><a id="mini-cmp" href="{R}label-decoder/#compare">Compare with another product &rarr;</a></div>
     </figure>'''
 
     freq = {}
@@ -139,7 +129,7 @@ def build(out='home-draft/', root='../'):
 </section>
 </div>
 
-<script>window.HB_ROOT={json.dumps(R)};</script><script src="{R}assets/home-brief.js" defer></script>'''
+<script>window.HB_ROOT={json.dumps(R)};window.DX_ROOT={json.dumps(R)};window.MINI_EXAMPLE={json.dumps(ex, ensure_ascii=False)};</script><script src="{R}assets/decoder.js" defer></script><script src="{R}assets/home-brief.js" defer></script>'''
     html = B.shell(R, 'The Good Coil Library: read any hair-care label', 'Find a hair-care product or paste its ingredient list and see every ingredient explained by what it does.', body, out, 'home', cols=True)
     html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>').replace('<main id="main" class="wrap">', '<main id="main" class="home">', 1)
     B.write(out + 'index.html', html)

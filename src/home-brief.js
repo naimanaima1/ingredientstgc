@@ -2,6 +2,52 @@
 // hand-off to the product page or the label decoder. No data leaves the browser.
 (function () {
   const R = window.HB_ROOT || '', $ = id => document.getElementById(id);
+  const C = window.DX_CORE, ROOT = R;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const CHECKS = [
+    ['Water binders', ['humectant']],
+    ['Oils and butters', ['oil', 'butter']],
+    ['Protein', ['protein', 'amino', 'peptide']],
+    ['Silicones', ['silicone']],
+    ['Cleanser', null],
+    ['Fragrance', ['fragrance', 'allergen', 'essential']],
+  ];
+  let xs = [];
+
+  function light(i) {
+    const words = $('mini-words'), on = i !== null;
+    words.classList.toggle('on', on);
+    const cs = on ? CHECKS[i][1] : null;
+    words.querySelectorAll('.mini-w').forEach(w => {
+      const c = w.dataset.c.split(' ');
+      w.classList.toggle('lit', on && (cs ? cs.some(x => c.includes(x)) : ['sulfate', 'strong', 'mild', 'cosurf', 'cleanser'].some(x => c.includes(x))));
+    });
+    $('mini-q').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+  }
+
+  function render(items, src, example) {
+    xs = C.read(items);
+    
+    $('btl-name').innerHTML = src ? `<a href="${ROOT}products/${src.s}/">${esc(src.n)}</a>` : 'Your label';
+    $('mini-q').innerHTML = CHECKS.map(([name, cs], i) => {
+      let yes, val;
+      if (!cs) { const c = C.cleanser(xs); yes = c.rank > 0; val = c.label; }
+      else { const s = C.stat(xs, cs); yes = s.count > 0; val = yes ? `Yes · ${s.count}` : 'No'; }
+      return yes
+        ? `<button type="button" class="mini-chip is-yes" data-i="${i}" aria-pressed="false"><b>${esc(name)}</b><span>${esc(val)}</span></button>`
+        : `<span class="mini-chip is-no"><b>${esc(name)}</b><span>${esc(val === 'None' ? 'None' : 'No')}</span></span>`;
+    }).join('');
+    $('mini-words').innerHTML = xs.map(x => `<span class="mini-w ${x.fam ? 'f-' + x.fam : 'dx-none'}" data-c="${x.cats.join(' ')}" title="${esc(x.cats.map(c => C.CAT[c].n).join(', ') || 'Not sorted yet')}">${esc(x.t)}</span>`).join(' ');
+    const sorted = xs.filter(x => x.cats.length).length;
+    $('mini-foot').textContent = `${sorted} of ${xs.length} ingredients sorted. Tap a check to see them on the label.`;
+    const key = src ? 'p:' + src.s : 't:' + items.join(', ');
+    $('mini-full').href = ROOT + 'label-decoder/' + (src ? '#p=' + encodeURIComponent(src.s) : '#t=' + encodeURIComponent(items.join(', ')));
+    $('mini-cmp').href = ROOT + 'label-decoder/#compare=' + encodeURIComponent(key);
+    $('mini-q').querySelectorAll('button').forEach(b => b.addEventListener('click', () => light(b.getAttribute('aria-pressed') === 'true' ? null : +b.dataset.i)));
+    light(null);
+  }
+
+
   const tabs = [['mt-find', 'mp-find', 'tf'], ['mt-paste', 't-form', 'tt']];
   function pick(k, focus) {
     tabs.forEach(([t, p], n) => { const on = n === k; $(t).setAttribute('aria-selected', String(on)); $(t).tabIndex = on ? 0 : -1; $(p).hidden = !on; });
@@ -17,7 +63,6 @@
   let cat = null, sel = -1, shown = [];
   const inp = $('tf'), list = $('tf-list'), msg = $('hb-msg');
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const load = () => cat ? Promise.resolve(cat) : fetch(R + 'data/catalog.json').then(r => r.json()).then(j => (cat = j.products.map(p => ({ s: p.slug, n: [p.brand, p.name].filter(Boolean).join(' '), k: norm([p.brand, p.name].join(' ')) }))));
   function show(q) {
     q = norm(q);
@@ -51,4 +96,11 @@
     if (!t) return $('tt').focus();
     location.href = R + 'label-decoder/#t=' + encodeURIComponent(t);
   });
+
+  const ex = window.MINI_EXAMPLE;
+  if (C && ex) {
+    render(ex.i, ex, true);
+    $('mini-full').href = R + 'products/' + ex.s + '/';
+    $('mini-cmp').href = R + 'label-decoder/#compare';
+  }
 })();

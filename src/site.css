@@ -1748,3 +1748,5 @@ body:has(.iv2) .nav-cta{white-space:normal;text-align:center;line-height:1.2}
 .hb-doors .door-photo img{height:300px}
 @media(max-width:760px){.hb-jara-band .hb-quiz-in{align-items:flex-start}.hb-jshot{width:60px}.hb-jara-band .btn{align-self:stretch;text-align:center}}
 .hb-jshot img{height:auto;display:block}.hb-jshot{align-self:center}
+
+.hb-card .mini-foot{margin-top:12px}
