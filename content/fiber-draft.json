@@ -8,30 +8,48 @@
   "The six things below are a way of organizing that question. They are a framework for thinking, not six measurements anyone can take of your hair. Researchers who study hair describe its physical, mechanical and chemical properties as interdependent, which is why one symptom rarely has one cause."
  ],
  "pillars": [
-  {"n": "Water accessibility", "q": "How easily can water get onto and into each strand?",
+  {
+   "n": "Water accessibility",
+   "q": "How easily can water get onto and into each strand?",
    "see": "Water beads up or takes a long time to soak in. Hair feels dry again soon after washing.",
    "does": "Wetting hair thoroughly, conditioning, and water-based leave-ins help. Humectants help hair hold on to water once it is there. A coating on the outside of the strand can make hair resist water, so check the surface first (see Surface deposition).",
-   "plan": "Deep moisture and protein"},
-  {"n": "Oxidation status", "q": "How much chemical wear from sun, bleach, color and heat has the strand had?",
+   "plan": "Deep moisture and protein"
+  },
+  {
+   "n": "Oxidation status",
+   "q": "How much chemical wear from sun, bleach, color and heat has the strand had?",
    "see": "Hair feels rough or brittle, tangles more, and does not hold moisture the way it used to.",
-   "does": "You cannot undo it, but you can stop adding to it: space out bleach and color, cut back on high heat, and cover hair in strong sun. Conditioning keeps damaged hair easier to handle. Bond-support treatments are an option for chemically damaged hair, as part of a plan and not a repair.",
-   "plan": "Mega growth and retention"},
-  {"n": "Mineral load", "q": "Are minerals from water or the environment building up on the strand?",
+   "does": "You cannot undo it, but you can limit more. For sun, the most reliable protection is covering your hair. Leave-on products with UV filters or antioxidants may help, but there is no standard test for hair sun protection, and rinse-off products leave very little behind. For hair that has already had sun, bleach, color or heat: space out the chemical services, cut back on high heat, and condition consistently. Antioxidants such as tocopherol may reduce oxidative wear in lab studies, but the effect is small. Bond-support treatments are an option for chemically damaged hair, as part of a plan and not a repair.",
+   "plan": "Mega growth and retention"
+  },
+  {
+   "n": "Mineral load",
+   "q": "Are minerals from water or the environment building up on the strand?",
    "see": "Hair looks dull, feels rough, or is hard to condition, especially if you live somewhere with hard water.",
-   "does": "Find out how hard your water is. If you suspect minerals, a chelating shampoo now and then, followed by conditioner, can help. Not everyone needs one. [SOURCE NEEDED: confirm the hard-water and hair evidence before publishing.]",
-   "plan": "Deep moisture and protein"},
-  {"n": "Surface deposition", "q": "What is sitting on the outside of the strand?",
+   "does": "Find out how hard your water is. Hair picks up calcium and magnesium from tap water, and chemically damaged hair picks up more. If you think minerals are the problem, a chelating shampoo is the tool for the job: it binds the minerals so they rinse out. Follow with conditioner. Evidence that hard water weakens hair is mixed, so think of this as fixing how hair feels and behaves, not its strength.",
+   "plan": "Deep moisture and protein"
+  },
+  {
+   "n": "Surface deposition",
+   "q": "What is sitting on the outside of the strand?",
    "see": "Hair feels coated, waxy, limp or sticky. Products seem to stop working.",
    "does": "Deposits are not bad by default. Conditioners are designed to stay on the hair, and that is what gives slip. Trouble starts when layers stack up. Match the weight of your products to your hair, layer on purpose, and cleanse enough to start fresh.",
-   "plan": "Deep moisture and protein"},
-  {"n": "Internal fiber integrity", "q": "What shape is the inside of the strand in?",
+   "plan": "Deep moisture and protein"
+  },
+  {
+   "n": "Internal fiber integrity",
+   "q": "What shape is the inside of the strand in?",
    "see": "Hair snaps with little tension, feels weak or overly stretchy, or will not hold its shape.",
    "does": "Reduce what is damaging it, condition consistently, and use protein or bond-support treatments on purpose, not every wash. They can change how damaged hair feels and behaves. They do not rebuild a strand.",
-   "plan": "Mega growth and retention"},
-  {"n": "Mechanical history", "q": "How much physical wear has the strand had since it grew?",
+   "plan": "Mega growth and retention"
+  },
+  {
+   "n": "Mechanical history",
+   "q": "How much physical wear has the strand had since it grew?",
    "see": "Split ends, breakage along the length, single-strand knots, thin ends, constant tangling.",
    "does": "Detangle wet, with plenty of slip, in sections. Choose low-tension styles, protect hair at night with satin, and trim ends that have split. The hair at your ends has had the most wear.",
-   "plan": "Edge Growth Plan"}
+   "plan": "Edge Growth Plan"
+  }
  ],
  "overlap": [
   "The six overlap. Bleach changes the surface, which changes how water behaves on the strand, which makes it easier to snag and break. That is why swapping products at random so rarely fixes anything.",
@@ -40,26 +58,80 @@
  "table_h": "What are you noticing?",
  "table_note": "These are clues, not a diagnosis. Hair that is slow to wet does not automatically have low porosity: buildup, oils and styling habits can all do it.",
  "table": [
-  ["Hair gets wet slowly", "Surface deposition, water accessibility"],
-  ["Rough and brittle", "Oxidation, internal integrity, mechanical history"],
-  ["Coated, waxy or limp", "Surface deposition, mineral load"],
-  ["Dull despite conditioning", "Mineral load, surface deposition, oxidation"],
-  ["Stretches a lot, or snaps", "Internal integrity, mechanical history"],
-  ["Tangles constantly", "Mechanical history, surface deposition, water accessibility"],
-  ["Curls will not form consistently", "Water accessibility, surface deposition, internal integrity"],
-  ["Ends break despite moisturizing", "Mechanical history, internal integrity"]
+  [
+   "Hair gets wet slowly",
+   "Surface deposition, water accessibility"
+  ],
+  [
+   "Rough and brittle",
+   "Oxidation, internal integrity, mechanical history"
+  ],
+  [
+   "Coated, waxy or limp",
+   "Surface deposition, mineral load"
+  ],
+  [
+   "Dull despite conditioning",
+   "Mineral load, surface deposition, oxidation"
+  ],
+  [
+   "Stretches a lot, or snaps",
+   "Internal integrity, mechanical history"
+  ],
+  [
+   "Tangles constantly",
+   "Mechanical history, surface deposition, water accessibility"
+  ],
+  [
+   "Curls will not form consistently",
+   "Water accessibility, surface deposition, internal integrity"
+  ],
+  [
+   "Ends break despite moisturizing",
+   "Mechanical history, internal integrity"
+  ]
  ],
  "plans_h": "Where to go next",
  "plans": [
-  ["Deep moisture and protein", "plans/moisture-and-protein/", "For hair that feels dry, rough or stiff."],
-  ["Mega growth and retention", "plans/mega-growth-and-retention/", "For hair that never seems to get longer."],
-  ["Edge Growth Plan", "plans/edge-growth-plan/", "For thinning or fragile edges."]
+  [
+   "Deep moisture and protein",
+   "plans/moisture-and-protein/",
+   "For hair that feels dry, rough or stiff."
+  ],
+  [
+   "Mega growth and retention",
+   "plans/mega-growth-and-retention/",
+   "For hair that never seems to get longer."
+  ],
+  [
+   "Edge Growth Plan",
+   "plans/edge-growth-plan/",
+   "For thinning or fragile edges."
+  ]
  ],
  "credit": "[PENDING: credit and link to Acacia Hair's Fiber Ecology framework and ebook; permitted wording.]",
  "reading_h": "Reading",
  "reading": [
-  ["Cloete E, Khumalo NP, Van Wyk JC, Ngoepe MN. Systems approach to human hair fibers. Front Physiol 2019.", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6393780/"],
-  ["Fernandes C, Medronho B, Alves L, Rasteiro MG. On hair care physicochemistry: from structure and degradation to novel biobased conditioning agents. Polymers 2023.", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9921463/"]
+  [
+   "Cloete E, Khumalo NP, Van Wyk JC, Ngoepe MN. Systems approach to human hair fibers. Front Physiol 2019.",
+   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6393780/"
+  ],
+  [
+   "Fernandes C, Medronho B, Alves L, Rasteiro MG. On hair care physicochemistry: from structure and degradation to novel biobased conditioning agents. Polymers 2023.",
+   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9921463/"
+  ],
+  [
+   "Water hardness metal uptake by human hair: the structural implications. J Cosmet Sci / PubMed 21923661.",
+   "https://pubmed.ncbi.nlm.nih.gov/21923661/"
+  ],
+  [
+   "Dario MF, Baby AR, Velasco MVR. Effects of solar radiation on hair and photoprotection. J Photochem Photobiol B 2015.",
+   "https://agris.fao.org/search/en/records/65df60470f3e94b9e5d7d78d"
+  ],
+  [
+   "Efficacy of antioxidants in human hair. J Photochem Photobiol B 2012.",
+   "https://pubmed.ncbi.nlm.nih.gov/23123594/"
+  ]
  ],
  "foot": "Descriptions, not verdicts: every head of hair is different."
 }

@@ -31,7 +31,7 @@ No scores or "needs attention" labels. No growth claims. Credit Acacia Hair once
 
 ## Proposed live edits (plain language, not applied)
 1. Deep moisture and protein, Buildup item: add "Water beads up on your hair or takes a long time to soak in." as a clue.
-2. Deep moisture and protein, new cause item "Hard water": "Minerals in hard water can leave hair feeling rough or dull and hard to condition. A chelating shampoo now and then can help if you think this is you." [SOURCE NEEDED before publishing]
+2. Deep moisture and protein, new cause item "Hard water": "Minerals in hard water can leave hair feeling rough or dull and hard to condition. A chelating shampoo now and then can help if you think this is you." Source found: hair takes up calcium and magnesium from tap water, more when damaged; evidence on strength is mixed.
 3. Mega growth and retention, Heat and chemicals item: add "Strong sun" with the same "wears the hair down over time" line. Supported by hair-weathering literature (Fernandes 2023).
 4. Mega growth and retention: one line that buildup on the lengths, not only the scalp, can make hair feel coated.
 5. Edge Growth Plan: no change.
@@ -43,5 +43,7 @@ Content lesson: "water accessibility" means two things in plain language, gettin
 
 ## Open items (need you)
 - Acacia: confirm pillar names, order, definitions; permission to reference, link and credit wording (no affiliate arrangement).
-- Source for hard water and hair before the mineral lines go live.
 - Wording sign-off on the family lines.
+
+## Added 30 Nov (owner decision)
+Chelators, antioxidants and UV filters are back in as family copy (rows at the end of the CSV). Framing: a chelating product is the tool for mineral buildup; for sun, cover-ups first, then leave-ons, and antioxidants as a small back-up. No dedicated pages yet.
