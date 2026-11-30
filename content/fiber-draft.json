@@ -20,7 +20,8 @@
     "Wet your hair thoroughly before you shampoo, and give it time to soak.",
     "Condition with enough slip to cover every section, then add a water-based leave-in to damp hair.",
     "Humectants help hair hold on to water once it is there. They do not open the strand.",
-    "If water still beads up, check the surface first (see Product buildup)."
+    "If water still beads up, check the surface first (see Product buildup).",
+    "Products described as low-pH or pH-balanced sit at about 5.5 or below, which helps keep the cuticle flat. Well above that, the cuticle scales can lift."
    ],
    "ing": [
     "Glycerin",
@@ -48,27 +49,34 @@
    "label": "Oxidation",
    "steps": [
     "Cover your hair in strong sun. It is the most reliable protection.",
-    "Space out chemical services, cut back on high heat, and use a heat protectant when you style with heat.",
-    "Condition consistently. Bond-support treatments can help chemically damaged hair, as part of a plan.",
-    "Leave-on products with UV filters or antioxidants may help a little. Rinse-offs leave very little behind."
+    "A leave-on UV product can add a layer. UV filters wear off in sun and rinse away in water, so reapply a UV mist if you are out for hours.",
+    "Heat: use the lowest setting that gets the style, and a heat protectant. Many stylists work around 150–190°C (300–375°F) and stay under 200°C (392°F). Plate temperature varies by tool and number of passes.",
+    "Space out chemical services and condition consistently. Bond-support treatments can help chemically damaged hair, as part of a plan.",
+    "Antioxidants (vitamin E, green tea and others) may help a little. Green tea's main antioxidant is reported to break down with heat, so a leave-in suits it better than a rinse-off."
    ],
    "ing": [
+    "Ethylhexyl Methoxycinnamate",
+    "Butyl Methoxydibenzoylmethane",
+    "Benzophenone-4",
+    "Octocrylene",
+    "Homosalate",
+    "Polysilicone-15",
+    "Zinc Oxide",
+    "Titanium Dioxide",
+    "Cinnamidopropyltrimonium Chloride",
     "Tocopherol",
+    "Tocopheryl Acetate",
     "Ascorbic Acid",
     "Ferulic Acid",
     "Camellia Sinensis Leaf Extract",
     "Resveratrol",
-    "Propolis",
-    "Vitis Vinifera Seed Extract",
-    "Quercetin",
-    "Ethylhexyl Methoxycinnamate",
-    "Benzophenone-4",
-    "Octocrylene",
-    "Butyl Methoxydibenzoylmethane",
-    "Titanium Dioxide",
-    "Polysilicone-15"
+    "Ergothioneine",
+    "Citric Acid",
+    "Phenyl Trimethicone",
+    "Polyquaternium-11",
+    "C13-15 Alkane"
    ],
-   "tip": "An antioxidant in the formula does not mean meaningful sun protection, and there is no standard test for hair. Damage you already have cannot be undone, only limited.",
+   "tip": "UV filters block or absorb UV. Antioxidants neutralize free radicals. They do different jobs, and neither undoes damage you already have. Most antioxidant evidence comes from skin, and no standard test exists for hair sun protection. Hair-care ingredient lists are a guide, not a guarantee: concentration matters.",
    "tags": [
     "heat protectant",
     "bond repair"
@@ -90,20 +98,21 @@
    "label": "Mineral buildup",
    "steps": [
     "Find out how hard your water is.",
-    "If you think minerals are the problem, use a chelating shampoo now and then. It binds minerals so they rinse out.",
-    "Follow with conditioner, and adjust how often by how your hair responds.",
-    "A chelating shampoo only counts if a chelator is on the label. Look for EDTA, phytate, or similar."
+    "If hair feels dull, stiff or coated, or products stop working, try a chelating shampoo. It binds minerals so they rinse out.",
+    "Some people use one every few weeks. Start less often and watch how your hair responds. Swimmers may need one sooner.",
+    "Follow with conditioner.",
+    "A chelating shampoo only counts if a chelator is on the label. Look for EDTA, phytate, or similar. A chelator will not remove silicones or oils."
    ],
    "ing": [
     "Disodium EDTA",
     "Tetrasodium EDTA",
     "Sodium Phytate",
+    "Phytic Acid",
     "Tetrasodium Glutamate Diacetate",
-    "GLDA",
     "Sodium Gluconate",
-    "Phytic Acid"
+    "Citric Acid"
    ],
-   "tip": "Chelating and clarifying are not the same job. Clarifying removes product and oil, chelating binds minerals. Evidence that hard water weakens hair is mixed, so aim for how hair feels and behaves.",
+   "tip": "Chelating and clarifying are not the same job. Clarifying removes product and oil, chelating binds minerals. No study ties a hard-water level to a set schedule, so go by how your hair feels. Evidence that hard water weakens hair is mixed.",
    "tags": [
     "chelating",
     "clarifier"
@@ -156,7 +165,7 @@
     "Ceramide NP",
     "Bis-Aminopropyl Diglycol Dimaleate"
    ],
-   "tip": "Protein and bond-support treatments work differently and are not interchangeable. They change how damaged hair feels and behaves. They do not rebuild a strand.",
+   "tip": "Protein and bond-support treatments work differently and are not interchangeable. Bis-aminopropyl diglycol dimaleate is the active in Olaplex's bond-building products, and many products sold as bond builders contain none, so check the label. They change how damaged hair feels and behaves. They do not rebuild a strand.",
    "tags": [
     "bond repair",
     "protein",
