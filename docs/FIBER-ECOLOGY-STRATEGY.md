@@ -38,10 +38,10 @@ No scores or "needs attention" labels. No growth claims. Credit Acacia Hair once
 Keep every regimen as is. If JARA copies plan wording, mirror these edits there.
 
 ## Family pages
-See FAMILIES-PLAIN-LANGUAGE-DRAFT.csv. Sheets are master, so this is a proposal to paste, not a repo change. Peptides and Scalp Actives: do not map. Chelators/antioxidants: no family page and thin rows, so no copy yet.
+See FAMILIES-PLAIN-LANGUAGE-DRAFT.csv. Sheets are master, so this is a proposal to paste, not a repo change. All thirteen families now have copy, including Bond Builders, Ceramides, Lipids, Peptides and Scalp Actives (scalp-only rows link to the Mega growth scalp section instead of a strand pillar, and existing follicle/growth wording is flagged for the growth-claim review). Chelators/antioxidants: no family page and thin rows, so no copy yet.
 Content lesson: "water accessibility" means two things in plain language, getting into the strand and staying there. Humectants mostly do the second. The copy says so, so it does not promise more than humectants do.
 
 ## Open items (need you)
-- Acacia: confirm pillar names, order, definitions; permission, link, credit wording, any affiliate arrangement.
+- Acacia: confirm pillar names, order, definitions; permission to reference, link and credit wording (no affiliate arrangement).
 - Source for hard water and hair before the mineral lines go live.
 - Wording sign-off on the family lines.
