@@ -1,6 +1,6 @@
 # Fiber Ecology: content strategy review (30 Nov)
 
-Status: DRAFT. Nothing here is live except nothing. The explainer is at /fiber-draft/ (hidden).
+Status: DRAFT. Nothing here is on the live plans. The explainer is at /fiber-draft/ (hidden, unlinked).
 
 ## Rules we keep
 Plain language on the live pages (no "Fiber Ecology" name outside the explainer). No new plans in JARA; edit wording only if a plan changes.
