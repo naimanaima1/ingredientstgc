@@ -824,6 +824,8 @@ def main():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import plans
     _, plan_notes = plans.build()          # earlier layout, now under /test-program/, still writes data/plans.json
+    import plan_lock
+    plan_lock.check(cat)                   # warn loudly if plan product ids drifted from the catalog
     import guide
     guides = guide.build()                 # the live hair plans
     plan_urls = [f"plans/{g['slug']}/" for g in guides if not g.get('hidden')]
