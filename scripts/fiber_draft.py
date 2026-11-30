@@ -32,7 +32,7 @@ def build():
 <div class="fd-acc-in"><p class="fd-q">{e(p['n'])}: {e(p['q'])}</p>
 <h3>What you might notice</h3><p>{e(p['see'])}</p>
 <h3>What helps</h3><ul class="fd-steps">{''.join(f'<li>{e(s)}</li>' for s in p['steps'])}</ul>
-{chips(r, p['ing'])}{tagged(r, p.get('tags', []))}<p class="fd-tip"><b>Good Coil tip.</b> {e(p['tip'])}</p></div></details>''' for i, p in enumerate(P))
+{chips(r, p['ing'])}{tagged(r, p.get('tags', []))}{''.join(f'<p class="fd-fine"><a href="{r}properties/{sl}/">Browse {e(lb)} in the Ingredient Library →</a></p>' for sl, lb in p.get('prop', []))}<p class="fd-tip"><b>Good Coil tip.</b> {e(p['tip'])}</p></div></details>''' for i, p in enumerate(P))
     start = ''.join(f'<label class="fd-opt"><input type="checkbox" value="{i}" data-p="{",".join(map(str, ns))}" data-s="{e(sn)}"><span>{e(t)}</span></label>' for i, (t, ns, sn) in enumerate(d['start']))
     names = json.dumps([[p['label'], p['head']] for p in P])
     plans = ''.join(f'<li><a href="{r}{u}"><b>{e(n)} →</b><span>{e(t)}</span></a></li>' for n, u, t in d['plans'])

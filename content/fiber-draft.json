@@ -54,12 +54,30 @@
    ],
    "ing": [
     "Tocopherol",
-    "Camellia Sinensis Leaf Extract"
+    "Ascorbic Acid",
+    "Ferulic Acid",
+    "Camellia Sinensis Leaf Extract",
+    "Resveratrol",
+    "Propolis",
+    "Vitis Vinifera Seed Extract",
+    "Quercetin",
+    "Ethylhexyl Methoxycinnamate",
+    "Benzophenone-4",
+    "Octocrylene",
+    "Butyl Methoxydibenzoylmethane",
+    "Titanium Dioxide",
+    "Polysilicone-15"
    ],
    "tip": "An antioxidant in the formula does not mean meaningful sun protection, and there is no standard test for hair. Damage you already have cannot be undone, only limited.",
    "tags": [
     "heat protectant",
     "bond repair"
+   ],
+   "prop": [
+    [
+     "antioxidant",
+     "antioxidants"
+    ]
    ]
   },
   {
@@ -110,7 +128,8 @@
     "Cetearyl Alcohol",
     "Mineral Oil",
     "PVP",
-    "Polyquaternium-7"
+    "Polyquaternium-7",
+    "Behentrimonium Chloride"
    ],
    "tip": "Buildup is not automatically bad. A conditioning film gives slip. The question is whether it is helping your hair or getting in the way.",
    "tags": [
@@ -162,7 +181,9 @@
     "Cetrimonium Chloride",
     "Amodimethicone",
     "Cetyl Alcohol",
-    "Stearyl Alcohol"
+    "Stearyl Alcohol",
+    "PVP",
+    "Quaternium-70"
    ],
    "tip": "Products can reduce friction, but technique matters just as much. A very slippery conditioner will not make up for rough detangling.",
    "tags": [
