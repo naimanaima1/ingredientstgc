@@ -1850,3 +1850,17 @@ body:has(.iv2) .nav-cta{white-space:normal;text-align:center;line-height:1.2}
 .fd-all{background:#fffef9;border:1px solid var(--ink);padding:10px 16px;border-radius:99px;font-weight:700;cursor:pointer;color:var(--ink)}
 .tl-lock{margin-top:14px!important;font-size:15px;font-weight:600}
 .tl-lock b{color:var(--cobalt)}
+
+/* fiber pages on the plan layout */
+.fd-hero-art{background:var(--mist,#DCE6F0);color:var(--ink);padding:28px 26px;display:flex;flex-direction:column;justify-content:center}
+.fd-hero-art ol{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fd-hero-art a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;background:#fffef9;border:1px solid var(--ink);color:var(--ink);text-decoration:none;height:100%}
+.fd-hero-art a:hover{background:var(--citrus)}
+.fd-hero-art small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--cobalt);font-weight:800}
+.fd-hero-art b{font-size:14px;line-height:1.25}
+@media(max-width:760px){.fd-hero-art{padding:20px 5%}.fd-hero-art ol{grid-template-columns:1fr}}
+.gd .fd-banner{margin:0}
+.gd-ink .tp-in>p{color:var(--paper);max-width:62ch}
+.gd .fd-picks{margin-top:14px}
+.gd .fd-banner{display:block;width:100%;box-sizing:border-box;border-width:0 0 1px 0;margin:14px 0 0;padding:12px 4.5%;font-size:14px}
+@media(max-width:760px){.fd-hero-art ol{grid-template-columns:repeat(2,minmax(0,1fr))}.fd-hero-art b{font-size:13px}}
