@@ -1781,3 +1781,15 @@ body:has(.iv2) .nav-cta{white-space:normal;text-align:center;line-height:1.2}
 .mini-find .f-list li span{color:var(--muted)}
 .mini-find .f-list li:hover,.mini-find .f-list li[aria-selected=true]{background:var(--citrus)}
 .mini-find .f-list li:hover span,.mini-find .f-list li[aria-selected=true] span{color:var(--ink)}
+/* Draft explainer (/fiber-draft/). Existing tokens only. */
+.fd{max-width:760px;margin:0 auto;padding:30px 0 60px}.fd h1{font-size:clamp(36px,5vw,60px);line-height:1;letter-spacing:-.05em;margin:10px 0 18px}
+.fd-banner{background:var(--citrus);color:var(--ink);font-weight:700;font-size:14px;line-height:1.5;padding:12px 16px;border:2px solid var(--ink)}
+.fd-p{border-top:1px solid var(--line);margin-top:34px;padding-top:6px}.fd-p h2{font-size:28px;letter-spacing:-.04em;margin:18px 0 6px;display:flex;gap:12px;align-items:baseline}
+.fd-p h2 span{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:var(--cobalt);font-size:34px}
+.fd-q{font-weight:700;margin-bottom:10px!important}.fd-p p{font-size:16px;line-height:1.75;margin-top:10px}
+.fd-h{font-size:28px;letter-spacing:-.04em;margin:44px 0 10px}.fd-note{font-size:14px;color:var(--muted);margin:0 0 14px}
+.fd-t{border-collapse:collapse;width:100%;font-size:15px}.fd-t th,.fd-t td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}.fd-t thead th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-top:0}
+.fd-plans,.fd-read{list-style:none;padding:0;margin:0}.fd-plans li,.fd-read li{padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.6}.fd-plans a,.fd-read a{font-weight:700;border-bottom:1px solid currentColor}.fd-plans span{color:var(--muted)}
+.fd-credit{margin-top:34px;padding:12px 16px;border:2px dashed var(--ink);font-size:14px}
+@media(max-width:760px){.fd-t th,.fd-t td{display:block;padding:4px 0}.fd-t tr{display:block;padding:10px 0;border-top:1px solid var(--line)}.fd-t thead{display:none}.fd-t th,.fd-t td{border:0}}
+.fd-p p,.fd-banner,.fd-credit,.fd-note{max-width:66ch}.fd-p p{margin-top:10px}.fd-banner{font-size:15px}.fd-credit,.fd-note{font-size:15px}

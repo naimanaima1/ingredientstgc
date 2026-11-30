@@ -837,6 +837,8 @@ def main():
     home_brief.build()                                      # DRAFT homepage from the brief at /home-draft/ (noindex)
     import home_test
     home_test.build(out='home-test/', root='../', test=True)   # the standalone quiet page
+    import fiber_draft  # DRAFT explainer at /fiber-draft/ (noindex, unlinked)
+    fiber_draft.build()
     import test_program  # TEST layout at /test-program/
     test_program.build()
     import programs_full  # TEST pages at /programs/ (noindex, kept out of the sitemap)
