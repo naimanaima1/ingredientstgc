@@ -1848,3 +1848,5 @@ body:has(.iv2) .nav-cta{white-space:normal;text-align:center;line-height:1.2}
 .fq-secs{display:flex;flex-direction:column}
 .fq-secs .fd-acc[hidden]{display:none}
 .fd-all{background:#fffef9;border:1px solid var(--ink);padding:10px 16px;border-radius:99px;font-weight:700;cursor:pointer;color:var(--ink)}
+.tl-lock{margin-top:14px!important;font-size:15px;font-weight:600}
+.tl-lock b{color:var(--cobalt)}

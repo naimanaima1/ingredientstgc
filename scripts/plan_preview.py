@@ -33,6 +33,23 @@ def winter():
         st[2].pop('quote', None)
     return d
 
+def moisture():
+    d = copy.deepcopy(load('guide-moisture.json'))
+    d.update(std=True, _out='test-program/moisture-and-protein/', track_jump='Track it', jump_skip=['stock', 'label'],
+             tagline='An eight-week wash-day plan for hair that feels dry, rough or keeps snapping.',
+             preview_note='PREVIEW of the page standard. The Lock-in lines on each week and the recap list are DRAFT wording for review. The live page is unchanged.')
+    locks = ['Plain conditioning first. That is your baseline.', 'One lipid product. Notice what changes.', 'Protein only if your hair asks for it.',
+             'Compare photos. Treat what you see as clues.', 'Bond support only if your history calls for it.', 'Same lipid product. Check how many layers you use.',
+             'Protein again only if week 3 went well.', 'Keep what worked. Let go of the rest.']
+    for it, l in zip(d['timeline']['items'], locks):
+        it['lockin'] = l
+    d['end'] = dict(d['end'], title='Your lock-in',
+        notes=['Compare your week 8 notes and photos with your baseline, then keep what worked.', 'See a dermatologist if your scalp is sore or itchy, or you see patchy hair loss. That is worth a dermatologist\'s time, not another product.'],
+        list=['Keep the gentle cleanser, conditioner, deep conditioner and leave-in.', 'Keep lipid support at an interval you will really stick to.',
+              'Keep protein and bond treatments only if your hair clearly answered them.', 'Compare your week 8 photos with your baseline.', 'Change one thing at a time from here.'])
+    d['end']['next'] = [[n.replace('Edge Growth Plan', 'Edge growth plan'), w, u] for n, w, u in d['end']['next']]
+    return d
+
 def build():
-    for mk in (winter,):
+    for mk in (winter, moisture):
         G.page(mk())

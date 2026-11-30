@@ -467,7 +467,8 @@ def page(d):
             use = prod_strip(r, it['use'], False, it.get('label', 'What to use')) if it.get('use') else ''
             lis += (f'<li class="tl-item" id="week-{n}"><span class="tl-dot" aria-hidden="true">{n}</span>'
                     f'<div class="tl-card"><span class="tl-tag">Week {n} &middot; {e(it["tag"])}</span>'
-                    f'<h3>{e(it["title"])}</h3><p>{e(it["text"])}</p>{use}{notes}</div></li>')
+                    f'<h3>{e(it["title"])}</h3><p>{e(it["text"])}</p>{use}{notes}'
+                    + (f'<p class="tl-lock"><b>Lock-in.</b> {e(it["lockin"])}</p>' if it.get('lockin') else '') + '</div></li>')
             dots += f'<button type="button" data-i="{n - 1}" aria-label="Week {n}: {e(it["title"])}"{" aria-current=true" if n == 1 else ""}>{n}</button>'
         inner = (kit + f'<nav class="tl-path" aria-label="Weeks">{dots}</nav>'
                  f'<ol class="tl-list">{lis}</ol><p class="rd-hint tl-hint" aria-hidden="true">Swipe for the next week &rarr;</p>')
@@ -595,6 +596,7 @@ def page(d):
 
     if d.get('std') and 'id="track"' in ''.join(out):
         jump.append(('track', d.get('track_jump', 'Track it')))
+    jump = [j for j in jump if j[0] not in d.get('jump_skip', [])]
     jump_html = ''.join(f'<a href="#{a}">{e(b)}</a>' for a, b in jump)
     hero_cls = 'gd-hero gz-hero' if d.get('layout') == 'guided' else 'gd-hero'
     body = f'''<section class="{hero_cls}">
@@ -607,7 +609,7 @@ def page(d):
   </div>
   <div class="tp-photo"><img src="{r}assets/img/{e(d['image'])}" alt="{e(d['image_alt'])}" width="848" height="1424"{f' style="object-position:{e(d["image_pos"])}"' if d.get('image_pos') else ''}></div>
 </section>
-<nav class="gd-jump" aria-label="On this page">{jump_html}</nav>
+{f'<p class="fd-banner" role="note">{e(d["preview_note"])}</p>' if d.get('preview_note') else ''}<nav class="gd-jump" aria-label="On this page">{jump_html}</nav>
 {''.join(out)}
 <script src="{r}assets/guide.js" defer></script>
 <p class="source tp-in tp-source"><span>The Good Coil hair plan · Ref {e(d['id'])}</span><a href="{r}plans/">All hair plans</a><a href="{r}about/">How we write these</a></p>'''
