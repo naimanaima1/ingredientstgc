@@ -27,9 +27,16 @@
     "Panthenol",
     "Aloe Barbadensis Leaf Juice",
     "Cetearyl Alcohol",
-    "Behentrimonium Methosulfate"
+    "Behentrimonium Methosulfate",
+    "Sodium Hyaluronate",
+    "Propylene Glycol",
+    "Sorbitol",
+    "Sodium PCA"
    ],
-   "tip": "Hair that is slow to wet does not automatically have low porosity. Oils, styling polymers and buildup can do it too."
+   "tip": "Hair that is slow to wet does not automatically have low porosity. Oils, styling polymers and buildup can do it too.",
+   "tags": [
+    "humectant"
+   ]
   },
   {
    "n": "Oxidation status",
@@ -49,7 +56,11 @@
     "Tocopherol",
     "Camellia Sinensis Leaf Extract"
    ],
-   "tip": "An antioxidant in the formula does not mean meaningful sun protection, and there is no standard test for hair. Damage you already have cannot be undone, only limited."
+   "tip": "An antioxidant in the formula does not mean meaningful sun protection, and there is no standard test for hair. Damage you already have cannot be undone, only limited.",
+   "tags": [
+    "heat protectant",
+    "bond repair"
+   ]
   },
   {
    "n": "Mineral load",
@@ -62,14 +73,23 @@
    "steps": [
     "Find out how hard your water is.",
     "If you think minerals are the problem, use a chelating shampoo now and then. It binds minerals so they rinse out.",
-    "Follow with conditioner, and adjust how often by how your hair responds."
+    "Follow with conditioner, and adjust how often by how your hair responds.",
+    "A chelating shampoo only counts if a chelator is on the label. Look for EDTA, phytate, or similar."
    ],
    "ing": [
     "Disodium EDTA",
     "Tetrasodium EDTA",
-    "Sodium Phytate"
+    "Sodium Phytate",
+    "Tetrasodium Glutamate Diacetate",
+    "GLDA",
+    "Sodium Gluconate",
+    "Phytic Acid"
    ],
-   "tip": "Chelating and clarifying are not the same job. Clarifying removes product and oil, chelating binds minerals. Evidence that hard water weakens hair is mixed, so aim for how hair feels and behaves."
+   "tip": "Chelating and clarifying are not the same job. Clarifying removes product and oil, chelating binds minerals. Evidence that hard water weakens hair is mixed, so aim for how hair feels and behaves.",
+   "tags": [
+    "chelating",
+    "clarifier"
+   ]
   },
   {
    "n": "Surface deposition",
@@ -82,7 +102,8 @@
    "steps": [
     "Count how many products you layer. Fewer is a fair test.",
     "Match product weight to your hair and your style.",
-    "Cleanse enough to start fresh, then see how hair feels."
+    "Cleanse enough to start fresh, then see how hair feels.",
+    "A chelator will not remove silicones or oils. For product buildup, use a clarifying shampoo."
    ],
    "ing": [
     "Dimethicone",
@@ -91,7 +112,10 @@
     "PVP",
     "Polyquaternium-7"
    ],
-   "tip": "Buildup is not automatically bad. A conditioning film gives slip. The question is whether it is helping your hair or getting in the way."
+   "tip": "Buildup is not automatically bad. A conditioning film gives slip. The question is whether it is helping your hair or getting in the way.",
+   "tags": [
+    "clarifier"
+   ]
   },
   {
    "n": "Internal fiber integrity",
@@ -110,9 +134,15 @@
     "Hydrolyzed Keratin",
     "Hydrolyzed Wheat Protein",
     "Hydrolyzed Silk",
-    "Ceramide NP"
+    "Ceramide NP",
+    "Bis-Aminopropyl Diglycol Dimaleate"
    ],
-   "tip": "Protein and bond-support treatments work differently and are not interchangeable. They change how damaged hair feels and behaves. They do not rebuild a strand."
+   "tip": "Protein and bond-support treatments work differently and are not interchangeable. They change how damaged hair feels and behaves. They do not rebuild a strand.",
+   "tags": [
+    "bond repair",
+    "protein",
+    "ceramides"
+   ]
   },
   {
    "n": "Mechanical history",
@@ -131,9 +161,14 @@
     "Behentrimonium Methosulfate",
     "Cetrimonium Chloride",
     "Amodimethicone",
-    "Cetyl Alcohol"
+    "Cetyl Alcohol",
+    "Stearyl Alcohol"
    ],
-   "tip": "Products can reduce friction, but technique matters just as much. A very slippery conditioner will not make up for rough detangling."
+   "tip": "Products can reduce friction, but technique matters just as much. A very slippery conditioner will not make up for rough detangling.",
+   "tags": [
+    "slip/detangler",
+    "ceramides"
+   ]
   }
  ],
  "overlap": [
@@ -186,7 +221,7 @@
  "eyebrow": "Article · hair science",
  "hero_go": "Find what you're noticing",
  "start_h": "What are you noticing?",
- "start_note": "Pick the one that sounds most like your hair. These are clues, not a diagnosis, and more than one thing can be going on.",
+ "start_note": "Tap everything that sounds like your hair. We'll show what to look at first. These are clues, not a diagnosis.",
  "start": [
   [
    "My hair feels dry soon after washing",
@@ -194,7 +229,7 @@
     1,
     4
    ],
-   "Check for oils and product films before assuming low porosity, and see how your hair behaves right after cleansing."
+   "Check for oils and product films before assuming low porosity."
   ],
   [
    "My hair feels coated, waxy or weighed down",
@@ -228,7 +263,7 @@
     2,
     4
    ],
-   "Think about your water and your products before adding another treatment."
+   "Think about your water, sun and products before adding a treatment."
   ],
   [
    "Water beads up or soaks in slowly",
@@ -237,6 +272,14 @@
     4
    ],
    "Check the surface before assuming low porosity."
+  ],
+  [
+   "My colour or bleach has changed how my hair feels",
+   [
+    2,
+    5
+   ],
+   "Limit further damage first, then look at what supports the inside of the strand."
   ]
  ],
  "start_foot": "Start with one or two things and give a change six to eight weeks before you judge it."
