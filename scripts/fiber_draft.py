@@ -25,10 +25,51 @@ def tagged(r, tags):
     return out + ('<p class="fd-fine">Tags come from the ingredient lists and what each brand says it does. They describe a product, not a result.</p>' if out else '')
 
 
+def strand_svg(P, uid, big=False):
+    """A drawn hair strand with the six things marked on it. Zones light up (class "on") when a pick points to them."""
+    L = [e(p['label']) for p in P]
+    scales = ''.join(f'<path d="M{x} 112 C{x + 9} 126 {x + 9} 154 {x} 168"/>' for x in range(96, 500, 22))
+    fibrils = ''.join(f'<path d="M{70 + dx} {118 + i * 9} L{140 + dx} {119 + i * 9}"/>' for i, dx in enumerate((4, 0, 6, 2, 8, 3)))
+    def mark(n, x, y, lx, ly, anchor='middle'):
+        lab = f'<text class="zl" x="{lx}" y="{ly}" text-anchor="{anchor}">{L[n - 1]}</text>' if big else ''
+        return f'<g class="zm"><circle cx="{x}" cy="{y}" r="13"/><text x="{x}" y="{y + 5}" text-anchor="middle">{n}</text></g>{lab}'
+    z = [
+        # 1 water access: droplets beading on top of the strand
+        ('<rect class="hl" x="120" y="74" width="92" height="34" rx="14"/>'
+         '<path class="drop" d="M136 106 c-7 0 -9 -7 -6 -12 l6 -10 l6 10 c3 5 1 12 -6 12z"/>'
+         '<path class="drop" d="M168 107 c-8 0 -10 -8 -7 -13 l7 -12 l7 12 c3 5 1 13 -7 13z"/>'
+         '<path class="drop" d="M196 106 c-6 0 -8 -6 -5 -10 l5 -8 l5 8 c3 4 1 10 -5 10z"/>', mark(1, 166, 52, 166, 26)),
+        # 2 oxidation: sun overhead, rays onto the strand
+        ('<rect class="hl" x="268" y="24" width="96" height="80" rx="14"/>'
+         '<circle class="sun" cx="316" cy="46" r="15"/>'
+         '<path class="ray" d="M300 70 L288 100 M316 70 L316 102 M332 70 L344 100"/>', mark(2, 362, 34, 392, 30, 'start')),
+        # 3 mineral buildup: specks along the underside
+        ('<rect class="hl" x="206" y="172" width="88" height="26" rx="14"/>'
+         + ''.join(f'<rect class="min" x="{x}" y="{y}" width="7" height="7" transform="rotate(45 {x + 3} {y + 3})"/>' for x, y in ((214, 175), (232, 179), (248, 174), (264, 180), (282, 176))),
+         mark(3, 250, 218, 250, 250)),
+        # 4 product buildup: a film over part of the strand
+        ('<rect class="hl" x="378" y="96" width="98" height="90" rx="10"/>'
+         '<rect class="film" x="384" y="102" width="86" height="76" rx="12"/>', mark(4, 427, 218, 427, 250)),
+        # 5 strand strength: a cut-away of the inside at the root end
+        ('<rect class="hl" x="40" y="96" width="112" height="88" rx="14"/>'
+         f'<ellipse class="cut" cx="70" cy="140" rx="16" ry="30"/><g class="fib">{fibrils}</g>', mark(5, 70, 218, 70, 250)),
+        # 6 wear and tear: the split, frayed end
+        ('<rect class="hl" x="508" y="94" width="88" height="84" rx="14"/>'
+         '<path class="frayed" d="M540 124 L588 106 M542 132 L592 128 M540 142 L586 154 M536 136 L574 118"/>', mark(6, 560, 218, 560, 250)),
+    ]
+    zones = ''.join(f'<a class="zone" data-z="{i + 1}" href="#p{i + 1}" data-open="p{i + 1}" aria-label="{i + 1}. {L[i]}: {e(P[i]["head"])}">{art}{m}</a>' for i, (art, m) in enumerate(z))
+    h = 262 if big else 236
+    return (f'<svg class="strand{" strand-big" if big else ""}" id="{uid}" viewBox="20 0 590 {h}" role="group" aria-label="A hair strand with the six things marked">'
+            '<path class="body" d="M70 110 L505 113 C520 114 530 118 540 124 L540 146 C530 152 520 166 505 167 L70 170 Z"/>'
+            f'<g class="scales">{scales}</g>{zones}</svg>')
+
+def legend(P):
+    return '<ol class="fd-legend">' + ''.join(f'<li data-z="{i + 1}"><a href="#p{i + 1}" data-open="p{i + 1}"><span>{i + 1}</span><b>{e(p["label"])}</b><small>{e(p["head"])}</small></a></li>' for i, p in enumerate(P)) + '</ol>'
+
 SIX_TILES = lambda P: ''.join(f'<li><a href="#p{i + 1}" data-open="p{i + 1}"><small>{e(p["label"])}</small><b>{e(p["head"])}</b></a></li>' for i, p in enumerate(P))
 
 def sections_html(r, P):
-    return ''.join(f'''<details class="fd-acc" id="p{i + 1}" data-n="{i + 1}"><summary><small>{e(p['label'])}</small><b>{e(p['head'])}</b></summary>
+    return ''.join(f'''<details class="fd-acc" id="p{i + 1}" data-n="{i + 1}"><summary><small>{i + 1} · {e(p['label'])}<em class="fd-match">Matches your picks</em></small><b>{e(p['head'])}</b></summary>
 <div class="fd-acc-in"><p class="fd-q">{e(p['n'])}: {e(p['q'])}</p>
 <h3>What you might notice</h3><p>{e(p['see'])}</p>
 <h3>What helps</h3><ul class="fd-steps">{''.join(f'<li>{e(s)}</li>' for s in p['steps'])}</ul>
@@ -47,7 +88,7 @@ def hero(d, P, quiz):
     return f'''<section class="gd-hero fd-hero"><div class="gd-copy"><span class="eyebrow">{'Quiz' if quiz else 'Article'} · hair science</span><h1>{e(title)}</h1>
 <p class="gd-tag"><em>{e(tag)}</em></p><p class="gd-intro">{e(d['lede'])}</p>
 <a class="gd-go" href="#start">{e(d['hero_go'])} &darr;</a></div>
-<div class="fd-hero-art"><span class="pc-label">The six things</span><ol>{SIX_TILES(P)}</ol></div></section>'''
+<div class="fd-hero-art"><span class="pc-label">The six things, on one strand</span>{strand_svg(P, 'strand-hero', True)}{legend(P)}</div></section>'''
 
 def page(quiz=False):
     d = json.load(open(os.path.join(B.ROOT, 'content', 'fiber-draft.json'), encoding='utf-8'))
@@ -56,7 +97,9 @@ def page(quiz=False):
     opts = ''.join(f'<label class="fd-opt"><input type="checkbox" value="{i}" data-p="{",".join(map(str, ns))}" data-s="{e(sn)}"><span>{e(t)}</span></label>' for i, (t, ns, sn) in enumerate(d['start']))
     panel = (f'<p class="fd-note">{e(d["start_note"])}</p><fieldset class="fd-picks"><legend class="sr">Tap everything you notice</legend>{opts}</fieldset>'
              '<button type="button" class="fd-clear" id="fd-clear" hidden>Start over</button>'
-             '<div class="fd-result" id="fd-result" aria-live="polite"><p class="fd-note">Pick one or more to see where to look first.</p></div>')
+             '')
+    panel = (f'<div class="fd-pickwrap"><div class="fd-pickcol">{panel}</div><div class="fd-rescol"><div class="fd-result">{strand_svg(P, "strand-live")}'
+             '<div id="fd-result" aria-live="polite"><p class="fd-note">Pick one or more to see where to look first.</p></div></div></div></div>')
     six = sections_html(r, P)
     plans = ''.join(f'<a href="{r}{u}"><small>{e(t)}</small><b>{e(n)} →</b></a>' for n, u, t in d['plans'])
     rd = ''.join(f'<li><a href="{e(u)}" rel="noopener">{e(t)}</a></li>' for t, u in d['reading'])
@@ -76,15 +119,27 @@ def page(quiz=False):
     html = html.replace('<main id="main" class="wrap">', '<main id="main" class="gd">', 1).replace('</head>', '<meta name="robots" content="noindex">\n</head>', 1)
     B.write(path + 'index.html', html)
 
-FILTER_JS = """<script>(function(){var N=%NAMES%;var box=document.querySelectorAll('.fd-opt input'),res=document.getElementById('fd-result'),clr=document.getElementById('fd-clear');
-function upd(){var c={},tips=[],n=0;box.forEach(function(b){if(b.checked){n++;b.parentNode.classList.add('on');tips.push(b.getAttribute('data-s'));b.getAttribute('data-p').split(',').forEach(function(k){c[k]=(c[k]||0)+1;});}else b.parentNode.classList.remove('on');});
-clr.hidden=!n;if(!n){res.innerHTML='<p class="fd-note">Pick one or more to see where to look first.</p>';return;}
-var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a]||a-b;}),h='<h3>Look at these first</h3><ol class="fd-look">';
-ks.slice(0,3).forEach(function(k){h+='<li><a href="#p'+k+'" data-open="p'+k+'"><b>'+N[k-1][0]+'</b> <span>'+N[k-1][1]+'</span></a></li>';});
-h+='</ol>';if(ks.length>3)h+='<p class="fd-note">Also possible: '+ks.slice(3).map(function(k){return '<a href="#p'+k+'" data-open="p'+k+'">'+N[k-1][0]+'</a>';}).join(', ')+'.</p>';
-if(n>1)h+='<p class="fd-note">Your picks overlap, which is common. Start with the first one or two and give a change six to eight weeks.</p>';
-h+='<ul class="fd-tips">'+tips.slice(0,3).map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';res.innerHTML=h;}
-box.forEach(function(b){b.addEventListener('change',upd);});clr.addEventListener('click',function(){box.forEach(function(b){b.checked=false;});upd();});})();</script>"""
+FILTER_JS = """<script>(function(){var N=%NAMES%;var box=[].slice.call(document.querySelectorAll('.fd-opt input')),res=document.getElementById('fd-result'),clr=document.getElementById('fd-clear');
+var zones=[].slice.call(document.querySelectorAll('.strand .zone, .fd-legend li')),secs=[].slice.call(document.querySelectorAll('.fd-acc'));
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+function upd(save){var c={},tips=[],n=0,picked=[],prim={};box.forEach(function(b){var on=b.checked;b.parentNode.classList.toggle('on',on);if(on){n++;picked.push(b.value);tips.push(b.getAttribute('data-s'));prim[b.getAttribute('data-p').split(',')[0]]=1;b.getAttribute('data-p').split(',').forEach(function(k){c[k]=(c[k]||0)+1;});}});
+var ks=Object.keys(c).sort(function(a,b){return (c[b]+(prim[b]?.5:0))-(c[a]+(prim[a]?.5:0))||a-b;}),top=ks.filter(function(k,i){return i<3||prim[k];}).slice(0,4);
+zones.forEach(function(z){var k=z.getAttribute('data-z');z.classList.toggle('on',top.indexOf(k)>-1);z.classList.toggle('dim',n>0&&top.indexOf(k)<0);});
+secs.forEach(function(s){s.classList.toggle('match',top.indexOf(s.getAttribute('data-n'))>-1);});
+document.querySelector('.fd-pickwrap').classList.toggle('picked',n>0);
+clr.hidden=!n;
+if(save!==false){try{var u=new URL(location.href);if(n)u.searchParams.set('picks',picked.join('-'));else u.searchParams.delete('picks');history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}}
+if(!n){res.innerHTML='<p class="fd-note">Pick one or more to see where to look first. The strand lights up as you go.</p>';return;}
+var h='<h3>'+(top.length>1?'Look at these first':'Look at this first')+'</h3><ol class="fd-look">';
+top.forEach(function(k){var m='';for(var i=0;i<n;i++)m+='<i'+(i<c[k]?' class="on"':'')+'></i>';
+h+='<li><a href="#p'+k+'" data-open="p'+k+'"><span class="fd-num">'+k+'</span><span class="fd-lk"><b>'+esc(N[k-1][0])+'</b><span>'+esc(N[k-1][1])+'</span></span><span class="fd-meter" aria-label="'+c[k]+' of your '+n+' picks"><span>'+m+'</span><small>'+c[k]+' of '+n+'</small></span></a></li>';});
+h+='</ol>';var rest=ks.filter(function(k){return top.indexOf(k)<0;});if(rest.length)h+='<p class="fd-note">Also possible: '+rest.map(function(k){return '<a href="#p'+k+'" data-open="p'+k+'">'+esc(N[k-1][0])+'</a>';}).join(', ')+'.</p>';
+h+='<ul class="fd-tips">'+tips.slice(0,3).map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';
+if(n>1)h+='<p class="fd-note">Picks often overlap. Start with the first one or two and give a change six to eight weeks.</p>';
+res.innerHTML=h;}
+box.forEach(function(b){b.addEventListener('change',upd);});clr.addEventListener('click',function(){box.forEach(function(b){b.checked=false;});upd();});
+try{var q=new URL(location.href).searchParams.get('picks');if(q){q.split('-').forEach(function(v){box.forEach(function(b){if(b.value===v)b.checked=true;});});}}catch(e){}
+upd(false);})();</script>"""
 
 QUIZ_JS = """<script>(function(){var box=document.querySelectorAll('.fd-opt input'),res=document.getElementById('fd-result'),wrap=document.getElementById('fq-secs'),clr=document.getElementById('fd-clear'),all=document.getElementById('fq-all');
 var secs=[].slice.call(wrap.querySelectorAll('.fd-acc'));
