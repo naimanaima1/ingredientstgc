@@ -125,10 +125,10 @@ def track_choice(r):
                'and JARA shows you which routine gives you your best days.')
     go = B.utm(JARA_URL + '/try', 'plan_end', content=f'{slug}_app')
     dl = B.utm(JARA_URL + path, 'plan_end', 'printables', f'{slug}_print')
-    return f'''<aside class="jara track" aria-label="Track this plan"><div class="track-in">
+    return f'''<aside class="jara track" id="track" aria-label="Track this plan"><div class="track-in">
     <h2>Track this plan <em>your way</em></h2>
     <div class="track-opts">
-      <div class="track-opt track-app"><span class="eyebrow">In the app</span><h3>Track it in JARA</h3><p>{app}</p><a class="btn" href="{go}">Try JARA free</a></div>
+      <div class="track-opt track-app"><span class="eyebrow">In the app</span><h3>{'Save this plan in JARA' if (STD[0] and plan) else 'Track it in JARA'}</h3><p>{app}</p><a class="btn" href="{go}">Try JARA free</a></div>
       <div class="track-opt track-hand"><span class="eyebrow">On paper</span><h3>Track it by hand</h3><p>{e(blurb)}</p>{lead_form(slug, name) or f'<a class="btn btn-line" href="{dl}">Get the free {e(name)}</a>'}</div>
     </div>
   </div></aside>'''
@@ -244,10 +244,12 @@ def gz_blocks(r, extra):
                 head, body = it[0], it[1]
                 tag = it[2] if len(it) > 2 else ''
                 hl = _ing_link(r, head) if b.get('link_ing') else e(head)
-                cards += (f'<li><span class="gz-card-n">{n:02d}</span>' + (f'<span class="gz-card-tag">{e(tag)}</span>' if tag else '')
+                cards += ('<li>' + ('' if STD[0] else f'<span class="gz-card-n">{n:02d}</span>') + (f'<span class="gz-card-tag">{e(tag)}</span>' if tag else '')
                           + f'<b>{hl}</b><p>{e(body)}</p></li>')
-            out += (f'<div class="gz-cards"><div class="gz-cards-head"><span class="pc-label">{e(b["title"])}</span>'
-                    f'<span class="gz-swipe" aria-hidden="true">More &rarr;</span></div>'
+            grid = STD[0] and (b.get('grid') or len(b['items']) <= 4)
+            swipe = '' if grid else (f'<span class="gz-swipe" aria-hidden="true">Swipe for {e(b["title"].lower())} &rarr;</span>' if STD[0] else '<span class="gz-swipe" aria-hidden="true">More &rarr;</span>')
+            out += (f'<div class="gz-cards{" gz-cards-grid" if grid else ""}"><div class="gz-cards-head"><span class="pc-label">{e(b["title"])}</span>'
+                    f'{swipe}</div>'
                     f'<ul aria-label="{e(b["title"])}">{cards}</ul></div>')
         elif t == 'vs':
             cols = ''.join(f'<div><span class="gz-kicker">{e(a)}</span><p>{e(c)}</p></div>' for a, c in b['items'])
@@ -264,7 +266,8 @@ def gz_blocks(r, extra):
                     + f'</summary><div class="gz-fold-in">{inner}</div></details>')
         elif t == 'edit':
             strip = prod_strip(r, b['use'], False, b.get('label', 'What to use'))
-            out += strip.replace('class="pc-wrap"', 'class="pc-wrap pc-grid"', 1) if b.get('grid') else strip
+            cls = 'pc-grid' if b.get('grid') else ('pc-grid pc-stack' if (STD[0] and len(b['use']) <= 3) else '')
+            out += strip.replace('class="pc-wrap"', f'class="pc-wrap {cls}"', 1) if cls else strip
         elif t == 'ladder':
             # Ingredients ranked by the strength of the evidence: one vertical list, no side scrolling.
             tiers, total = '', len(b['tiers'])
@@ -289,8 +292,10 @@ def gz_blocks(r, extra):
             out += f'<div class="gz-list"><span class="pc-label">{e(b["title"])}</span><ul>{items}</ul></div>'
     return out
 
+STD = [False]   # page standard on (preview pages only): see content notes in the hair plans doc
+
 def gz_lockin(extra, n=None):
-    label = f'Lock-in #{n:02d}' if n else 'The lock-in'
+    label = 'Lock-in' if STD[0] else (f'Lock-in #{n:02d}' if n else 'The lock-in')
     return (f'<p class="gz-lock"><span class="gz-kicker">{label}</span>{e(extra["lockin"])}</p>' if extra.get('lockin') else '')
 
 def hero_cta(d):
@@ -300,7 +305,7 @@ def hero_cta(d):
         name = TRACK[slug][1][0]
         return (lead_form(slug, name, 'hero-guide', d.get('hero_button'), short=True)
                 + f'<a class="gd-skip" href="#routine">{e(d.get("go_link", "Read the article"))} &darr;</a>')
-    return f'<a class="gd-go" href="#routine">{e(d.get("go", "Start with the routine"))} →</a>{hero_print(d)}'
+    return f'<a class="gd-go" href="#routine">{e(d.get("go", "Start with the routine"))} {"&darr;" if STD[0] else "→"}</a>{hero_print(d)}'
 
 def hero_print(d):
     """A second hero button to the plan's free printable, when the page asks for one."""
@@ -322,8 +327,9 @@ def section(id_, title, intro, inner, cls=''):
 def page(d):
     r = '../../'
     SLUG[0] = d.get('track_as', d['slug'])
+    STD[0] = bool(d.get('std'))
     def save():
-        if d.get('email_first'):
+        if d.get('email_first') or d.get('std'):   # standard: one conversion block, at the end
             return
         if not any('jara-save' in x for x in out):
             out.append(jara('track', r, d.get('jara')))
@@ -335,7 +341,7 @@ def page(d):
     if d.get('causes'):
         c = d['causes']
         items = ''.join(f'<li><h3>{e(t)}</h3><p>{e(what)}</p><p class="gd-why">{e(why)}</p></li>' for t, what, why in c['items'])
-        bk = '<span class="gz-book" aria-hidden="true">00</span>' if d.get('openers') else ''
+        bk = '<span class="gz-book" aria-hidden="true">00</span>' if (d.get('openers') and not d.get('std')) else ''
         out.append(section('why', c['title'], c.get('intro'), bk and f'{bk}<ul class="gd-causes">{items}</ul>' or f'<ul class="gd-causes">{items}</ul>', 'gz-bk' if bk else ''))
         jump.append(('why', c.get('jump', c['title'])))
 
@@ -417,11 +423,11 @@ def page(d):
                         fn = extra.get('image') or f"{d['slug']}-w{wi}-s{n}.jpg"
                         img = (f'<img src="../../assets/img/{e(fn)}" alt="{e(extra.get("image_alt", ""))}" loading="lazy"'
                                + (f' style="object-position:{e(extra["image_pos"])}"' if extra.get('image_pos') else '') + '>') if os.path.exists(os.path.join(B.ROOT, 'src', 'img', fn)) else ''
-                        quote = f'<blockquote class="gz-quote"><p>{e(extra["quote"])}</p><cite>The Good Coil</cite></blockquote>' if extra.get('quote') else ''
+                        quote = f'<blockquote class="gz-quote"><p>{e(extra["quote"])}</p><cite>The Good Coil</cite></blockquote>' if (extra.get('quote') and not d.get('std')) else ''
                         body2 = f'<p class="gz-lead">{e(x)}</p>{quote}{rich}{strip}{deeper}{gz_lockin(extra, k + 1)}{note}'
                         gz += (f'<section class="gz-open" id="step-{k + 1}"><figure class="gz-open-img">{img}</figure>'
-                               f'<div class="gz-open-txt"><span class="gz-open-n" aria-hidden="true">{k + 1:02d}</span>'
-                               f'<span class="gz-kicker">{e(ro.get("chapter", "Step"))} {k + 1:02d}</span><h3>{e(t)}</h3>{dek}</div></section>'
+                               f'<div class="gz-open-txt">{"" if d.get("std") else f"<span class=gz-open-n aria-hidden=true>{k + 1:02d}</span>"}'
+                               f'<span class="gz-kicker">{e(ro.get("chapter", "Step"))} {f"{k + 1} of {len(w["steps"])}" if d.get("std") else f"{k + 1:02d}"}</span><h3>{e(t)}</h3>{dek}</div></section>'
                                f'<section class="gz-step gz-col" data-tone="{tone}"><div class="gz-txt gz-colin">{body2}</div></section>')
                         k += 1
                         continue
@@ -575,7 +581,7 @@ def page(d):
             src += '<p class="tp-ref gz-sources"><b>Sources</b> ' + ' · '.join(f'<a href="{e(u)}" rel="noopener">{e(t)}</a>' for t, u in en['sources']) + '</p>'
         notes = ''.join(f'<p>{e(x)}</p>' for x in en.get('notes', []))
         out.append(f'''<section class="gd-sec gd-ink" id="end"><div class="tp-in">
-  <div class="gd-derm"><div>{'<span class="gz-book" aria-hidden="true">06</span>' if d.get('openers') else ''}<h2>{e(en['title'])}</h2>{notes}{src}</div><div>{right}</div></div>
+  <div class="gd-derm"><div>{'<span class="gz-book" aria-hidden="true">06</span>' if (d.get('openers') and not d.get('std')) else ''}<h2>{e(en['title'])}</h2>{notes}{src}</div><div>{right}</div></div>
   {guide_section(d.get('track_as', d['slug']), TRACK[d.get('track_as', d['slug'])][1][0]) if d.get('email_first') else ''}
 </div></section>''')
         if d.get('email_first'):
@@ -587,6 +593,8 @@ def page(d):
         else:
             out.append(jara('end', r, d.get('jara')))
 
+    if d.get('std') and 'id="track"' in ''.join(out):
+        jump.append(('track', d.get('track_jump', 'Track it')))
     jump_html = ''.join(f'<a href="#{a}">{e(b)}</a>' for a, b in jump)
     hero_cls = 'gd-hero gz-hero' if d.get('layout') == 'guided' else 'gd-hero'
     body = f'''<section class="{hero_cls}">
@@ -603,11 +611,12 @@ def page(d):
 {''.join(out)}
 <script src="{r}assets/guide.js" defer></script>
 <p class="source tp-in tp-source"><span>The Good Coil hair plan · Ref {e(d['id'])}</span><a href="{r}plans/">All hair plans</a><a href="{r}about/">How we write these</a></p>'''
-    html = B.shell(r, f"{d['name']} · The Good Coil", d.get('description', d['tagline']), body, f"plans/{d['slug']}/", 'plans')
+    outp = d.get('_out', f"plans/{d['slug']}/")
+    html = B.shell(r, f"{d['name']} · The Good Coil", d.get('description', d['tagline']), body, outp, 'plans')
     html = html.replace('<main id="main" class="wrap">', '<main id="main" class="gd">', 1)
-    if d.get('hidden'):  # preview versions: reachable by link, never indexed or listed
+    if d.get('hidden') or d.get('_out'):  # preview versions: reachable by link, never indexed or listed
         html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>', 1)
-    B.write(f"plans/{d['slug']}/index.html", html)
+    B.write(outp + 'index.html', html)
     return d
 
 def index_page(guides):

@@ -828,6 +828,8 @@ def main():
     plan_lock.check(cat)                   # warn loudly if plan product ids drifted from the catalog
     import guide
     guides = guide.build()                 # the live hair plans
+    import plan_preview
+    plan_preview.build()                   # hidden page-standard previews at /test-program/<plan>/
     plan_urls = [f"plans/{g['slug']}/" for g in guides if not g.get('hidden')]
     import products as PR
     PR.build()

@@ -1793,3 +1793,11 @@ body:has(.iv2) .nav-cta{white-space:normal;text-align:center;line-height:1.2}
 .fd-credit{margin-top:34px;padding:12px 16px;border:2px dashed var(--ink);font-size:14px}
 @media(max-width:760px){.fd-t th,.fd-t td{display:block;padding:4px 0}.fd-t tr{display:block;padding:10px 0;border-top:1px solid var(--line)}.fd-t thead{display:none}.fd-t th,.fd-t td{border:0}}
 .fd-p p,.fd-banner,.fd-credit,.fd-note{max-width:66ch}.fd-p p{margin-top:10px}.fd-banner{font-size:15px}.fd-credit,.fd-note{font-size:15px}
+
+/* page standard (preview): 4 or fewer cards sit in a grid, 3 or fewer products stack */
+.gz-cards-grid ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;scroll-snap-type:none;margin:0;padding:0 0 8px;gap:12px}
+.gz-cards-grid li{flex:none;min-width:0}
+.pc-stack .pc{flex-basis:100%}
+@media(max-width:420px){.gz-cards-grid li{padding:14px 12px 16px}}
+.gz-col .gz-cards-grid ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;scroll-snap-type:none;gap:12px;padding:0 0 8px;margin:0}
+.gz-col .gz-cards-grid li{flex:none;min-width:0}
