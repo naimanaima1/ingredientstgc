@@ -1,7 +1,7 @@
 {
  "slug": "fiber-draft",
- "title": "Why your hair behaves the way it does",
- "lede": "Dry, rough, coated, breaking: the same word can describe hair in very different states. This guide gives you six things to look at, so you can work out what is going on before you change your products.",
+ "title": "Before you buy another product",
+ "lede": "Dry, rough, coated or breaking can each have more than one cause. Pick what you notice, and we'll point you to the one or two things to look at first.",
  "banner": "DRAFT, not published. The six names and their order come from an AI summary of Acacia Hair's Fiber Ecology framework and are NOT yet confirmed with Acacia. Credit, link and permitted wording are still to come.",
  "intro": [
   "Most hair advice starts with your curl pattern or your porosity. Those are useful, but two people with the same porosity can need very different care. A more useful question is what has happened to the strand, and what is sitting on it now.",
@@ -21,7 +21,7 @@
     "Condition with enough slip to cover every section, then add a water-based leave-in to damp hair.",
     "Humectants help hair hold on to water once it is there. They do not open the strand.",
     "If water still beads up, check the surface first (see Product buildup).",
-    "Products described as low-pH or pH-balanced sit at about 5.5 or below, which helps keep the cuticle flat. Well above that, the cuticle scales can lift."
+    "Products labeled low-pH or pH-balanced sit around 5.5 or below, which helps keep the cuticle flat."
    ],
    "ing": [
     "Glycerin",
@@ -45,7 +45,7 @@
    "see": "Hair feels rough or brittle, tangles more, and does not hold moisture the way it used to.",
    "does": "You cannot undo it, but you can limit more. For sun, the most reliable protection is covering your hair. Leave-on products with UV filters or antioxidants may help, but there is no standard test for hair sun protection, and rinse-off products leave very little behind. For hair that has already had sun, bleach, color or heat: space out the chemical services, cut back on high heat, and condition consistently. Antioxidants such as tocopherol may reduce oxidative wear in lab studies, but the effect is small. Bond-support treatments are an option for chemically damaged hair, as part of a plan and not a repair.",
    "plan": "Mega growth and retention",
-   "head": "Rough and brittle after colour, heat or sun",
+   "head": "Rough and brittle after color, heat or sun",
    "label": "Oxidation",
    "steps": [
     "Cover your hair in strong sun. It is the most reliable protection.",
@@ -76,7 +76,7 @@
     "Polyquaternium-11",
     "C13-15 Alkane"
    ],
-   "tip": "UV filters block or absorb UV. Antioxidants neutralize free radicals. They do different jobs, and neither undoes damage you already have. Most antioxidant evidence comes from skin, and no standard test exists for hair sun protection. Hair-care ingredient lists are a guide, not a guarantee: concentration matters.",
+   "tip": "UV filters block or absorb UV; antioxidants neutralize free radicals. They do different jobs, and neither undoes damage you already have. There's no standard test for hair sun protection yet, and concentration matters, so treat an ingredient list as a guide.",
    "tags": [
     "uv filter",
     "heat protectant",
@@ -155,7 +155,7 @@
    "head": "Stretches too far, or snaps",
    "label": "Strand strength",
    "steps": [
-    "List what has been hard on your hair: bleach, relaxers, colour, repeated heat.",
+    "List what has been hard on your hair: bleach, relaxers, color, repeated heat.",
     "Cut back on what you can, and condition consistently.",
     "Use protein or bond-support treatments on purpose, not every wash."
    ],
@@ -203,7 +203,7 @@
   }
  ],
  "overlap": [
-  "The six overlap. Bleach changes the surface, which changes how water behaves on the strand, which makes it easier to snag and break. That is why swapping products at random so rarely fixes anything.",
+  "The six overlap. Bleach roughens the surface, which changes how water gets in, which makes the strand easier to snag and break. That's why swapping products at random rarely fixes anything.",
   "Start with one or two things, not all six, and give a change six to eight weeks before you judge it."
  ],
  "plans_h": "Where to go next",
@@ -248,11 +248,11 @@
    "https://pubmed.ncbi.nlm.nih.gov/23123594/"
   ]
  ],
- "foot": "Descriptions, not verdicts: every head of hair is different.",
+ "foot": "",
  "eyebrow": "Article · hair science",
- "hero_go": "Find what you're noticing",
- "start_h": "What are you noticing?",
- "start_note": "Tap everything that sounds like your hair. We'll show what to look at first. These are clues, not a diagnosis.",
+ "hero_go": "Pick what you notice",
+ "start_h": "What do you notice?",
+ "start_note": "Pick everything that sounds like your hair. These are clues, not a diagnosis.",
  "start": [
   [
    "My hair feels dry soon after washing",
@@ -305,7 +305,7 @@
    "Check the surface before assuming low porosity."
   ],
   [
-   "My colour or bleach has changed how my hair feels",
+   "My color or bleach has changed how my hair feels",
    [
     2,
     5
@@ -313,5 +313,6 @@
    "Limit further damage first, then look at what supports the inside of the strand."
   ]
  ],
- "start_foot": "Start with one or two things and give a change six to eight weeks before you judge it."
+ "start_foot": "Pick the plan closest to what you noticed, and give each change six to eight weeks before you judge it.",
+ "hero_tag": "Six things to check, matched to what you notice."
 }

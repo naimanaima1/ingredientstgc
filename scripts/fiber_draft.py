@@ -43,7 +43,7 @@ if(location.hash)open(location.hash.slice(1));window.addEventListener('hashchang
 
 def hero(d, P, quiz):
     title = 'What is your hair telling you?' if quiz else d['title']
-    tag = 'Tap what you notice. We show only the parts that match.' if quiz else 'Six things to look at before you change your products.'
+    tag = 'Tap what you notice. We show only the parts that match.' if quiz else d.get('hero_tag', 'Six things to look at before you change your products.')
     return f'''<section class="gd-hero fd-hero"><div class="gd-copy"><span class="eyebrow">{'Quiz' if quiz else 'Article'} · hair science</span><h1>{e(title)}</h1>
 <p class="gd-tag"><em>{e(tag)}</em></p><p class="gd-intro">{e(d['lede'])}</p>
 <a class="gd-go" href="#start">{e(d['hero_go'])} &darr;</a></div>
@@ -66,10 +66,10 @@ def page(quiz=False):
         out.append(sec('six', 'Where to look', f'<div id="fq-secs" class="fq-secs">{six}</div><p><button type="button" class="fd-all" id="fq-all" hidden>See all six</button> <a class="fd-fine" href="{r}fiber-draft/">Read the full article instead →</a></p>'))
     else:
         out.append(sec('six', 'The six things to look at', f'<div class="prose"><p>{e(d["overlap"][0])}</p></div>{six}'))
-    out.append(sec('next', 'Start with one or two', f'<p>{e(d["start_foot"])}</p><div class="tp-next">{plans}</div>', 'gd-ink', None))
-    out.append(f'<section class="gd-sec gd-paper"><div class="tp-in"><p class="fd-credit">{e(d["credit"])}</p><h2 class="fd-h">{e(d["reading_h"])}</h2><ul class="fd-read">{rd}</ul><p class="fd-note">{e(d["foot"])}</p></div></section>')
+    out.append(sec('next', d.get('plans_h', 'Where to go next'), f'<p>{e(d["start_foot"])}</p><div class="tp-next">{plans}</div>', 'gd-ink', None))
+    out.append(f'<section class="gd-sec gd-paper"><div class="tp-in"><p class="fd-credit">{e(d["credit"])}</p><h2 class="fd-h">{e(d["reading_h"])}</h2><ul class="fd-read">{rd}</ul>{f'<p class="fd-note">{e(d["foot"])}</p>' if d.get("foot") else ''}</div></section>')
     banner = f'<p class="fd-banner" role="note">{e(d["banner"])}</p>'
-    body = banner + hero(d, P, quiz) + '<nav class="gd-jump" aria-label="On this page">' + ''.join(f'<a href="#{a}">{e(b)}</a>' for a, b in jump) + '</nav>' + ''.join(out) + (QUIZ_JS if quiz else FILTER_JS.replace('%NAMES%', json.dumps([[p['label'], p['head']] for p in P]))) + SCRIPT_OPEN
+    body = banner + hero(d, P, quiz) + '<nav class="gd-jump fd-jump" aria-label="On this page">' + ''.join(f'<a href="#{a}">{e(b)}</a>' for a, b in jump) + '</nav>' + ''.join(out) + (QUIZ_JS if quiz else FILTER_JS.replace('%NAMES%', json.dumps([[p['label'], p['head']] for p in P]))) + SCRIPT_OPEN
     title = ('What is your hair telling you?' if quiz else d['title']) + ' · The Good Coil Library'
     path = 'test-program/fiber-quiz/' if quiz else 'fiber-draft/'
     html = B.shell(r, title, d['lede'], body, path, '')

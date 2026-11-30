@@ -1864,3 +1864,14 @@ body:has(.iv2) .nav-cta{white-space:normal;text-align:center;line-height:1.2}
 .gd .fd-picks{margin-top:14px}
 .gd .fd-banner{display:block;width:100%;box-sizing:border-box;border-width:0 0 1px 0;margin:14px 0 0;padding:12px 4.5%;font-size:14px}
 @media(max-width:760px){.fd-hero-art ol{grid-template-columns:repeat(2,minmax(0,1fr))}.fd-hero-art b{font-size:13px}}
+
+/* fiber page, phone and copy polish (scoped to the fiber pages) */
+.fd-credit{margin-bottom:28px}
+.fd-read a{font-weight:500}
+.fd-prod li a,.fd-ing li a{display:inline-block;padding:8px 0;min-height:24px}
+@media(max-width:760px){
+  .fd-jump{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;position:sticky;top:0}
+  .fd-jump::-webkit-scrollbar{display:none}
+  .fd-jump a{flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line);padding:13px 16px;white-space:nowrap}
+  .fd-hero-art{padding:22px 6% 24px}
+}
