@@ -1,5 +1,5 @@
-// Draft homepage: the Find / Paste toggle (arrow keys), product search from data/catalog.json, and the
-// hand-off to the product page or the label decoder. No data leaves the browser.
+// Homepage: the Find / Paste toggle (arrow keys), product search from data/find.json, and the label card
+// that updates in place for a chosen product or a pasted list. No data leaves the browser.
 (function () {
   const R = window.HB_ROOT || '', $ = id => document.getElementById(id);
   const C = window.DX_CORE, ROOT = R;
@@ -27,7 +27,7 @@
 
   function render(items, src, example) {
     xs = C.read(items);
-    
+    if ($('mini-tag')) $('mini-tag').textContent = example ? 'Example' : src ? 'Product' : 'Pasted list';
     $('btl-name').innerHTML = src ? `<a href="${ROOT}products/${src.s}/">${esc(src.n)}</a>` : 'Your label';
     $('mini-q').innerHTML = CHECKS.map(([name, cs], i) => {
       let yes, val;
@@ -78,24 +78,33 @@
   let cat = null, sel = -1, shown = [];
   const inp = $('tf'), list = $('tf-list'), msg = $('hb-msg');
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-  const load = () => cat ? Promise.resolve(cat) : fetch(R + 'data/catalog.json').then(r => r.json()).then(j => (cat = j.products.map(p => ({ s: p.slug, n: [p.brand, p.name].filter(Boolean).join(' '), k: norm([p.brand, p.name].join(' ')) }))));
+  // same list the full decoder uses (data/find.json: s slug, n name, b brand, i ingredients)
+  const load = () => cat ? Promise.resolve(cat) : fetch(R + 'data/find.json').then(r => r.json()).then(j => (cat = j.map(p => Object.assign({ k: norm(p.b + ' ' + p.n) }, p)))).catch(() => (cat = []));
+  const close = () => { list.hidden = true; list.innerHTML = ''; inp.setAttribute('aria-expanded', 'false'); sel = -1; };
   function show(q) {
     q = norm(q);
-    shown = q ? cat.filter(p => q.split(' ').every(w => p.k.includes(w))).slice(0, 8) : [];
-    list.innerHTML = shown.map((p, i) => `<li role="option" id="tf-o${i}" data-i="${i}">${esc(p.n)}</li>`).join('');
+    shown = q.length > 1 ? cat.filter(p => q.split(' ').every(w => p.k.includes(w))).slice(0, 7) : [];
+    list.innerHTML = shown.map((p, i) => `<li role="option" id="tf-o${i}" data-i="${i}"><b>${esc(p.n)}</b><span>${esc(p.b)} · ${p.i.length} ingredients</span></li>`).join('');
     list.hidden = !shown.length; inp.setAttribute('aria-expanded', String(!!shown.length)); sel = -1; msg.textContent = '';
   }
-  const go = p => { location.href = R + 'products/' + p.s + '/'; };
+  // choosing a product reads its label right here on the page; the card links on to the full page
+  const go = p => {
+    close(); inp.value = p.n; msg.textContent = '';
+    render(p.i, p, false);
+    window.tgcTrack && tgcTrack('label_lookup', { product: p.n, brand: p.b });
+    if (window.matchMedia && matchMedia('(max-width: 760px)').matches) $('card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
   inp.addEventListener('focus', load);
   inp.addEventListener('input', () => load().then(() => show(inp.value)));
-  list.addEventListener('mousedown', ev => { const li = ev.target.closest('li'); if (li) { ev.preventDefault(); go(shown[+li.dataset.i]); } });
+  list.addEventListener('mousedown', ev => { const li = ev.target.closest('li[data-i]'); if (li) { ev.preventDefault(); go(shown[+li.dataset.i]); } });
+  document.addEventListener('click', ev => { if (!inp.contains(ev.target) && !list.contains(ev.target)) close(); });
   inp.addEventListener('keydown', ev => {
     if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
       if (!shown.length) return; ev.preventDefault();
       sel = (sel + (ev.key === 'ArrowDown' ? 1 : -1) + shown.length) % shown.length;
       list.querySelectorAll('li').forEach((li, i) => li.setAttribute('aria-selected', String(i === sel)));
       inp.setAttribute('aria-activedescendant', 'tf-o' + sel);
-    } else if (ev.key === 'Escape') { list.hidden = true; }
+    } else if (ev.key === 'Escape') { close(); }
   });
   $('mp-find').addEventListener('submit', ev => {
     ev.preventDefault();
@@ -109,7 +118,11 @@
     ev.preventDefault();
     const t = $('tt').value.trim();
     if (!t) return $('tt').focus();
-    location.href = R + 'label-decoder/#t=' + encodeURIComponent(t);
+    const items = C.split(t);
+    if (!items.length) return $('tt').focus();
+    render(items, null, false);
+    window.tgcTrack && tgcTrack('label_pasted', { ingredients: items.length });
+    if (window.matchMedia && matchMedia('(max-width: 760px)').matches) $('card').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   const ex = window.MINI_EXAMPLE;

@@ -1773,3 +1773,11 @@ body:has(.iv2) .nav-cta{white-space:normal;text-align:center;line-height:1.2}
 .hb-rot.js-rot .hb-rot-i{white-space:nowrap}.hb-rot.js-rot{height:1.6em}
 
 .foot-look{margin:0 0 36px;max-width:720px}.foot-look h2{font-size:clamp(24px,2.6vw,34px)}
+/* Homepage search: one outline only, readable dropdown (the hero is dark, so the list sets its own ink text) */
+.mini-find .hb-row input{outline:none;border:1px solid rgba(248,247,242,.42)}
+.mini-find .hb-row input:focus,.mini-find .hb-row input:focus-visible{outline:none;border-color:var(--citrus);box-shadow:0 0 0 1px var(--citrus);background:rgba(248,247,242,.12)}
+.mini-find .f-list{color:var(--ink);background:#fffef9}
+.mini-find .f-list li{color:var(--ink)}
+.mini-find .f-list li span{color:var(--muted)}
+.mini-find .f-list li:hover,.mini-find .f-list li[aria-selected=true]{background:var(--citrus)}
+.mini-find .f-list li:hover span,.mini-find .f-list li[aria-selected=true] span{color:var(--ink)}
