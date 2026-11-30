@@ -1,8 +1,8 @@
 {
  "slug": "fiber-draft",
- "title": "Why your hair behaves the way it does: six things to look at",
+ "title": "Why your hair behaves the way it does",
  "lede": "Dry, rough, coated, breaking: the same word can describe hair in very different states. This guide gives you six things to look at, so you can work out what is going on before you change your products.",
- "banner": "DRAFT, not published. The six pillar names and their order come from an AI summary of Acacia Hair's Fiber Ecology framework and are NOT yet confirmed with Acacia. Credit, link and permitted wording are still to come. Wording below is ours, written from general hair science.",
+ "banner": "DRAFT, not published. The six names and their order come from an AI summary of Acacia Hair's Fiber Ecology framework and are NOT yet confirmed with Acacia. Credit, link and permitted wording are still to come.",
  "intro": [
   "Most hair advice starts with your curl pattern or your porosity. Those are useful, but two people with the same porosity can need very different care. A more useful question is what has happened to the strand, and what is sitting on it now.",
   "The six things below are a way of organizing that question. They are a framework for thinking, not six measurements anyone can take of your hair. Researchers who study hair describe its physical, mechanical and chemical properties as interdependent, which is why one symptom rarely has one cause."
@@ -13,83 +13,132 @@
    "q": "How easily can water get onto and into each strand?",
    "see": "Water beads up or takes a long time to soak in. Hair feels dry again soon after washing.",
    "does": "Wetting hair thoroughly, conditioning, and water-based leave-ins help. Humectants help hair hold on to water once it is there. A coating on the outside of the strand can make hair resist water, so check the surface first (see Surface deposition).",
-   "plan": "Deep moisture and protein"
+   "plan": "Deep moisture and protein",
+   "head": "Water beads up instead of soaking in",
+   "label": "Water access",
+   "steps": [
+    "Wet your hair thoroughly before you shampoo, and give it time to soak.",
+    "Condition with enough slip to cover every section, then add a water-based leave-in to damp hair.",
+    "Humectants help hair hold on to water once it is there. They do not open the strand.",
+    "If water still beads up, check the surface first (see Product buildup)."
+   ],
+   "ing": [
+    "Glycerin",
+    "Panthenol",
+    "Aloe Barbadensis Leaf Juice",
+    "Cetearyl Alcohol",
+    "Behentrimonium Methosulfate"
+   ],
+   "tip": "Hair that is slow to wet does not automatically have low porosity. Oils, styling polymers and buildup can do it too."
   },
   {
    "n": "Oxidation status",
    "q": "How much chemical wear from sun, bleach, color and heat has the strand had?",
    "see": "Hair feels rough or brittle, tangles more, and does not hold moisture the way it used to.",
    "does": "You cannot undo it, but you can limit more. For sun, the most reliable protection is covering your hair. Leave-on products with UV filters or antioxidants may help, but there is no standard test for hair sun protection, and rinse-off products leave very little behind. For hair that has already had sun, bleach, color or heat: space out the chemical services, cut back on high heat, and condition consistently. Antioxidants such as tocopherol may reduce oxidative wear in lab studies, but the effect is small. Bond-support treatments are an option for chemically damaged hair, as part of a plan and not a repair.",
-   "plan": "Mega growth and retention"
+   "plan": "Mega growth and retention",
+   "head": "Rough and brittle after colour, heat or sun",
+   "label": "Oxidation",
+   "steps": [
+    "Cover your hair in strong sun. It is the most reliable protection.",
+    "Space out chemical services, cut back on high heat, and use a heat protectant when you style with heat.",
+    "Condition consistently. Bond-support treatments can help chemically damaged hair, as part of a plan.",
+    "Leave-on products with UV filters or antioxidants may help a little. Rinse-offs leave very little behind."
+   ],
+   "ing": [
+    "Tocopherol",
+    "Camellia Sinensis Leaf Extract"
+   ],
+   "tip": "An antioxidant in the formula does not mean meaningful sun protection, and there is no standard test for hair. Damage you already have cannot be undone, only limited."
   },
   {
    "n": "Mineral load",
    "q": "Are minerals from water or the environment building up on the strand?",
    "see": "Hair looks dull, feels rough, or is hard to condition, especially if you live somewhere with hard water.",
    "does": "Find out how hard your water is. Hair picks up calcium and magnesium from tap water, and chemically damaged hair picks up more. If you think minerals are the problem, a chelating shampoo is the tool for the job: it binds the minerals so they rinse out. Follow with conditioner. Evidence that hard water weakens hair is mixed, so think of this as fixing how hair feels and behaves, not its strength.",
-   "plan": "Deep moisture and protein"
+   "plan": "Deep moisture and protein",
+   "head": "Dull even right after conditioning",
+   "label": "Mineral buildup",
+   "steps": [
+    "Find out how hard your water is.",
+    "If you think minerals are the problem, use a chelating shampoo now and then. It binds minerals so they rinse out.",
+    "Follow with conditioner, and adjust how often by how your hair responds."
+   ],
+   "ing": [
+    "Disodium EDTA",
+    "Tetrasodium EDTA",
+    "Sodium Phytate"
+   ],
+   "tip": "Chelating and clarifying are not the same job. Clarifying removes product and oil, chelating binds minerals. Evidence that hard water weakens hair is mixed, so aim for how hair feels and behaves."
   },
   {
    "n": "Surface deposition",
    "q": "What is sitting on the outside of the strand?",
    "see": "Hair feels coated, waxy, limp or sticky. Products seem to stop working.",
    "does": "Deposits are not bad by default. Conditioners are designed to stay on the hair, and that is what gives slip. Trouble starts when layers stack up. Match the weight of your products to your hair, layer on purpose, and cleanse enough to start fresh.",
-   "plan": "Deep moisture and protein"
+   "plan": "Deep moisture and protein",
+   "head": "Coated, waxy or limp",
+   "label": "Product buildup",
+   "steps": [
+    "Count how many products you layer. Fewer is a fair test.",
+    "Match product weight to your hair and your style.",
+    "Cleanse enough to start fresh, then see how hair feels."
+   ],
+   "ing": [
+    "Dimethicone",
+    "Cetearyl Alcohol",
+    "Mineral Oil",
+    "PVP",
+    "Polyquaternium-7"
+   ],
+   "tip": "Buildup is not automatically bad. A conditioning film gives slip. The question is whether it is helping your hair or getting in the way."
   },
   {
    "n": "Internal fiber integrity",
    "q": "What shape is the inside of the strand in?",
    "see": "Hair snaps with little tension, feels weak or overly stretchy, or will not hold its shape.",
    "does": "Reduce what is damaging it, condition consistently, and use protein or bond-support treatments on purpose, not every wash. They can change how damaged hair feels and behaves. They do not rebuild a strand.",
-   "plan": "Mega growth and retention"
+   "plan": "Mega growth and retention",
+   "head": "Stretches too far, or snaps",
+   "label": "Strand strength",
+   "steps": [
+    "List what has been hard on your hair: bleach, relaxers, colour, repeated heat.",
+    "Cut back on what you can, and condition consistently.",
+    "Use protein or bond-support treatments on purpose, not every wash."
+   ],
+   "ing": [
+    "Hydrolyzed Keratin",
+    "Hydrolyzed Wheat Protein",
+    "Hydrolyzed Silk",
+    "Ceramide NP"
+   ],
+   "tip": "Protein and bond-support treatments work differently and are not interchangeable. They change how damaged hair feels and behaves. They do not rebuild a strand."
   },
   {
    "n": "Mechanical history",
    "q": "How much physical wear has the strand had since it grew?",
    "see": "Split ends, breakage along the length, single-strand knots, thin ends, constant tangling.",
    "does": "Detangle wet, with plenty of slip, in sections. Choose low-tension styles, protect hair at night with satin, and trim ends that have split. The hair at your ends has had the most wear.",
-   "plan": "Edge Growth Plan"
+   "plan": "Edge Growth Plan",
+   "head": "Split ends, knots and thin ends",
+   "label": "Wear and tear",
+   "steps": [
+    "Detangle wet, with plenty of slip, in sections.",
+    "Choose low-tension styles and protect hair at night with satin.",
+    "Trim ends that have split. They have had the most wear."
+   ],
+   "ing": [
+    "Behentrimonium Methosulfate",
+    "Cetrimonium Chloride",
+    "Amodimethicone",
+    "Cetyl Alcohol"
+   ],
+   "tip": "Products can reduce friction, but technique matters just as much. A very slippery conditioner will not make up for rough detangling."
   }
  ],
  "overlap": [
   "The six overlap. Bleach changes the surface, which changes how water behaves on the strand, which makes it easier to snag and break. That is why swapping products at random so rarely fixes anything.",
   "Start with one or two things, not all six, and give a change six to eight weeks before you judge it."
- ],
- "table_h": "What are you noticing?",
- "table_note": "These are clues, not a diagnosis. Hair that is slow to wet does not automatically have low porosity: buildup, oils and styling habits can all do it.",
- "table": [
-  [
-   "Hair gets wet slowly",
-   "Surface deposition, water accessibility"
-  ],
-  [
-   "Rough and brittle",
-   "Oxidation, internal integrity, mechanical history"
-  ],
-  [
-   "Coated, waxy or limp",
-   "Surface deposition, mineral load"
-  ],
-  [
-   "Dull despite conditioning",
-   "Mineral load, surface deposition, oxidation"
-  ],
-  [
-   "Stretches a lot, or snaps",
-   "Internal integrity, mechanical history"
-  ],
-  [
-   "Tangles constantly",
-   "Mechanical history, surface deposition, water accessibility"
-  ],
-  [
-   "Curls will not form consistently",
-   "Water accessibility, surface deposition, internal integrity"
-  ],
-  [
-   "Ends break despite moisturizing",
-   "Mechanical history, internal integrity"
-  ]
  ],
  "plans_h": "Where to go next",
  "plans": [
@@ -104,9 +153,9 @@
    "For hair that never seems to get longer."
   ],
   [
-   "Edge Growth Plan",
+   "Edge growth plan",
    "plans/edge-growth-plan/",
-   "For thinning or fragile edges."
+   "For thin or fragile edges."
   ]
  ],
  "credit": "[PENDING: credit and link to Acacia Hair's Fiber Ecology framework and ebook; permitted wording.]",
@@ -133,5 +182,62 @@
    "https://pubmed.ncbi.nlm.nih.gov/23123594/"
   ]
  ],
- "foot": "Descriptions, not verdicts: every head of hair is different."
+ "foot": "Descriptions, not verdicts: every head of hair is different.",
+ "eyebrow": "Article · hair science",
+ "hero_go": "Find what you're noticing",
+ "start_h": "What are you noticing?",
+ "start_note": "Pick the one that sounds most like your hair. These are clues, not a diagnosis, and more than one thing can be going on.",
+ "start": [
+  [
+   "My hair feels dry soon after washing",
+   [
+    1,
+    4
+   ],
+   "Check for oils and product films before assuming low porosity, and see how your hair behaves right after cleansing."
+  ],
+  [
+   "My hair feels coated, waxy or weighed down",
+   [
+    4,
+    3
+   ],
+   "Try fewer layers for a few washes and cleanse to start fresh."
+  ],
+  [
+   "My hair breaks or snaps easily",
+   [
+    5,
+    6
+   ],
+   "Look at what has been hard on it, and how you detangle."
+  ],
+  [
+   "My hair tangles constantly or has knots",
+   [
+    6,
+    4,
+    1
+   ],
+   "Start with slip and technique, then check for buildup."
+  ],
+  [
+   "My hair looks dull and feels rough",
+   [
+    3,
+    2,
+    4
+   ],
+   "Think about your water and your products before adding another treatment."
+  ],
+  [
+   "Water beads up or soaks in slowly",
+   [
+    1,
+    4
+   ],
+   "Check the surface before assuming low porosity."
+  ]
+ ],
+ "start_foot": "Start with one or two things and give a change six to eight weeks before you judge it."
 }
