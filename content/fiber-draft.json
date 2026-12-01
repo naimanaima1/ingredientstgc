@@ -17,8 +17,6 @@
    "head": "Water beads up instead of soaking in",
    "label": "Water access",
    "steps": [
-    "Wet your hair thoroughly before you shampoo, and give it time to soak.",
-    "Condition with enough slip to cover every section, then add a water-based leave-in to damp hair.",
     "Humectants help hair hold on to water once it is there. They do not open the strand.",
     "If water still beads up, check the surface first (see Product buildup).",
     "Products labeled low-pH or pH-balanced sit around 5.5 or below, which helps keep the cuticle flat."
@@ -37,7 +35,15 @@
    "tip": "Hair that is slow to wet does not automatically have low porosity. Oils, styling polymers and buildup can do it too.",
    "tags": [
     "humectant"
-   ]
+   ],
+   "means": "Water has trouble getting onto and into the strand, so hair never feels fully wet or dries out fast. Often the surface is the problem, not the strand itself.",
+   "wash": [
+    "Soak your hair under the shower for a minute or two before any product goes on.",
+    "If water still beads up, use a clarifying shampoo this wash to clear any coating.",
+    "Condition in sections so every strand is covered, and leave it on for a few minutes.",
+    "Put a water-based leave-in on while your hair is still dripping wet."
+   ],
+   "plan_url": "plans/moisture-and-protein/"
   },
   {
    "n": "Oxidation status",
@@ -87,22 +93,27 @@
      "antioxidant",
      "antioxidants"
     ]
-   ]
+   ],
+   "means": "Sun, bleach, color and heat have worn the strand's surface and inside. That damage can't be undone, but you can stop adding to it.",
+   "wash": [
+    "Condition every wash, with enough slip to detangle without pulling.",
+    "Skip high heat this week, or use the lowest setting and a heat protectant.",
+    "Space out your next color or bleach service if you can."
+   ],
+   "plan_url": "plans/mega-growth-and-retention/"
   },
   {
    "n": "Mineral load",
    "q": "Are minerals from water or the environment building up on the strand?",
    "see": "Hair looks dull, feels rough, or is hard to condition, especially if you live somewhere with hard water.",
    "does": "Find out how hard your water is. Hair picks up calcium and magnesium from tap water, and chemically damaged hair picks up more. If you think minerals are the problem, a chelating shampoo is the tool for the job: it binds the minerals so they rinse out. Follow with conditioner. Evidence that hard water weakens hair is mixed, so think of this as fixing how hair feels and behaves, not its strength.",
-   "plan": "Deep moisture and protein",
+   "plan": "Glass hair",
    "head": "Dull even right after conditioning",
    "label": "Mineral buildup",
    "steps": [
     "Find out how hard your water is.",
-    "If hair feels dull, stiff or coated, or products stop working, try a chelating shampoo. It binds minerals so they rinse out.",
     "Some people use one every few weeks. Start less often and watch how your hair responds. Swimmers may need one sooner.",
-    "Follow with conditioner.",
-    "A chelating shampoo only counts if a chelator is on the label. Look for EDTA, phytate, or similar. A chelator will not remove silicones or oils."
+    "A chelator will not remove silicones or oils. For those, use a clarifying shampoo."
    ],
    "ing": [
     "Disodium EDTA",
@@ -117,20 +128,26 @@
    "tags": [
     "chelating",
     "clarifier"
-   ]
+   ],
+   "means": "Calcium and magnesium from tap water can settle on the strand and make hair dull and hard to condition. Think of it as fixing how hair feels; evidence that it weakens hair is mixed.",
+   "wash": [
+    "Swap your usual shampoo for a chelating one. Check the label for EDTA, phytate or tetrasodium glutamate diacetate.",
+    "Work it through the lengths, not just the scalp, and rinse well.",
+    "Follow with conditioner. Chelating shampoos can leave hair feeling stripped.",
+    "Note how your hair feels afterward, then decide how often you need it."
+   ],
+   "plan_url": "plans/glass-hair/"
   },
   {
    "n": "Surface deposition",
    "q": "What is sitting on the outside of the strand?",
    "see": "Hair feels coated, waxy, limp or sticky. Products seem to stop working.",
    "does": "Deposits are not bad by default. Conditioners are designed to stay on the hair, and that is what gives slip. Trouble starts when layers stack up. Match the weight of your products to your hair, layer on purpose, and cleanse enough to start fresh.",
-   "plan": "Deep moisture and protein",
+   "plan": "Glass hair",
    "head": "Coated, waxy or limp",
    "label": "Product buildup",
    "steps": [
-    "Count how many products you layer. Fewer is a fair test.",
     "Match product weight to your hair and your style.",
-    "Cleanse enough to start fresh, then see how hair feels.",
     "A chelator will not remove silicones or oils. For product buildup, use a clarifying shampoo."
    ],
    "ing": [
@@ -144,20 +161,27 @@
    "tip": "Buildup is not automatically bad. A conditioning film gives slip. The question is whether it is helping your hair or getting in the way.",
    "tags": [
     "clarifier"
-   ]
+   ],
+   "means": "Layers of product are sitting on the outside of the strand. Some film is good, because it gives slip. Too many layers make hair limp and stop new products from working.",
+   "wash": [
+    "Use a clarifying shampoo to start from zero.",
+    "Condition as usual.",
+    "Style with just one or two products, and see how your hair feels by day two.",
+    "Add products back one at a time."
+   ],
+   "plan_url": "plans/glass-hair/"
   },
   {
    "n": "Internal fiber integrity",
    "q": "What shape is the inside of the strand in?",
    "see": "Hair snaps with little tension, feels weak or overly stretchy, or will not hold its shape.",
    "does": "Reduce what is damaging it, condition consistently, and use protein or bond-support treatments on purpose, not every wash. They can change how damaged hair feels and behaves. They do not rebuild a strand.",
-   "plan": "Mega growth and retention",
+   "plan": "Deep moisture and protein",
    "head": "Stretches too far, or snaps",
    "label": "Strand strength",
    "steps": [
     "List what has been hard on your hair: bleach, relaxers, color, repeated heat.",
-    "Cut back on what you can, and condition consistently.",
-    "Use protein or bond-support treatments on purpose, not every wash."
+    "Cut back on what you can. Space out chemical services and keep heat low."
    ],
    "ing": [
     "Hydrolyzed Keratin",
@@ -171,19 +195,26 @@
     "bond repair",
     "protein",
     "ceramides"
-   ]
+   ],
+   "means": "The inside of the strand has been weakened, usually by bleach, relaxers, color or repeated heat. Treatments can change how it feels and behaves, but they can't rebuild it.",
+   "wash": [
+    "Condition every wash, and handle hair gently while it's wet, when it stretches and snaps most easily.",
+    "If hair feels mushy or overly stretchy, try a protein treatment this wash.",
+    "If it feels stiff or straw-like, skip protein and use a moisturizing deep conditioner instead.",
+    "Don't stack protein and bond treatments every wash."
+   ],
+   "plan_url": "plans/moisture-and-protein/"
   },
   {
    "n": "Mechanical history",
    "q": "How much physical wear has the strand had since it grew?",
    "see": "Split ends, breakage along the length, single-strand knots, thin ends, constant tangling.",
    "does": "Detangle wet, with plenty of slip, in sections. Choose low-tension styles, protect hair at night with satin, and trim ends that have split. The hair at your ends has had the most wear.",
-   "plan": "Edge Growth Plan",
+   "plan": "Mega growth and retention",
    "head": "Split ends, knots and thin ends",
    "label": "Wear and tear",
    "steps": [
-    "Detangle wet, with plenty of slip, in sections.",
-    "Choose low-tension styles and protect hair at night with satin.",
+    "Keep satin on at night, every night.",
     "Trim ends that have split. They have had the most wear."
    ],
    "ing": [
@@ -199,7 +230,15 @@
    "tags": [
     "slip/detangler",
     "ceramides"
-   ]
+   ],
+   "means": "Detangling, styling and friction have worn the strand over time, mostly at the ends. Split ends don't mend, but you can slow new damage.",
+   "wash": [
+    "Divide your hair into sections before you start.",
+    "Put on a conditioner with good slip before you detangle.",
+    "Detangle from the ends up toward the roots.",
+    "Choose a low-tension style, and sleep on satin."
+   ],
+   "plan_url": "plans/mega-growth-and-retention/"
   }
  ],
  "overlap": [
@@ -211,17 +250,17 @@
   [
    "Deep moisture and protein",
    "plans/moisture-and-protein/",
-   "For hair that feels dry, rough or stiff."
+   "For hair that feels dry, rough, stiff or weak."
+  ],
+  [
+   "Glass hair",
+   "plans/glass-hair/",
+   "For dull hair, mineral or product buildup."
   ],
   [
    "Mega growth and retention",
    "plans/mega-growth-and-retention/",
-   "For hair that never seems to get longer."
-  ],
-  [
-   "Edge growth plan",
-   "plans/edge-growth-plan/",
-   "For thin or fragile edges."
+   "For damage, breakage and ends that never seem to get longer."
   ]
  ],
  "credit": "[PENDING: credit and link to Acacia Hair's Fiber Ecology framework and ebook; permitted wording.]",

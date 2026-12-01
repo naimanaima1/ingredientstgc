@@ -1945,3 +1945,33 @@ body:has(.iv2) .nav-cta{white-space:normal;text-align:center;line-height:1.2}
 .strand .zone.on .hl{opacity:.6}
 .fd-match{font-family:Manrope,system-ui,sans-serif;font-weight:700}
 @media(max-width:560px){.strand .zl{display:none}}
+
+/* fiber page: next-wash actions and routes into plans */
+.fd-wash{margin:8px 0 4px;padding:14px 16px;border-left:3px solid var(--cobalt);background:#fffef9}
+.fd-wash ol,.fd-try ol{margin:6px 0 0;padding-left:22px}
+.fd-wash li,.fd-try li{margin:5px 0;font-size:15px;line-height:1.5}
+.fd-sub{font-weight:700;font-size:15px!important;margin:16px 0 0!important}
+.fd-route{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:16px 0 4px!important;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fd-route span{font-size:13px;font-weight:700;color:var(--muted)}
+.fd-route a{font-weight:800;color:var(--ink);border-bottom:1.5px solid currentColor}
+.fd-more{margin-top:10px;border-top:1px solid var(--line)}
+.fd-more summary{cursor:pointer;list-style:none;padding:12px 0;font-weight:700;font-size:15px;display:flex;justify-content:space-between}
+.fd-more summary::-webkit-details-marker{display:none}
+.fd-more summary::after{content:"+";font-size:20px;line-height:1}
+.fd-more[open] summary::after{content:"\2212"}
+.fd-more .fd-ing,.fd-more .fd-prod{margin-top:0}
+.fd-fw{margin-top:14px!important}
+.fd-look li{display:flex;flex-direction:column;gap:0}
+.fd-try{background:#fffef9;border:1px solid var(--ink);border-top:0;padding:10px 14px 12px 54px}
+.fd-try b{font-size:14px}
+.fd-next{margin-top:14px;padding-top:14px;border-top:1px solid var(--ink)}
+.fd-next h3{margin:0 0 6px}
+.fd-next p{font-size:15px;line-height:1.55;margin:0 0 10px}
+.fd-nextlinks{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.fd-plan{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--cobalt);color:#fff;font-weight:700;font-size:15px}
+.fd-plan:hover{background:var(--ink)}
+.fd-jara{font-weight:700;font-size:15px;color:var(--ink);border-bottom:1.5px solid currentColor}
+@media(max-width:560px){.fd-try{padding-left:14px}}
+@media(forced-colors:active){.fd-plan{border:1px solid ButtonText}}
+.fd-look .fd-try li{display:list-item}
+.fd-try ol{list-style:decimal}

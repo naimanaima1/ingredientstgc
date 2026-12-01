@@ -69,11 +69,23 @@ def legend(P):
 SIX_TILES = lambda P: ''.join(f'<li><a href="#p{i + 1}" data-open="p{i + 1}"><small>{e(p["label"])}</small><b>{e(p["head"])}</b></a></li>' for i, p in enumerate(P))
 
 def sections_html(r, P):
-    return ''.join(f'''<details class="fd-acc" id="p{i + 1}" data-n="{i + 1}"><summary><small>{i + 1} · {e(p['label'])}<em class="fd-match">Matches your picks</em></small><b>{e(p['head'])}</b></summary>
-<div class="fd-acc-in"><p class="fd-q">{e(p['n'])}: {e(p['q'])}</p>
+    out = ''
+    for i, p in enumerate(P):
+        ing = chips(r, p['ing']).replace('<span class="pc-label">Ingredients to recognize</span>', '') + ''.join(
+            f'<p class="fd-fine"><a href="{r}properties/{sl}/">Browse {e(lb)} in the Ingredient Library →</a></p>' for sl, lb in p.get('prop', []))
+        prod = tagged(r, p.get('tags', []))
+        wash = ''.join(f'<li>{e(x)}</li>' for x in p.get('wash', []))
+        plan = (f'<p class="fd-route"><span>Put it into a routine</span><a href="{r}{p["plan_url"]}">{e(p["plan"])} →</a></p>' if p.get('plan_url') else '')
+        out += f'''<details class="fd-acc" id="p{i + 1}" data-n="{i + 1}"><summary><small>{i + 1} · {e(p['label'])}<em class="fd-match">Matches your picks</em></small><b>{e(p['head'])}</b></summary>
+<div class="fd-acc-in"><h3>What this means</h3><p>{e(p.get('means') or p['q'])}</p>
 <h3>What you might notice</h3><p>{e(p['see'])}</p>
-<h3>What helps</h3><ul class="fd-steps">{''.join(f'<li>{e(s)}</li>' for s in p['steps'])}</ul>
-{chips(r, p['ing'])}{tagged(r, p.get('tags', []))}{''.join(f'<p class="fd-fine"><a href="{r}properties/{sl}/">Browse {e(lb)} in the Ingredient Library →</a></p>' for sl, lb in p.get('prop', []))}<p class="fd-tip"><b>Good Coil tip.</b> {e(p['tip'])}</p></div></details>''' for i, p in enumerate(P))
+<h3>What to do</h3>{f'<div class="fd-wash"><span class="pc-label">On your next wash</span><ol>{wash}</ol></div>' if wash else ''}
+<p class="fd-sub">Over the next few weeks</p><ul class="fd-steps">{''.join(f'<li>{e(x)}</li>' for x in p['steps'])}</ul>
+<p class="fd-tip"><b>Good Coil tip.</b> {e(p['tip'])}</p>{plan}
+{f'<details class="fd-more"><summary>Ingredients to recognize</summary>{ing}</details>' if ing.strip() else ''}
+{f'<details class="fd-more"><summary>Products in the Library</summary>{prod}</details>' if prod else ''}
+<p class="fd-fine fd-fw">In the framework: {e(p['n'])}. {e(p['q'])}</p></div></details>'''
+    return out
 
 def sec(id_, title, inner, cls='', lead=None):
     return f'<section class="gd-sec {cls}" id="{id_}"><div class="tp-in"><h2>{e(title)}</h2>{f"<p class=gd-lead>{e(lead)}</p>" if lead else ""}{inner}</div></section>'
@@ -112,7 +124,7 @@ def page(quiz=False):
     out.append(sec('next', d.get('plans_h', 'Where to go next'), f'<p>{e(d["start_foot"])}</p><div class="tp-next">{plans}</div>', 'gd-ink', None))
     out.append(f'<section class="gd-sec gd-paper"><div class="tp-in"><p class="fd-credit">{e(d["credit"])}</p><h2 class="fd-h">{e(d["reading_h"])}</h2><ul class="fd-read">{rd}</ul>{f'<p class="fd-note">{e(d["foot"])}</p>' if d.get("foot") else ''}</div></section>')
     banner = f'<p class="fd-banner" role="note">{e(d["banner"])}</p>'
-    body = banner + hero(d, P, quiz) + '<nav class="gd-jump fd-jump" aria-label="On this page">' + ''.join(f'<a href="#{a}">{e(b)}</a>' for a, b in jump) + '</nav>' + ''.join(out) + (QUIZ_JS if quiz else FILTER_JS.replace('%NAMES%', json.dumps([[p['label'], p['head']] for p in P]))) + SCRIPT_OPEN
+    body = banner + hero(d, P, quiz) + '<nav class="gd-jump fd-jump" aria-label="On this page">' + ''.join(f'<a href="#{a}">{e(b)}</a>' for a, b in jump) + '</nav>' + ''.join(out) + (QUIZ_JS if quiz else FILTER_JS.replace('%NAMES%', json.dumps([[p['label'], p['head'], p.get('wash', [])[:3], p.get('plan', ''), r + p.get('plan_url', '')] for p in P])).replace('%JARA%', B.utm('https://itsjara.com', 'fiber_draft', 'jara_beta', 'fiber_result'))) + SCRIPT_OPEN
     title = ('What is your hair telling you?' if quiz else d['title']) + ' · The Good Coil Library'
     path = 'test-program/fiber-quiz/' if quiz else 'fiber-draft/'
     html = B.shell(r, title, d['lede'], body, path, '')
@@ -130,12 +142,11 @@ document.querySelector('.fd-pickwrap').classList.toggle('picked',n>0);
 clr.hidden=!n;
 if(save!==false){try{var u=new URL(location.href);if(n)u.searchParams.set('picks',picked.join('-'));else u.searchParams.delete('picks');history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}}
 if(!n){res.innerHTML='<p class="fd-note">Pick one or more to see where to look first. The strand lights up as you go.</p>';return;}
-var h='<h3>'+(top.length>1?'Look at these first':'Look at this first')+'</h3><ol class="fd-look">';
+var h='<h3>Your first priorities</h3><ol class="fd-look">';
 top.forEach(function(k){var m='';for(var i=0;i<n;i++)m+='<i'+(i<c[k]?' class="on"':'')+'></i>';
-h+='<li><a href="#p'+k+'" data-open="p'+k+'"><span class="fd-num">'+k+'</span><span class="fd-lk"><b>'+esc(N[k-1][0])+'</b><span>'+esc(N[k-1][1])+'</span></span><span class="fd-meter" aria-label="'+c[k]+' of your '+n+' picks"><span>'+m+'</span><small>'+c[k]+' of '+n+'</small></span></a></li>';});
+h+='<li><a href="#p'+k+'" data-open="p'+k+'"><span class="fd-num">'+k+'</span><span class="fd-lk"><b>'+esc(N[k-1][0])+'</b><span>'+esc(N[k-1][1])+'</span></span><span class="fd-meter" aria-label="'+c[k]+' of your '+n+' picks"><span>'+m+'</span><small>'+c[k]+' of '+n+'</small></span></a>'+(top.indexOf(k)<2&&N[k-1][2].length?'<div class="fd-try"><b>Try this on your next wash</b><ol>'+N[k-1][2].map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ol></div>':'')+'</li>';});
 h+='</ol>';var rest=ks.filter(function(k){return top.indexOf(k)<0;});if(rest.length)h+='<p class="fd-note">Also possible: '+rest.map(function(k){return '<a href="#p'+k+'" data-open="p'+k+'">'+esc(N[k-1][0])+'</a>';}).join(', ')+'.</p>';
-h+='<ul class="fd-tips">'+tips.slice(0,3).map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';
-if(n>1)h+='<p class="fd-note">Picks often overlap. Start with the first one or two and give a change six to eight weeks.</p>';
+var P1=N[top[0]-1];h+='<div class="fd-next"><h3>Put it into a routine</h3><p>Start with the steps above on your next wash and keep them up. Check back in six to eight weeks. Split ends and damage you already have won\\'t reverse, so judge the new growth and how your hair handles day to day.</p><p class="fd-nextlinks"><a class="fd-plan" href="'+P1[4]+'">'+esc(P1[3])+' plan →</a><a class="fd-jara" href="%JARA%">Track your washes in JARA ↗</a></p></div>';
 res.innerHTML=h;}
 box.forEach(function(b){b.addEventListener('change',upd);});clr.addEventListener('click',function(){box.forEach(function(b){b.checked=false;});upd();});
 try{var q=new URL(location.href).searchParams.get('picks');if(q){q.split('-').forEach(function(v){box.forEach(function(b){if(b.value===v)b.checked=true;});});}}catch(e){}
