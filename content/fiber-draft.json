@@ -188,9 +188,11 @@
     "Hydrolyzed Wheat Protein",
     "Hydrolyzed Silk",
     "Ceramide NP",
-    "Bis-Aminopropyl Diglycol Dimaleate"
+    "Bis-Aminopropyl Diglycol Dimaleate",
+    "Maleic Acid",
+    "sh-Oligopeptide-78"
    ],
-   "tip": "Protein and bond-support treatments work differently and are not interchangeable. Bis-aminopropyl diglycol dimaleate is the active in Olaplex's bond-building products, and many products sold as bond builders contain none, so check the label. They change how damaged hair feels and behaves. They do not rebuild a strand.",
+   "tip": "Protein and bond repair work differently and are not interchangeable. Bond-repair products use different actives: bis-aminopropyl diglycol dimaleate, maleic acid, the peptide sh-oligopeptide-78, or acids like citric acid that mostly work on weaker bonds. Many products sold as bond builders contain none of these, so check the label. They change how damaged hair feels and behaves. They do not rebuild a strand.",
    "tags": [
     "bond repair",
     "protein",
@@ -199,11 +201,21 @@
    "means": "The inside of the strand has been weakened, usually by bleach, relaxers, color or repeated heat. Treatments can change how it feels and behaves, but they can't rebuild it.",
    "wash": [
     "Condition every wash, and handle hair gently while it's wet, when it stretches and snaps most easily.",
-    "If hair feels mushy or overly stretchy, try a protein treatment this wash.",
-    "If it feels stiff or straw-like, skip protein and use a moisturizing deep conditioner instead.",
+    "If hair stretches far without springing back, or feels mushy or gummy when wet, try a protein or bond-repair treatment this wash.",
+    "If it snaps with almost no stretch, or feels stiff or straw-like, start with a moisturizing deep conditioner. Add bond repair if it has been bleached or relaxed.",
     "Don't stack protein and bond treatments every wash."
    ],
-   "plan_url": "plans/moisture-and-protein/"
+   "plan_url": "plans/moisture-and-protein/",
+   "balance": {
+    "title": "Balancing bond repair and moisture",
+    "items": [
+     "Use the bond-repair treatment first, exactly as its directions say. Some go on before shampoo, some after.",
+     "Condition every time afterward, so the surface lies smoother and resists friction.",
+     "Keep treatments on a schedule, like the one on the label, and don't stack protein and bond repair every wash.",
+     "Recheck the wet stretch every few weeks. Bouncy again: space treatments out. Stiff or straw-like: more moisture, fewer treatments.",
+     "Cut back on what caused it. High heat, frequent bleaching and rough brushing will outpace any treatment."
+    ]
+   }
   },
   {
    "n": "Mechanical history",
@@ -215,7 +227,8 @@
    "label": "Wear and tear",
    "steps": [
     "Keep satin on at night, every night.",
-    "Trim ends that have split. They have had the most wear."
+    "Trim ends that have split. They have had the most wear.",
+    "If strands snap or feel gummy, add a protein or bond-repair treatment, within limits. It can cut down on snapping, but it won't mend split ends or replace conditioning."
    ],
    "ing": [
     "Behentrimonium Methosulfate",
@@ -224,21 +237,49 @@
     "Cetyl Alcohol",
     "Stearyl Alcohol",
     "PVP",
-    "Quaternium-70"
+    "Quaternium-70",
+    "Hydrolyzed Keratin",
+    "Bis-Aminopropyl Diglycol Dimaleate",
+    "Maleic Acid"
    ],
-   "tip": "Products can reduce friction, but technique matters just as much. A very slippery conditioner will not make up for rough detangling.",
+   "tip": "Bond repair helps when the inside of the strand is weak: snapping, brittleness or lost bounce from heat, chemical services or weathering. It can't fuse a split end or stand in for moisture. If your hair mainly feels dry, rough or tangly but doesn't snap, conditioning does more.",
    "tags": [
     "slip/detangler",
-    "ceramides"
+    "bond repair",
+    "protein"
    ],
-   "means": "Detangling, styling and friction have worn the strand over time, mostly at the ends. Split ends don't mend, but you can slow new damage.",
+   "means": "Detangling, styling and friction have worn the strand over time, mostly at the ends. Split ends don't mend, but you can slow new damage. If strands also snap or feel weak, the inside of the strand is involved too.",
    "wash": [
     "Divide your hair into sections before you start.",
     "Put on a conditioner with good slip before you detangle.",
     "Detangle from the ends up toward the roots.",
-    "Choose a low-tension style, and sleep on satin."
+    "While it's wet, gently stretch one shed strand. If it stretches far and doesn't spring back, or snaps with almost no stretch, see Strand strength."
    ],
-   "plan_url": "plans/mega-growth-and-retention/"
+   "plan_url": "plans/mega-growth-and-retention/",
+   "kinds": [
+    [
+     "Structural weakness",
+     "Snaps easily, feels gummy or overly stretchy when wet, loses its bounce",
+     "Protein or bond repair, plus gentler heat and chemical habits"
+    ],
+    [
+     "Dryness and friction",
+     "Rough, dull, frizzy or tangly, but still fairly strong",
+     "A moisturizing conditioner or deep conditioning mask"
+    ],
+    [
+     "Split ends and weathered ends",
+     "Frayed tips, splits up the strand, ends that keep catching",
+     "A regular trim, protective styles and a leave-in with slip"
+    ]
+   ],
+   "balance": {
+    "title": "If your hair is both weak and dry",
+    "items": [
+     "Bond repair first, as directed, then a conditioner or mask.",
+     "See Strand strength for how to balance the two over time."
+    ]
+   }
   }
  ],
  "overlap": [

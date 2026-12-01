@@ -1975,3 +1975,14 @@ body:has(.iv2) .nav-cta{white-space:normal;text-align:center;line-height:1.2}
 @media(forced-colors:active){.fd-plan{border:1px solid ButtonText}}
 .fd-look .fd-try li{display:list-item}
 .fd-try ol{list-style:decimal}
+.fd-kinds{margin:16px 0 4px;font-size:14px}
+.fd-kinds th[scope=row]{font-weight:700;width:28%}
+.fd-balance{margin-top:6px}
+.fd-balance ol{margin:6px 0 0;padding-left:22px}
+.fd-balance li{margin:5px 0;font-size:15px;line-height:1.5}
+@media(max-width:560px){
+  .fd-kinds thead{display:none}
+  .fd-kinds tr{display:block;padding:10px 0;border-top:1px solid var(--line)}
+  .fd-kinds th,.fd-kinds td{display:block;border:0;padding:2px 0;width:auto!important}
+  .fd-kinds td:last-child::before{content:"First fix: ";font-weight:700}
+}
