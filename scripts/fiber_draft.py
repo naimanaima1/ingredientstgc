@@ -80,7 +80,7 @@ def sections_html(r, P):
 <div class="fd-acc-in"><h3>What this means</h3><p>{e(p.get('means') or p['q'])}</p>
 <h3>What you might notice</h3><p>{e(p['see'])}</p>
 <h3>What to do</h3>{f'<div class="fd-wash"><span class="pc-label">On your next wash</span><ol>{wash}</ol></div>' if wash else ''}
-{('<table class="fd-t fd-kinds"><thead><tr><th>Kind of wear</th><th>What you notice</th><th>First fix</th></tr></thead><tbody>' + ''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b_)}</td><td>{e(c)}</td></tr>' for a, b_, c in p['kinds']) + '</tbody></table>') if p.get('kinds') else ''}
+{f'<p class="fd-triage">{e(p["triage"])}</p>' if p.get('triage') else ''}
 <p class="fd-sub">Over the next few weeks</p><ul class="fd-steps">{''.join(f'<li>{e(x)}</li>' for x in p['steps'])}</ul>
 {(f'<div class="fd-balance"><p class="fd-sub">{e(p["balance"]["title"])}</p><ol>' + ''.join(f'<li>{e(x)}</li>' for x in p['balance']['items']) + '</ol></div>') if p.get('balance') else ''}
 <p class="fd-tip"><b>Good Coil tip.</b> {e(p['tip'])}</p>{plan}

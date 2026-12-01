@@ -1986,3 +1986,4 @@ body:has(.iv2) .nav-cta{white-space:normal;text-align:center;line-height:1.2}
   .fd-kinds th,.fd-kinds td{display:block;border:0;padding:2px 0;width:auto!important}
   .fd-kinds td:last-child::before{content:"First fix: ";font-weight:700}
 }
+.fd-triage{margin:14px 0 0!important;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px!important;font-weight:600}

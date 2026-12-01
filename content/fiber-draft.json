@@ -242,7 +242,7 @@
     "Bis-Aminopropyl Diglycol Dimaleate",
     "Maleic Acid"
    ],
-   "tip": "Bond repair helps when the inside of the strand is weak: snapping, brittleness or lost bounce from heat, chemical services or weathering. It can't fuse a split end or stand in for moisture. If your hair mainly feels dry, rough or tangly but doesn't snap, conditioning does more.",
+   "tip": "Bond repair helps when the inside of the strand is weak, but it can't fuse a split end or stand in for moisture. See Strand strength for how to balance the two.",
    "tags": [
     "slip/detangler",
     "bond repair",
@@ -256,30 +256,7 @@
     "While it's wet, gently stretch one shed strand. If it stretches far and doesn't spring back, or snaps with almost no stretch, see Strand strength."
    ],
    "plan_url": "plans/mega-growth-and-retention/",
-   "kinds": [
-    [
-     "Structural weakness",
-     "Snaps easily, feels gummy or overly stretchy when wet, loses its bounce",
-     "Protein or bond repair, plus gentler heat and chemical habits"
-    ],
-    [
-     "Dryness and friction",
-     "Rough, dull, frizzy or tangly, but still fairly strong",
-     "A moisturizing conditioner or deep conditioning mask"
-    ],
-    [
-     "Split ends and weathered ends",
-     "Frayed tips, splits up the strand, ends that keep catching",
-     "A regular trim, protective styles and a leave-in with slip"
-    ]
-   ],
-   "balance": {
-    "title": "If your hair is both weak and dry",
-    "items": [
-     "Bond repair first, as directed, then a conditioner or mask.",
-     "See Strand strength for how to balance the two over time."
-    ]
-   }
+   "triage": "Snapping or gummy when wet → Strand strength. Rough or tangly but strong → condition more. Split, frayed ends → trim."
   }
  ],
  "overlap": [
