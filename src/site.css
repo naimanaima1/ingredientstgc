@@ -1996,3 +1996,4 @@ body:has(.iv2) .nav-cta{white-space:normal;text-align:center;line-height:1.2}
 .dx-scan ul{margin:8px 0 6px;padding-left:20px}
 .dx-scan li{margin:6px 0;line-height:1.5}
 .dx-scan p{margin:0;color:var(--muted);font-size:14px}
+.hb-scan{margin:8px 0 10px;font-size:14px;line-height:1.5;color:var(--muted)}

@@ -144,6 +144,7 @@ def build(out='', root='', quiet=True):
       <form class="paste mini-paste" id="t-form" role="tabpanel" aria-labelledby="mt-paste" hidden>
         <label class="sr" for="tt">Ingredient list</label>
         <textarea id="tt" rows="4" placeholder="Paste the list from the back of the bottle"></textarea>
+        <p class="hb-scan">On your phone? Tap the box twice and choose <b>Scan Text</b> on iPhone, or copy the list from <b>Google Lens</b> on Android.</p>
         <button class="go" type="submit">Read it</button>
       </form>
       <ul class="hb-counts" aria-label="The Library so far">

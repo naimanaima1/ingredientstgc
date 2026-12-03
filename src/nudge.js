@@ -1,5 +1,6 @@
 /* JARA nudge: a small, dismissible card that slides in from the bottom corner.
-   Gentle by design: never covers the page, only after the reader scrolls (no timer),
+   Gentle by design: never covers the page, only after the reader has been on the site for
+   30 seconds (counted across pages in one visit) and has scrolled,
    never while a page's quick answer is on screen (KEEP_CLEAR), at most once
    every 14 days per browser, never after someone has clicked through to JARA,
    and never on test or noindex pages. The wording matches the page:
@@ -11,7 +12,11 @@
   var KEY = 'tgc_nudge';            // stores the time it was last shown or dismissed
   var CLICKED = 'tgc_nudge_clicked'; // set once someone clicks through; we stop showing
   var QUIET_DAYS = 14;
-  var DEPTH = 0.45;                 // shown once the reader has scrolled 45% of the page, never on a timer
+  var DEPTH = 0.45;                 // and they have scrolled 45% of the page
+  var MIN_ON_SITE = 30000;          // at least 30 seconds on the site this visit, counted across pages
+  var START = 'tgc_visit_start';
+  var started = 0;
+  try { started = +sessionStorage.getItem(START) || 0; if (!started) { started = Date.now(); sessionStorage.setItem(START, started); } } catch (e) { started = Date.now(); }
 
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -121,10 +126,17 @@
   }
   function onKey(e) { if (e.key === 'Escape') close(); }
 
+  var deep = false, waiting = false;
+  function tryShow() {
+    var left = MIN_ON_SITE - (Date.now() - started);
+    if (left > 0) { if (!waiting) { waiting = true; setTimeout(function () { waiting = false; tryShow(); }, left + 50); } return; }
+    show();
+  }
   function onScroll() {
     var doc = document.documentElement;
     var depth = (scrollY + innerHeight) / doc.scrollHeight;
-    if (depth > DEPTH) show();
+    if (depth > DEPTH) { deep = true; }
+    if (deep) tryShow();
   }
   addEventListener('scroll', onScroll, { passive: true });
   function cleanup() { removeEventListener('scroll', onScroll); }
