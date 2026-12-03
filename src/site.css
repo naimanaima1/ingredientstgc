@@ -2018,3 +2018,46 @@ body:has(.iv2) .nav-cta{white-space:normal;text-align:center;line-height:1.2}
 .scan-btn{position:relative}
 #scan-in{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
 @media(max-width:430px){.mini-tabs [role=tab]{white-space:nowrap;padding-left:8px;padding-right:8px;font-size:14px}}
+
+/* PREVIEW /home-draft/next/: one layered menu, one smart field, one accent (lime on maroon) */
+.hx{position:relative;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:28px;padding:0 4.5%;height:72px;border-bottom:1px solid rgba(248,247,242,.16)}
+.hx-mark{font-size:26px;letter-spacing:-1.6px;font-weight:800;display:inline-flex;align-items:center;white-space:nowrap;color:var(--paper)}
+.hx-mark .brand-symbol{color:var(--citrus);margin-right:6px}
+.hx-sub{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-left:12px;padding:4px 8px;border:1px solid var(--citrus);color:var(--citrus)}
+.hx-links{display:flex;gap:24px;margin-left:auto;font-size:14px;font-weight:600}
+.hx-links a{color:var(--paper);opacity:.85;padding:10px 0}
+.hx-links a:hover{opacity:1;color:var(--citrus)}
+.hx-btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;font-size:14px;color:var(--ink);background:var(--citrus);border:0;border-radius:999px;padding:0 18px;min-height:42px;cursor:pointer}
+.hx-burger{width:16px;height:2px;background:currentColor;position:relative}
+.hx-burger::before,.hx-burger::after{content:"";position:absolute;left:0;right:0;height:2px;background:currentColor}
+.hx-burger::before{top:-5px}.hx-burger::after{top:5px}
+.hx-btn[aria-expanded=true] .hx-burger{background:transparent}
+.hx-btn[aria-expanded=true] .hx-burger::before{top:0;transform:rotate(45deg)}
+.hx-btn[aria-expanded=true] .hx-burger::after{top:0;transform:rotate(-45deg)}
+.hx-menu{position:absolute;right:4.5%;top:calc(100% + 8px);z-index:50;width:min(560px,91vw);background:var(--paper);color:var(--ink);border:1px solid var(--ink);box-shadow:0 18px 40px rgba(28,10,18,.25);display:grid;grid-template-columns:1fr 1fr}
+.hx-menu[hidden]{display:none}
+.hx-layer{padding:18px 20px}
+.hx-sites{background:#efe9ec;border-left:1px solid var(--line)}
+.hx-h{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.hx-layer ul{list-style:none;margin:0;padding:0}
+.hx-layer a{display:block;padding:9px 0;border-top:1px solid var(--line)}
+.hx-layer li:first-child a{border-top:0}
+.hx-layer a b{display:block;font-size:15px}
+.hx-layer a span{display:block;font-size:13px;color:#5b4a52;line-height:1.4}
+.hx-layer a:hover b{text-decoration:underline}
+.hx a:focus-visible,.hx-btn:focus-visible{outline:3px solid var(--citrus);outline-offset:3px}
+.hx-menu a:focus-visible{outline-color:var(--ink)}
+.smart{margin-top:22px;position:relative}
+.smart label{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;color:#f8f7f2cc;margin-bottom:8px}
+.smart-row{display:flex;gap:10px;align-items:flex-end}
+.smart textarea{flex:1;min-height:56px;resize:none;font:inherit;font-size:17px;line-height:1.45;padding:15px 16px;background:var(--paper);color:var(--ink);border:2px solid var(--citrus);border-radius:4px;box-sizing:border-box;overflow:auto}
+.smart textarea:focus{outline:3px solid var(--citrus);outline-offset:2px}
+.smart .go{min-height:56px;padding:0 26px;font-size:16px}
+.smart .f-list{position:absolute;left:0;right:0;z-index:20}
+.smart-hint{margin:10px 0 0;font-size:14px;line-height:1.5;color:#f8f7f2d9}
+.smart-hint b{color:var(--paper)}
+[data-off]{display:none!important}
+@media(max-width:860px){.hx-links{display:none}.hx-btn{margin-left:auto}.hx-menu{grid-template-columns:1fr}.hx-sites{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:480px){.hx{height:62px;gap:12px}.hx-mark{font-size:22px}.hx-sub{display:none}.smart-row{flex-direction:column;align-items:stretch}.smart .go{width:100%}}
+.hb-card.v-next .mini-chip.is-yes span{color:var(--ink);font-weight:800}
+.hb-card.v-next .mini-chip.is-yes{border-color:var(--ink)}

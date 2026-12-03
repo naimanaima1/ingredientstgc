@@ -27,6 +27,7 @@
 
   function render(items, src, example) {
     xs = C.read(items);
+    const hn = document.querySelector('#card .hb-n'); if (hn) hn.textContent = items.length + ' ingredients';
     if ($('mini-tag')) $('mini-tag').textContent = example ? 'Example' : src ? 'Product' : 'Pasted list';
     $('btl-name').innerHTML = src ? `<a href="${ROOT}products/${src.s}/">${esc(src.n)}</a>` : 'Your label';
     $('mini-q').innerHTML = CHECKS.map(([name, cs], i) => {
@@ -126,6 +127,58 @@
     window.tgcTrack && tgcTrack('label_pasted', { ingredients: items.length });
     if (window.matchMedia && matchMedia('(max-width: 760px)').matches) $('card').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+
+  // One smart field (preview /home-draft/next/): a product name searches the catalog; a pasted list
+  // (several commas, or several lines) is read as an ingredient list. No toggle, no second box.
+  const sf = $('sf');
+  if (sf) {
+    const sl = $('sf-list'), hint = $('sf-hint'), hint0 = hint.innerHTML;
+    let ss = [], si = -1;
+    const isList = v => (v.match(/[,;\n]/g) || []).length >= 2;
+    const grow = () => { sf.style.height = 'auto'; sf.style.height = Math.min(sf.scrollHeight, 220) + 'px'; };
+    const sclose = () => { sl.hidden = true; sl.innerHTML = ''; sf.setAttribute('aria-expanded', 'false'); si = -1; };
+    const sshow = q => {
+      q = norm(q);
+      ss = q.length > 1 ? cat.filter(p => q.split(' ').every(w => p.k.includes(w))).slice(0, 7) : [];
+      sl.innerHTML = ss.map((p, i) => `<li role="option" id="sf-o${i}" data-i="${i}"><b>${esc(p.n)}</b><span>${esc(p.b)} · ${p.i.length} ingredients</span></li>`).join('');
+      sl.hidden = !ss.length; sf.setAttribute('aria-expanded', String(!!ss.length)); si = -1;
+    };
+    const toCard = () => { if (window.matchMedia && matchMedia('(max-width: 760px)').matches) $('card').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    const sgo = p => { sclose(); sf.value = p.n; grow(); render(p.i, p, false); hint.innerHTML = hint0; window.tgcTrack && tgcTrack('label_lookup', { product: p.n, brand: p.b }); toCard(); };
+    const update = () => {
+      grow();
+      if (isList(sf.value)) { sclose(); hint.textContent = 'Looks like an ingredient list. Tap Read it to see what is in it.'; }
+      else { hint.innerHTML = hint0; load().then(() => sshow(sf.value)); }
+    };
+    sf.addEventListener('focus', load);
+    sf.addEventListener('input', update);
+    sl.addEventListener('mousedown', ev => { const li = ev.target.closest('li[data-i]'); if (li) { ev.preventDefault(); sgo(ss[+li.dataset.i]); } });
+    document.addEventListener('click', ev => { if (!sf.contains(ev.target) && !sl.contains(ev.target)) sclose(); });
+    sf.addEventListener('keydown', ev => {
+      if ((ev.key === 'ArrowDown' || ev.key === 'ArrowUp') && ss.length) {
+        ev.preventDefault(); si = (si + (ev.key === 'ArrowDown' ? 1 : -1) + ss.length) % ss.length;
+        sl.querySelectorAll('li').forEach((li, i) => li.setAttribute('aria-selected', String(i === si)));
+        sf.setAttribute('aria-activedescendant', 'sf-o' + si);
+      } else if (ev.key === 'Escape') sclose();
+      else if (ev.key === 'Enter' && !ev.shiftKey && !isList(sf.value)) { ev.preventDefault(); $('smart').requestSubmit ? $('smart').requestSubmit() : $('smart').dispatchEvent(new Event('submit', { cancelable: true })); }
+    });
+    $('smart').addEventListener('submit', ev => {
+      ev.preventDefault();
+      const v = sf.value.trim();
+      if (!v) { hint.textContent = 'Type a product name, or paste the ingredient list.'; return sf.focus(); }
+      if (isList(v)) {
+        const items = C.split(v);
+        if (items.length < 2) { hint.textContent = 'That doesn’t look like a full list yet. Paste every ingredient, separated by commas.'; return; }
+        render(items, null, false); hint.textContent = `Read ${items.length} ingredients from your list.`;
+        window.tgcTrack && tgcTrack('label_pasted', { ingredients: items.length }); toCard(); return;
+      }
+      load().then(() => {
+        if (!ss.length) sshow(v);
+        const p = ss[Math.max(si, 0)];
+        if (p) sgo(p); else hint.textContent = 'No match yet. Try the brand or a shorter name, or paste the ingredient list instead.';
+      });
+    });
+  }
 
   const ex = window.MINI_EXAMPLE;
   if (C && ex) {

@@ -27,6 +27,33 @@ def jara_band(R):
 </div></aside>'''
 
 
+def H2(html, R):
+    """PREVIEW header: the network bar, sub-nav and quiz button fold into one layered Explore menu."""
+    a = html.index('<div class="eco-bar">'); b = html.index('<main id="main"')
+    quiz = B.utm(B.QUIZ_URL, 'nav_menu', 'hair_quiz')
+    head = f'''<header class="hx" id="hx">
+  <a href="{R}" class="hx-mark" aria-label="The Good Coil Library home"><span class="brand-symbol" aria-hidden="true">◎</span> the<span class="brand-amp">good</span>coil<span class="hx-sub">Library</span></a>
+  <nav class="hx-links" aria-label="Main"><a href="{R}label-decoder/">Label Decoder</a><a href="{R}ingredients/">Ingredients</a><a href="{R}products/">Products</a><a href="{R}plans/">Hair Plans</a></nav>
+  <button class="hx-btn" type="button" aria-expanded="false" aria-controls="hx-menu"><span class="hx-burger" aria-hidden="true"></span>Explore</button>
+  <div class="hx-menu" id="hx-menu" hidden>
+    <div class="hx-layer"><p class="hx-h">In the Library</p><ul>
+      <li><a href="{R}label-decoder/"><b>Label Decoder</b><span>Paste or scan a label, see every ingredient</span></a></li>
+      <li><a href="{R}ingredients/"><b>Ingredients</b><span>What each one does, from proteins to plant gels</span></a></li>
+      <li><a href="{R}products/"><b>Products</b><span>Labels we have read, decoded</span></a></li>
+      <li><a href="{R}plans/"><b>Hair Plans</b><span>Week-by-week routines</span></a></li></ul></div>
+    <div class="hx-layer hx-sites"><p class="hx-h">Also from The Good Coil</p><ul>
+      <li><a href="{quiz}"><b>Take the hair quiz</b><span>Two minutes, a plan for your hair</span></a></li>
+      <li><a href="{B.utm('https://itsjara.com', 'nav_menu', 'jara_beta')}"><b>JARA hair journal</b><span>Track wash days and what works</span></a></li>
+      <li><a href="{B.utm('https://thegoodcoil.com', 'nav_menu', 'ecosystem')}"><b>The Good Coil</b><span>The main site</span></a></li></ul></div>
+  </div>
+</header>
+<script>(function(){{var b=document.querySelector('.hx-btn'),m=document.getElementById('hx-menu');function set(o){{m.hidden=!o;b.setAttribute('aria-expanded',String(o));}}
+b.addEventListener('click',function(){{set(m.hidden);}});document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!m.hidden){{set(false);b.focus();}}}});
+document.addEventListener('click',function(e){{if(!m.hidden&&!m.contains(e.target)&&!b.contains(e.target))set(false);}});}})();</script>
+'''
+    return html[:a] + head + html[b:]
+
+
 def build(out='home-draft/', root='../', variant='', rot=False):
     R = root
     pair = next(((p, its) for p, its in B.labels if p['_slug'] == EXAMPLE_SLUG), None) or H.pick_example()
@@ -39,12 +66,20 @@ def build(out='home-draft/', root='../', variant='', rot=False):
 
     ex = {'n': name, 's': p['_slug'], 'i': items}
     scan = variant == 'scan'
+    smart = variant == 'next'
     lead = ('Take a photo of the ingredient list on any bottle and see what is in it. No scores, no verdicts.' if scan
+            else 'Type a product you use, or paste the ingredient list from the bottle, and see what is in it. No scores, no verdicts.' if smart
             else 'Find a product you use, or paste its ingredient list, and see what is in it. No scores, no verdicts.')
     tabs = ([('mt-scan', 'mp-scan', 'Scan a label')] if scan else []) + [('mt-find', 'mp-find', 'Find a product'), ('mt-paste', 't-form', 'Paste a list')]
-    tabs_html = ('<div class="mini-tabs" role="tablist" aria-label="How to read a label">' + ''.join(
+    tabs_html = '' if smart else ('<div class="mini-tabs" role="tablist" aria-label="How to read a label">' + ''.join(
         f'<button type="button" role="tab" id="{t}" aria-selected="{str(k == 0).lower()}" aria-controls="{pn}" tabindex="{0 if k == 0 else -1}">{lb}</button>'
         for k, (t, pn, lb) in enumerate(tabs)) + '</div>')
+    smart_form = f'''<form class="smart" id="smart" autocomplete="off">
+        <label for="sf">Product name or ingredient list</label>
+        <div class="smart-row"><textarea id="sf" rows="1" role="combobox" aria-expanded="false" aria-controls="sf-list" aria-describedby="sf-hint" placeholder="e.g. K18, or paste: Water, Glycerin, …"></textarea><button class="go" type="submit">Read it</button></div>
+        <ul class="f-list t-list" id="sf-list" role="listbox" hidden></ul>
+        <p class="smart-hint" id="sf-hint" role="status">Search {n_products} products, or paste a whole list. iPhone: tap the box, then <b>AutoFill</b> → <b>Scan Text</b>.</p>
+      </form>'''
     scan_panel = ('' if not scan else f'''<div class="mini-scan" id="mp-scan" role="tabpanel" aria-labelledby="mt-scan">
         <label class="scan-btn"><input id="scan-in" type="file" accept="image/*" capture="environment"><span class="scan-ico" aria-hidden="true"></span><span><b>Scan the ingredient list</b><small>Opens your camera, or pick a photo</small></span></label>
         <p class="scan-status" id="scan-status" role="status" aria-live="polite"></p>
@@ -102,13 +137,13 @@ def build(out='home-draft/', root='../', variant='', rot=False):
       <p class="band-lead">{lead}</p>
       {tabs_html}
       {scan_panel}
-      <form class="finder mini-find" id="mp-find" role="tabpanel" aria-labelledby="mt-find" autocomplete="off"{' hidden' if scan else ''}>
+      {smart_form if smart else ''}<form class="finder mini-find" id="mp-find" role="tabpanel" aria-labelledby="mt-find" autocomplete="off"{' hidden' if scan else ''}{' hidden data-off' if smart else ''}>
         <label class="sr" for="tf">Search products</label>
         <div class="hb-row"><input id="tf" type="text" role="combobox" aria-expanded="false" aria-controls="tf-list" placeholder="Search {n_products} products, e.g. &quot;K18&quot;"><button class="go" type="submit">Read it</button></div>
         <ul class="f-list t-list" id="tf-list" role="listbox" hidden></ul>
         <p class="hb-msg" id="hb-msg" role="status"></p>
       </form>
-      <form class="paste mini-paste" id="t-form" role="tabpanel" aria-labelledby="mt-paste" hidden>
+      <form class="paste mini-paste" id="t-form" role="tabpanel" aria-labelledby="mt-paste" hidden{' data-off' if smart else ''}>
         <p class="scan-review" id="scan-review" hidden></p>
         <label class="sr" for="tt">Ingredient list</label>
         <textarea id="tt" rows="4" placeholder="Paste the list from the back of the bottle"></textarea>
@@ -146,15 +181,16 @@ def build(out='home-draft/', root='../', variant='', rot=False):
 
 <script>window.HB_ROOT={json.dumps(R)};window.DX_ROOT={json.dumps(R)};window.MINI_EXAMPLE={json.dumps(ex, ensure_ascii=False)};window.HB_VARIANT={json.dumps(variant)};</script><script src="{R}assets/decoder.js" defer></script><script src="{R}assets/home-brief.js" defer></script>{f'<script src="{R}assets/scan.js" defer></script>' if scan else ''}'''
     html = B.shell(R, 'The Good Coil Library: read any hair-care label', 'Find a hair-care product or paste its ingredient list and see every ingredient explained by what it does.', body, out, 'home', cols=True)
-    html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>').replace('<main id="main" class="wrap">', '<main id="main" class="home">', 1)
+    html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>')
+    if smart:
+        html = H2(html, R).replace('<main id="main" class="wrap">', '<main id="main" class="home">', 1)
     B.write(out + 'index.html', html)
     if not variant:
         build('home-draft/a/', '../../', 'tap')
-        build('home-draft/scan/', '../../', 'scan')   # PREVIEW: label scanner as the main way in
+        build('home-draft/next/', '../../', 'next')   # PREVIEW: one menu, one smart field, one accent
         build('home-draft/b/', '../../', 'few')
         build('home-draft/rotate/', '../../', 'tap', rot=True)
     B.shutil.copy(B.os.path.join(B.ROOT, 'src', 'home-brief.js'), B.os.path.join(B.OUT, 'assets', 'home-brief.js'))
-    B.shutil.copy(B.os.path.join(B.ROOT, 'src', 'scan.js'), B.os.path.join(B.OUT, 'assets', 'scan.js'))
     inner_drafts()
 
 
