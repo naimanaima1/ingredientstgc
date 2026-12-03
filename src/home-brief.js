@@ -63,15 +63,17 @@
   }
 
 
-  const tabs = [['mt-find', 'mp-find', 'tf'], ['mt-paste', 't-form', 'tt']];
+  const FOCUS = { 'mp-find': 'tf', 't-form': 'tt', 'mp-scan': 'scan-in' };
+  const tabs = [...document.querySelectorAll('.mini-tabs [role=tab]')].map(b => [b.id, b.getAttribute('aria-controls'), FOCUS[b.getAttribute('aria-controls')]]);
   function pick(k, focus) {
     tabs.forEach(([t, p], n) => { const on = n === k; $(t).setAttribute('aria-selected', String(on)); $(t).tabIndex = on ? 0 : -1; $(p).hidden = !on; });
     if (focus) $(tabs[k][0]).focus();
   }
-  tabs.forEach(([t], k) => {
-    $(t).addEventListener('click', () => { pick(k); $(tabs[k][2]).focus(); });
+  window.HB_pick = id => { const k = tabs.findIndex(t => t[1] === id); if (k > -1) pick(k); };
+  tabs.forEach(([t, , f], k) => {
+    $(t).addEventListener('click', () => { pick(k); if (f !== 'scan-in') $(f).focus(); });
     $(t).addEventListener('keydown', ev => {
-      if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); pick((k + 1) % 2, true); }
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); pick((k + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length, true); }
     });
   });
 

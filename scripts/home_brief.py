@@ -38,6 +38,18 @@ def build(out='home-draft/', root='../', variant='', rot=False):
     plans = [g for g in plans if not g.get('hidden')]
 
     ex = {'n': name, 's': p['_slug'], 'i': items}
+    scan = variant == 'scan'
+    lead = ('Take a photo of the ingredient list on any bottle and see what is in it. No scores, no verdicts.' if scan
+            else 'Find a product you use, or paste its ingredient list, and see what is in it. No scores, no verdicts.')
+    tabs = ([('mt-scan', 'mp-scan', 'Scan a label')] if scan else []) + [('mt-find', 'mp-find', 'Find a product'), ('mt-paste', 't-form', 'Paste a list')]
+    tabs_html = ('<div class="mini-tabs" role="tablist" aria-label="How to read a label">' + ''.join(
+        f'<button type="button" role="tab" id="{t}" aria-selected="{str(k == 0).lower()}" aria-controls="{pn}" tabindex="{0 if k == 0 else -1}">{lb}</button>'
+        for k, (t, pn, lb) in enumerate(tabs)) + '</div>')
+    scan_panel = ('' if not scan else f'''<div class="mini-scan" id="mp-scan" role="tabpanel" aria-labelledby="mt-scan">
+        <label class="scan-btn"><input id="scan-in" type="file" accept="image/*" capture="environment"><span class="scan-ico" aria-hidden="true"></span><span><b>Scan the ingredient list</b><small>Opens your camera, or pick a photo</small></span></label>
+        <p class="scan-status" id="scan-status" role="status" aria-live="polite"></p>
+        <p class="scan-note">Fill the frame with just the ingredient list, in good light. Your photo is read on your phone and never uploaded.</p>
+      </div>''')
     card = f'''<figure class="btl mini hb-card{(' v-' + variant) if variant else ''}" id="card" aria-labelledby="btl-name">
       <div class="btl-top"><span id="mini-tag">Example label</span><b id="btl-name"><a href="{R}products/{p['_slug']}/">{e(name)}</a></b><span class="hb-n">{len(items)} ingredients</span></div>
       <div class="mini-q" id="mini-q" role="group" aria-label="Quick checks"></div>
@@ -87,20 +99,20 @@ def build(out='home-draft/', root='../', variant='', rot=False):
     <div class="band-copy">
       {eyebrow}
       <h1>Read any <span class="nw">hair-care</span> label</h1>
-      <p class="band-lead">Find a product you use, or paste its ingredient list, and see what is in it. No scores, no verdicts.</p>
-      <div class="mini-tabs" role="tablist" aria-label="How to read a label">
-        <button type="button" role="tab" id="mt-find" aria-selected="true" aria-controls="mp-find" tabindex="0">Find a product</button><button type="button" role="tab" id="mt-paste" aria-selected="false" aria-controls="t-form" tabindex="-1">Paste a list</button>
-      </div>
-      <form class="finder mini-find" id="mp-find" role="tabpanel" aria-labelledby="mt-find" autocomplete="off">
+      <p class="band-lead">{lead}</p>
+      {tabs_html}
+      {scan_panel}
+      <form class="finder mini-find" id="mp-find" role="tabpanel" aria-labelledby="mt-find" autocomplete="off"{' hidden' if scan else ''}>
         <label class="sr" for="tf">Search products</label>
         <div class="hb-row"><input id="tf" type="text" role="combobox" aria-expanded="false" aria-controls="tf-list" placeholder="Search {n_products} products, e.g. &quot;K18&quot;"><button class="go" type="submit">Read it</button></div>
         <ul class="f-list t-list" id="tf-list" role="listbox" hidden></ul>
         <p class="hb-msg" id="hb-msg" role="status"></p>
       </form>
       <form class="paste mini-paste" id="t-form" role="tabpanel" aria-labelledby="mt-paste" hidden>
+        <p class="scan-review" id="scan-review" hidden></p>
         <label class="sr" for="tt">Ingredient list</label>
         <textarea id="tt" rows="4" placeholder="Paste the list from the back of the bottle"></textarea>
-        <p class="hb-scan">On your phone? Tap the box twice and choose <b>Scan Text</b> on iPhone, or copy the list from <b>Google Lens</b> on Android.</p>
+        <p class="hb-scan">On an iPhone? Tap the box, then <b>AutoFill</b> → <b>Scan Text</b>. On Android, copy the list from <b>Google Lens</b> and paste it here.</p>
         <button class="go" type="submit">Read it</button>
       </form>
       {counts}
@@ -132,15 +144,17 @@ def build(out='home-draft/', root='../', variant='', rot=False):
 
 </div>
 
-<script>window.HB_ROOT={json.dumps(R)};window.DX_ROOT={json.dumps(R)};window.MINI_EXAMPLE={json.dumps(ex, ensure_ascii=False)};window.HB_VARIANT={json.dumps(variant)};</script><script src="{R}assets/decoder.js" defer></script><script src="{R}assets/home-brief.js" defer></script>'''
+<script>window.HB_ROOT={json.dumps(R)};window.DX_ROOT={json.dumps(R)};window.MINI_EXAMPLE={json.dumps(ex, ensure_ascii=False)};window.HB_VARIANT={json.dumps(variant)};</script><script src="{R}assets/decoder.js" defer></script><script src="{R}assets/home-brief.js" defer></script>{f'<script src="{R}assets/scan.js" defer></script>' if scan else ''}'''
     html = B.shell(R, 'The Good Coil Library: read any hair-care label', 'Find a hair-care product or paste its ingredient list and see every ingredient explained by what it does.', body, out, 'home', cols=True)
     html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>').replace('<main id="main" class="wrap">', '<main id="main" class="home">', 1)
     B.write(out + 'index.html', html)
     if not variant:
         build('home-draft/a/', '../../', 'tap')
+        build('home-draft/scan/', '../../', 'scan')   # PREVIEW: label scanner as the main way in
         build('home-draft/b/', '../../', 'few')
         build('home-draft/rotate/', '../../', 'tap', rot=True)
     B.shutil.copy(B.os.path.join(B.ROOT, 'src', 'home-brief.js'), B.os.path.join(B.OUT, 'assets', 'home-brief.js'))
+    B.shutil.copy(B.os.path.join(B.ROOT, 'src', 'scan.js'), B.os.path.join(B.OUT, 'assets', 'scan.js'))
     inner_drafts()
 
 

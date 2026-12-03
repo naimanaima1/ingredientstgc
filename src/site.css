@@ -1997,3 +1997,24 @@ body:has(.iv2) .nav-cta{white-space:normal;text-align:center;line-height:1.2}
 .dx-scan li{margin:6px 0;line-height:1.5}
 .dx-scan p{margin:0;color:var(--muted);font-size:14px}
 .hb-scan{margin:8px 0 10px;font-size:14px;line-height:1.5;color:var(--muted)}
+
+/* PREVIEW: label scanner tab on /home-draft/scan/ */
+.mini-scan{margin-top:14px}
+.scan-btn{display:flex;align-items:center;gap:16px;width:100%;max-width:520px;min-height:72px;padding:14px 22px;border-radius:999px;background:var(--citrus);color:var(--ink);cursor:pointer;box-sizing:border-box}
+.scan-btn:hover{filter:brightness(1.05)}
+.scan-btn b{display:block;font-size:18px;letter-spacing:-.01em}
+.scan-btn small{display:block;font-size:14px;opacity:.8}
+.scan-ico{flex:none;width:34px;height:26px;border:2.5px solid currentColor;border-radius:6px;position:relative}
+.scan-ico::before{content:"";position:absolute;inset:5px 6px;border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+.scan-ico::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:2px;margin-top:-1px;background:currentColor}
+#scan-in:focus-visible+.scan-status,.scan-btn:focus-within{outline:3px solid var(--citrus);outline-offset:3px}
+.scan-status{margin:12px 0 0;font-size:16px;font-weight:600;min-height:0}
+.scan-status:empty{display:none}
+.scan-note{margin:12px 0 0;font-size:14px;line-height:1.5;color:#f8f7f2cc;max-width:46ch}
+.scan-review{margin:0 0 10px;padding:10px 12px;border-left:3px solid var(--citrus);background:rgba(248,247,242,.08);font-size:15px;line-height:1.5}
+@media(prefers-reduced-motion:reduce){.scan-btn{transition:none}}
+.band .hb-scan{color:#f8f7f2d9}
+.band .hb-scan b{color:var(--paper)}
+.scan-btn{position:relative}
+#scan-in{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+@media(max-width:430px){.mini-tabs [role=tab]{white-space:nowrap;padding-left:8px;padding-right:8px;font-size:14px}}

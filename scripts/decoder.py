@@ -207,7 +207,7 @@ def build():
       <textarea id="dx-t" rows="5" placeholder="Water, Glycerin, Cetearyl Alcohol, …"></textarea>
       <details class="dx-scan"><summary>Scan a label with your phone camera</summary>
         <ul>
-          <li><b>iPhone:</b> tap the box, tap it again, choose <b>Scan Text</b>, and point your camera at the ingredient list.</li>
+          <li><b>iPhone:</b> tap the box, then tap <b>AutoFill</b> and choose <b>Scan Text</b>. On older iPhones, tap the box again and choose <b>Scan Text</b> straight from the menu. Point your camera at the ingredient list and tap <b>Insert</b>.</li>
           <li><b>Android:</b> open <b>Google Lens</b>, point it at the list, tap <b>Text</b>, select it all and copy, then paste it here.</li>
         </ul>
         <p>Read it over before you break it down. Tiny print on curved bottles can come through with a typo or two.</p>
