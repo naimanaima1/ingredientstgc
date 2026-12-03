@@ -860,6 +860,8 @@ def main():
         print('Ingredient v2 preview skipped:', ex)
     import decoder  # the full Label Decoder and compare at /label-decoder/
     decoder.build()
+    import scan  # the Label Scanner at /scan/ (snap a label; same rules as the decoder)
+    plan_urls.append(scan.build())     # in the sitemap
     import ecosystem_tests  # TEST JARA landing + Good Coil homepage (noindex)
     ecosystem_tests.build()
     extras(tags, plan_urls)
