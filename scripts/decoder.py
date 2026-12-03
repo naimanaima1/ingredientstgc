@@ -205,6 +205,13 @@ def build():
     <form class="paste dx-form" id="dx-form">
       <label for="dx-t">Ingredient list</label>
       <textarea id="dx-t" rows="5" placeholder="Water, Glycerin, Cetearyl Alcohol, …"></textarea>
+      <details class="dx-scan"><summary>Scan a label with your phone camera</summary>
+        <ul>
+          <li><b>iPhone:</b> tap the box, tap it again, choose <b>Scan Text</b>, and point your camera at the ingredient list.</li>
+          <li><b>Android:</b> open <b>Google Lens</b>, point it at the list, tap <b>Text</b>, select it all and copy, then paste it here.</li>
+        </ul>
+        <p>Read it over before you break it down. Tiny print on curved bottles can come through with a typo or two.</p>
+      </details>
       <div class="paste-row"><button class="go" type="submit">Break it down</button><button class="link-btn" type="button" id="dx-ex">Try an example</button><button class="link-btn" type="button" id="dx-clear" hidden>Clear and start over</button></div>
     </form>
     <div class="finder dx-finder">

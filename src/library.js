@@ -14,8 +14,19 @@
     for (const x of tries) { const hit = K[norm(x)]; if (hit) return hit; }
     return null;
   }
+  // Tidy text from a phone's Scan Text / Google Lens: skip text before "Ingredients:", drop notes after the list,
+  // re-join words broken across lines, and treat line breaks as wrapping when the list already uses commas.
+  function scanClean(L) {
+    L = String(L).replace(/\r/g, '').replace(/[‐‑]/g, '-');
+    const m = L.match(/(^|[\s.])(ingredients?|ingr[ée]dients|ingredientes|inci)\s*[:：]/i);
+    if (m && m.index < 400) L = L.slice(m.index + m[0].length);
+    L = L.replace(/(^|[\s.])(distributed by|manufactured (by|for)|made in (the )?[a-z]|warnings?\s*:|caution\s*:|directions\s*:|for external use)[\s\S]*$/i, '$1');
+    L = L.replace(/([A-Za-z])-[ \t]*\n[ \t]*([a-z])/g, '$1$2').replace(/-[ \t]*\n[ \t]*/g, '-');
+    if ((L.match(/[,;•·●]/g) || []).length >= 2) L = L.replace(/\s*\n\s*/g, ' ');
+    return L.replace(/[·●▪]/g, ',');
+  }
   function split(L) {
-    L = L.replace(/(^|[^\w-])(\d),\s+(\d)-/g, '$1$2,$3-').replace(/^\s*(ingredients?|inci)\s*:\s*/i, '');
+    L = scanClean(L).replace(/(^|[^\w-])(\d),\s+(\d)-/g, '$1$2,$3-').replace(/^\s*(ingredients?|inci)\s*:\s*/i, '');
     const out = []; let depth = 0, cur = '';
     for (let i = 0; i < L.length; i++) {
       const c = L[i];

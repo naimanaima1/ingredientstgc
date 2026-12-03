@@ -1987,3 +1987,12 @@ body:has(.iv2) .nav-cta{white-space:normal;text-align:center;line-height:1.2}
   .fd-kinds td:last-child::before{content:"First fix: ";font-weight:700}
 }
 .fd-triage{margin:14px 0 0!important;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px!important;font-weight:600}
+
+/* Label Decoder: scan-a-label hint */
+.dx-scan{margin:10px 0 2px;font-size:15px}
+.dx-scan summary{cursor:pointer;font-weight:700;color:var(--cobalt);display:inline-flex;align-items:center;gap:8px;min-height:32px}
+.dx-scan summary::-webkit-details-marker{display:none}
+.dx-scan summary::before{content:"";width:18px;height:14px;border:2px solid currentColor;border-radius:3px;box-shadow:inset 0 0 0 3px var(--paper,#f7f5f0),inset 0 0 0 6px currentColor;flex:none}
+.dx-scan ul{margin:8px 0 6px;padding-left:20px}
+.dx-scan li{margin:6px 0;line-height:1.5}
+.dx-scan p{margin:0;color:var(--muted);font-size:14px}
