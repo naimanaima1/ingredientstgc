@@ -831,6 +831,8 @@ def main():
     import plan_preview
     plan_preview.build()
     import fiber_quiz
+    import devotional
+    devotional.build()
     fiber_quiz.build()                     # hidden quiz version of the fiber guide                   # hidden page-standard previews at /test-program/<plan>/
     plan_urls = [f"plans/{g['slug']}/" for g in guides if not g.get('hidden')]
     import products as PR
