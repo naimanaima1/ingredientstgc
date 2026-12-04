@@ -26,7 +26,7 @@ def build():
 <section class="gd-sec gd-paper" id="why"><div class="tp-in"><h2>{e(d['for_h'])}</h2><p class="gd-lead">{e(d['for_lead'])}</p><ul class="dv-why">{why}</ul></div></section>
 <section class="gd-sec gd-mist" id="rhythm"><div class="tp-in"><h2>{e(d['rhythm_h'])}</h2><p class="gd-lead">{e(d['rhythm_lead'])}</p><ol class="dv-steps">{steps}</ol><p class="dv-pace">{e(d['pace'])}</p></div></section>
 <section class="gd-sec gd-paper" id="days"><div class="tp-in"><h2>{e(d['days_h'])}</h2>{parts}<p class="fd-fine">{e(d['after'])} {e(d['scripture_note'])}</p></div></section>
-<section class="gd-sec gd-ink" id="join"><div class="tp-in"><h2>{e(d['cta_h'])}</h2><p>{e(d['cta_p'])}</p><div class="tp-next">{nxt}</div></div></section>'''
+<section class="gd-sec gd-ink" id="join"><div class="tp-in"><h2>{e(d['cta_h'])}</h2><p>{e(d['cta_p'])}</p><a class="gd-go" href="{e(d['pdf'])}" download rel="noopener">{e(d['pdf_label'])}</a><div class="tp-next" style="margin-top:40px">{nxt}</div></div></section>'''
     html = B.shell(r, 'Wear your God-given hair · The Good Coil Library', d['intro'], body, path, '')
     html = html.replace('<main id="main" class="wrap">', '<main id="main" class="gd">', 1).replace('</head>', '<meta name="robots" content="noindex">\n</head>', 1)
     B.write(path + 'index.html', html)
