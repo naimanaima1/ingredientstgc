@@ -183,11 +183,16 @@ a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
 .fix{margin-top:30px;border:1px solid var(--line);padding:4px 16px}
 .fix summary{min-height:48px;display:flex;align-items:center;font-weight:800;cursor:pointer}
 .fix p{font-size:14px;color:var(--muted);margin-bottom:8px}.fix textarea{margin-bottom:14px}
-.words{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
-.words li{border:1px solid var(--line);padding:6px 10px;font-size:14px;background:var(--card)}
-.words li b{font-size:12px;color:var(--muted);margin-right:6px}
-.words li.hit{background:var(--citrus);color:#432731;border-color:#432731;font-weight:700}.words li.hit b{color:#432731}
-.words li span{display:block;font-size:12px;color:var(--muted);font-weight:600}.words li.hit span{color:#432731}
+.words{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+.words li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 28px;padding:14px 4px;border-bottom:1px solid var(--line)}
+.words .ig{font-weight:800;font-size:17px;line-height:1.3}.words .ig i{font-style:normal;font-weight:700;font-size:13px;color:var(--muted);margin-right:8px}
+.words .ig a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px}
+.words .is{display:block;margin-top:5px;font-size:13px;font-weight:700;color:var(--muted)}
+.words .does{font-size:15px;line-height:1.55}
+.words .does small{display:block;margin-top:4px;font-weight:700;font-size:13px}
+.words li.hit .ig span.hl{background:var(--citrus);color:#432731;padding:1px 4px;margin:0 -4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.wh{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px;padding:0 4px 8px;font-size:13px;font-weight:800;color:var(--muted)}
+@media(max-width:600px){.words li{grid-template-columns:minmax(0,1fr);gap:4px}.wh{display:none}}
 .fine{font-size:13px;color:var(--muted);margin-top:28px;max-width:80ch;line-height:1.6}
 .toast{visibility:hidden;position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:14px 20px;font-weight:800;transition:transform .25s;z-index:5}
 .toast.on{visibility:visible;transform:translate(-50%,0)}
@@ -201,7 +206,8 @@ a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
   <h2 class="r" id="all-h">More checks</h2><p id="sum" class="r"></p>
   <ul class="checks main r" id="sc-list"></ul>
   <details class="fix" id="fixbox"><summary>See the list we checked, or fix a word</summary><p>This is the ingredient list we pulled from the label. Tiny print can come through with a typo: fix it here and every check updates.</p><textarea id="fix" aria-label="The ingredient list we checked"></textarea></details>
-  <h3 class="h3 r">Every ingredient, in label order</h3>
+  <h3 class="h3 r">Every ingredient, explained</h3>
+  <div class="wh r" aria-hidden="true"><span>Ingredient and what it is</span><span>What it does</span></div>
   <ol class="words r" id="words"></ol>
   <p class="fine">Labels list ingredients from most to least, down to about 1%, so higher up usually means more. We sort each word by its name, using the same rules as the Library's Label Decoder, so a few may be sorted loosely. Regulatory notes are EU rules. This is information, not advice: every head of hair is different. If you have an allergy, check with the brand or your doctor.</p>
  </div>
@@ -342,7 +348,7 @@ const fixing = () => ROOT.activeElement === $('fix');
 function decode(text, how) {
   how = how || (last && last.how) || '';
   const items = split(text).map((t, i) => Object.assign(classify(t), { n: i + 1 }));
-  last = { items, text, how };
+  last = { items, text, how, prod: last && last.text === text ? last.prod : null };
   mine = true; clearInterval(demoT); $('see').hidden = false; $('plink').hidden = true;
   $('intro').hidden = true; $('hres').hidden = false; $('out').hidden = false; $('err').innerHTML = '';
   $('pic').querySelector('.label').classList.add('mine');
@@ -391,7 +397,14 @@ function decode(text, how) {
   const big = new Set(MAIN.flatMap(m => m[2]));
   $('demo').innerHTML = items.map(x => `<span class="w${x.cats.some(c => big.has(c)) ? ' on' : ''}">${esc(x.t)}</span>`).join(', ');
   $('stk').hidden = true; // the sticker belongs to the sample only
-  $('words').innerHTML = items.map(x => `<li class="${x.cats.some(c => big.has(c)) ? 'hit' : ''}"><b>${x.n}</b>${esc(x.t)}${x.main ? `<span>${esc(CAT[x.main].n)}</span>` : ''}</li>`).join('');
+  $('words').innerHTML = items.map(x => {
+    const is = x.cats.filter(c => (!FLAGS.has(c) || x.cats.length === 1) && !(c === 'silicone' && x.cats.some(k => k.startsWith('sil-')))).map(c => CAT[c].n).join(' · ') || 'Not sorted yet';
+    const does = x.lib && x.lib[1] ? x.lib[1] : x.main ? CAT[x.main].d : 'Not in our library yet, and we couldn’t sort it by its name.';
+    const name = x.lib ? `<a href="https://library.thegoodcoil.com/${esc(x.lib[0])}/">${esc(x.t)}</a>` : esc(x.t);
+    const nt = note(x);
+    return `<li class="${x.cats.some(c => big.has(c)) ? 'hit' : ''}"><div class="ig"><i>${x.n}</i><span class="hl">${name}</span><span class="is">${esc(is)}</span></div><p class="does">${esc(does)}${nt ? `<small>EU: ${esc(nt)}</small>` : ''}</p></li>`;
+  }).join('');
+  if (last.prod) { const p = last.prod; $('hk').textContent = `${p.n} · ${total} ingredients`; $('lt').textContent = p.n; $('plink').href = '/products/' + encodeURIComponent(p.s) + '/'; $('plink').hidden = false; }
   try { localStorage.setItem('tgc-scan-last', String(text).slice(0, 4000)); } catch (e) {}
 }
 const toTop = () => { $('hero').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('out-h').focus({ preventScroll: true }), 50); };
@@ -444,9 +457,7 @@ $('find').onsubmit = e => { e.preventDefault(); const b = $('fl').querySelector(
 $('fl').onclick = e => {
   const b = e.target.closest('button[data-i]'); if (!b) return;
   const p = FIND[+b.dataset.i];
-  decode(p.i.join(', '), 'from our catalog'); last.prod = p;
-  $('hk').textContent = `${p.n} · ${last.items.length} ingredients`; $('lt').textContent = p.n;
-  $('plink').href = '/products/' + encodeURIComponent(p.s) + '/'; $('plink').hidden = false;
+  last = { text: p.i.join(', '), prod: p }; decode(last.text, 'from our catalog');
   $('find').hidden = true; $('open-find').setAttribute('aria-expanded', false); toTop();
 };
 $('paste').onsubmit = e => { e.preventDefault(); if ($('pt').value.trim()) { decode($('pt').value, 'from your list'); $('paste').hidden = true; $('open-paste').setAttribute('aria-expanded', false); toTop(); } };
@@ -527,8 +538,8 @@ async function readPhoto(file) {
 $('cam').onchange = e => { const f = e.target.files[0]; if (f) readPhoto(f); e.target.value = ''; };
 
 // ---- on the Library's own site, link each word to its page ----
-if (onSite) fetch('/data/tips.json').then(r => r.ok ? r.json() : null).then(d => {
-  if (!d) return; LIB = {}; for (const slug in d) LIB[norm(d[slug][0])] = [slug, d[slug][2] || ''];
+if (onSite) fetch('/data/scan-lib.json').then(r => r.ok ? r.json() : null).then(d => {
+  if (!d) return; LIB = {}; for (const k in d.k) LIB[k] = d.r[d.k[k]];
   if (last) decode(last.text);
 }).catch(() => {});
 }
