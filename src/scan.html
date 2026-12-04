@@ -376,7 +376,7 @@ function decode(text, how) {
   $('sum').textContent = 'Tap a yellow row to see what it is.' + (how === 'from your photo' ? ' A word looks wrong? Fix it in the box below the list.' : '');
   const big = new Set(MAIN.flatMap(m => m[2]));
   $('demo').innerHTML = items.map(x => `<span class="w${x.cats.some(c => big.has(c)) ? ' on' : ''}">${esc(x.t)}</span>`).join(', ');
-  $('stk').hidden = false; $('stk').innerHTML = `${yesMain.length} of 5<small>big five found</small>`;
+  $('stk').hidden = true; // the sticker belongs to the sample only
   $('words').innerHTML = items.map(x => `<li class="${x.cats.some(c => big.has(c)) ? 'hit' : ''}"><b>${x.n}</b>${esc(x.t)}${x.main ? `<span>${esc(CAT[x.main].n)}</span>` : ''}</li>`).join('');
   try { localStorage.setItem('tgc-scan-last', String(text).slice(0, 4000)); } catch (e) {}
 }
