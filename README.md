@@ -15,7 +15,8 @@ GitHub Action (.github/workflows/publish.yml): nightly, on every push, or "Run w
   3. publishes _site/ to GitHub Pages
                           ▼
 library.thegoodcoil.com
-  /                         search + list of every ingredient
+  /                         homepage: the Label Scanner as the hero (scripts/home.py, scan.embed), then the doors
+  /home-classic/            the homepage before Dec 4, kept for testing (noindex)
   /glycerin/                one page per ingredient
   /properties/, /properties/humectant/
   /label-decoder/           full label breakdown and compare (scripts/decoder.py, src/decoder.js)

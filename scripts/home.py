@@ -49,8 +49,9 @@ def pick_example():
     short = [pi for pi in B.labels if len(pi[1]) <= 15] or B.labels
     return max(short, key=lambda pi: (sum(1 for t in pi[1] if B.lookup(t)) / len(pi[1]), -len(pi[1])))
 
-# The homepage. Built twice: the live one at / with the quiet answer card, and
-# the first version at /previous-home/ with the full label card, for comparison.
+# The homepage. Built three times: the live one at / with the Label Scanner as the hero (scanner=True,
+# since Dec 4), the one before it at /home-classic/ (the quiet answer card), and the first version at
+# /previous-home/ (the full label card). The last two are noindex and kept for comparison.
 
 
 def library_js(R=''):
@@ -225,7 +226,7 @@ def build(out='', root='', quiet=True, scanner=False):
         desc = ('Snap the back of a hair-care bottle, find a product or paste its ingredient list, and see if it has '
                 'water binders, oils and butters, silicones, protein or sulfates. No scores, no verdicts.')
     html = B.shell(R, 'The Good Coil Library: read any hair-care label', desc, body, OUT_PATH, 'home')
-    if not quiet or scanner:
+    if OUT_PATH:  # every copy that isn't the real homepage stays out of search
         html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>')
     html = html.replace('<main id="main" class="wrap">', '<main id="main" class="home">', 1)
     B.write(OUT_PATH + 'index.html', html)

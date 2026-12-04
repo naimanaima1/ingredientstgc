@@ -837,9 +837,9 @@ def main():
     PR.build()
     plan_urls += PR.DUPE_URLS              # dupe pages go in the sitemap
     import home
-    home.build()                                            # the homepage at /
+    home.build(scanner=True)                                # the homepage at /: the Label Scanner as the hero (Dec 4)
+    home.build(out='home-classic/', root='../')                # the homepage before Dec 4, kept for testing, noindex
     home.build(out='previous-home/', root='../', quiet=False)  # the first one, noindex
-    home.build(out='home-v2/', root='../', scanner=True)       # PREVIEW: the Label Scanner as the hero, noindex
     import home_brief
     home_brief.build()                                      # DRAFT homepage from the brief at /home-draft/ (noindex)
     import home_test
