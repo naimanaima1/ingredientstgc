@@ -24,7 +24,8 @@ def page():
 
 
 def lib_json():
-    """data/scan-lib.json: every name the Library knows an ingredient by -> its page and first line.
+    """data/scan-lib.json: every name the Library knows an ingredient by -> its page, first line and tags
+    (the tags give the scanner its heat-protectant check).
 
     The scanner loads it on the live site to link each word and say what it does. Rows are listed
     once and the names point at them, to keep the file small.
@@ -33,7 +34,7 @@ def lib_json():
     for k, i in B.keys.items():
         if id(i) not in idx:
             idx[id(i)] = len(rows)
-            rows.append([i['_slug'], B.first_sentence(i.get('what_it_does') or '')])
+            rows.append([i['_slug'], B.first_sentence(i.get('what_it_does') or ''), i.get('_tags') or []])
         keys[k] = idx[id(i)]
     B.write('data/scan-lib.json', json.dumps({'r': rows, 'k': keys}, ensure_ascii=False, separators=(',', ':')))
 

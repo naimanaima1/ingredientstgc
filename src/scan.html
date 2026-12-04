@@ -157,6 +157,8 @@ a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
 .minis{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .minis .chk>button,.minis .chk>div.h{padding:12px 16px}.minis .cn{font-size:18px}.minis .who{font-size:14px}.minis .mk{font-size:13px;padding:3px 11px}.minis .chev{font-size:13px}
 .minis .yes{box-shadow:3px 3px 0 var(--ink)}
+.fixacts{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin:4px 0 12px}.out .fixacts .btn.snap{box-shadow:5px 5px 0 var(--ink)}
+@media(max-width:600px){.fixacts .btn.snap{width:100%}}
 .end{margin-top:44px;padding-top:28px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
 .end .btn.snap{box-shadow:5px 5px 0 var(--ink)}
 @media(max-width:860px){.ans{grid-template-columns:minmax(0,1fr)}.mylabel{display:none}.minis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -214,11 +216,16 @@ a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
     <h2 class="rh" id="out-h" tabindex="-1"></h2>
     <div class="acts-top">
      <button class="lk down r" type="button" id="down"></button>
-     <label class="lk" for="cam">Scan another</label>
+     <label class="lk r" for="cam">Scan another</label>
      <button class="lk r" type="button" id="copy">Copy result</button>
      <a class="lk" id="plink" href="https://library.thegoodcoil.com/products/" hidden>Full product page →</a>
     </div>
     <div id="err"></div>
+    <div class="fixacts" id="fixacts" hidden>
+     <label class="btn snap" for="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Snap the label</label>
+     <button class="lk" type="button" id="fa-paste">Type or paste the list</button>
+     <button class="lk" type="button" id="fa-find">Search another product</button>
+    </div>
     <ul class="tiles r" id="tiles"></ul>
    </div>
    <figure class="label mylabel" aria-label="Your ingredient list with the big five highlighted">
@@ -232,7 +239,7 @@ a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
   <h3 class="h3 r" id="words-h" tabindex="-1">Every ingredient, explained</h3>
   <div class="wh r" aria-hidden="true"><span>Ingredient and what it is</span><span>What it does</span></div>
   <ol class="words r" id="words"></ol>
-  <div class="end">
+  <div class="end r">
    <label class="btn snap" for="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan another label</label>
    <button class="lk" type="button" id="end-find">Find a product</button>
    <button class="lk" type="button" id="end-paste">Paste a list</button>
@@ -275,7 +282,13 @@ const FLAGS = new Set(['peg', 'coconut', 'gluten', 'ethanolamine']);
 // Owner's order (Dec 3): the big five, then the expanded checks. Every row always shows yes or no.
 const MAIN = [['humectant','Water binders',['humectant']],['oilbutter','Oils & butters',['oil','ester','butter']],['silicone','Silicones',['silicone']],
  ['protein','Protein',['protein']],['sulfate','Sulfates',['sulfate']]];
-const MORE = [['lipid','Ceramides',['lipid']],['bond','Bond builders',['bond']],['amino','Amino acids & peptides',['amino','peptide']],
+// Heat protectants have no name pattern: they come from the Library's "heat protectant" tag (data/scan-lib.json).
+CAT.heat = { k: 'heat', n: 'Heat protectants', f: 'basics', d: 'Tagged in the Library as used in products that go on before heat styling.', i: 999 };
+const FAMD = k => (E.fams.find(f => f[0] === k) || [])[2] || '';
+const famCats = k => E.cats.filter(c => c[2] === k).map(c => c[0]);
+const MORE = [['slip','Slip & conditioning',['quat','fatty','silicone','cond'],FAMD('slip')],['texture','Hold & texture',famCats('texture'),FAMD('texture')],
+ ['uvheat','UV & heat protection',['uv','heat'],'UV filters absorb sunlight to protect the product or the hair. Heat protectants are ingredients the Library tags as used before heat styling.'],
+ ['lipid','Ceramides',['lipid']],['bond','Bond builders',['bond']],['amino','Amino acids & peptides',['amino','peptide']],
  ['fragrance','Fragrance',['fragrance','allergen','essential']],['paraben','Parabens',['paraben']],['phthalate','Phthalates',['phthalate']],
  ['formaldehyde','Formaldehyde releasers',['formaldehyde']],['allergy','Allergy flags: coconut, wheat, oat',['coconut','gluten']]];
 $('n-more').textContent = MORE.length - 2;
@@ -355,8 +368,9 @@ function classify(t) {
   if (['paraben', 'formaldehyde', 'isothiazolinone'].some(c => set.has(c))) set.add('preserv');
   if (set.has('essential')) set.delete('oil');
   for (const g in GENERIC) if (set.has(g) && GENERIC[g].some(x => set.has(x))) set.delete(g);
-  const cats = [...set].filter(c => CAT[c]).sort((a, b) => CAT[a].i - CAT[b].i);
   let lib = null; if (LIB) for (const n of names) if (LIB[n]) { lib = LIB[n]; break; }
+  if (lib && (lib[2] || []).some(g => /heat/i.test(g))) set.add('heat');
+  const cats = [...set].filter(c => CAT[c]).sort((a, b) => CAT[a].i - CAT[b].i);
   return { t, cats, lib, main: cats.find(c => !FLAGS.has(c)) || cats[0] };
 }
 function note(x) {
@@ -378,13 +392,14 @@ function decode(text, how) {
   const items = split(text).map((t, i) => Object.assign(classify(t), { n: i + 1 }));
   last = { items, text, how, prod: last && last.text === text ? last.prod : null };
   $('plink').hidden = true; $('out').hidden = false; $('err').innerHTML = ''; $('perr').hidden = true;
-  const bad = items.length < 3;
+  $('fixbox').hidden = false; $('mylabel').closest('figure').hidden = false;
+  const bad = items.length < 3; $('fixacts').hidden = !bad;
   ROOT.querySelectorAll('#out .r').forEach(el => { el.hidden = bad; });
   $('my-lt').textContent = how === 'from the sample label' ? 'Sample label · conditioner' : bad ? 'What we read' : 'Your label';
   if (bad) {
     $('hk').textContent = how === 'from your photo' ? 'Your photo' : 'Your list';
     $('out-h').textContent = 'We couldn’t read the list.';
-    $('err').innerHTML = '<div class="err"><b>Nothing was checked, so nothing is ruled out.</b>We found ' + (items.length ? 'only ' + items.length + ' word' + (items.length > 1 ? 's' : '') : 'no ingredient list') + '. Try again with the list filling most of the frame, flat and in good light, or type or fix the list below.</div>';
+    $('err').innerHTML = '<div class="err"><b>Nothing was checked, so nothing is ruled out.</b>We found ' + (items.length ? 'only ' + items.length + ' word' + (items.length > 1 ? 's' : '') : 'no ingredient list') + '. Try again with the list filling most of the frame, flat and in good light, or type the list in yourself.</div>';
     $('mylabel').textContent = String(text).trim().slice(0, 600) || 'Nothing yet.';
     $('fixbox').open = true;
     if (!fixing()) $('fix').value = String(text).trim();
@@ -392,7 +407,7 @@ function decode(text, how) {
   }
   if (!fixing()) $('fix').value = items.map(x => x.t).join(', ');
   const total = items.length;
-  const row = (key, name, cats) => {
+  const row = (key, name, cats, desc) => {
     const hits = hitsOf(items, cats);
     if (!hits.length) {
       const strong = key === 'sulfate' && items.find(x => x.cats.includes('strong'));
@@ -402,9 +417,9 @@ function decode(text, how) {
     const who = hits.map(x => `${esc(x.t)}<i>#${x.n}${x.n <= 6 ? ' · near the top' : ''}${tag(x)}</i>`).join(', ');
     const notes = hits.map(note).filter(Boolean);
     const libs = hits.filter(x => x.lib).map(x => `<p><a href="https://library.thegoodcoil.com/${esc(x.lib[0])}/">${esc(x.t)}</a>: ${esc(x.lib[1])}</p>`).join('');
-    return `<li class="chk yes" id="c-${key}"><button type="button" aria-expanded="false" data-k="${key}"><span class="cn">${esc(name)}</span><span class="mk">Yes${hits.length > 1 ? ' · ' + hits.length : ''}</span><span class="who">${who}</span><span class="chev">What is it?</span></button><div class="more" hidden><p>${esc(CAT[cats[0]].d)}</p>${[...new Set(notes)].map(n => `<p class="eu">EU: ${esc(n)}</p>`).join('')}${libs}</div></li>`;
+    return `<li class="chk yes" id="c-${key}"><button type="button" aria-expanded="false" data-k="${key}"><span class="cn">${esc(name)}</span><span class="mk">Yes${hits.length > 1 ? ' · ' + hits.length : ''}</span><span class="who">${who}</span><span class="chev">What is it?</span></button><div class="more" hidden><p>${esc(desc || CAT[cats[0]].d)}</p>${[...new Set(notes)].map(n => `<p class="eu">EU: ${esc(n)}</p>`).join('')}${libs}</div></li>`;
   };
-  $('sc-list').innerHTML = MORE.map(c => row(c[0], c[1], c[2])).join('');
+  $('sc-list').innerHTML = MORE.map(c => row(c[0], c[1], c[2], c[3])).join('');
   $('tiles').innerHTML = MAIN.map(c => {
     const h = hitsOf(items, c[2]);
     if (!h.length) {
@@ -433,8 +448,14 @@ function decode(text, how) {
 }
 const toTop = () => { $('out').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('out-h').focus({ preventScroll: true }), 50); };
 $('down').onclick = () => { $('words-h').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('words-h').focus({ preventScroll: true }), 50); };
-const reopen = id => () => { $('hero').scrollIntoView({ behavior: 'smooth' }); if ($(id === 'open-find' ? 'find' : 'paste').hidden) $(id).click(); };
-$('end-find').onclick = reopen('open-find'); $('end-paste').onclick = reopen('open-paste');
+const reopen = id => () => {
+  const f = id === 'open-find' ? 'find' : 'paste', inp = id === 'open-find' ? 'fq' : 'pt';
+  $('hero').scrollIntoView({ behavior: 'smooth' });
+  if ($(f).hidden) $(id).click();
+  if (f === 'find') { $('fq').value = ''; $('fl').innerHTML = ''; }
+  setTimeout(() => $(inp).focus({ preventScroll: true }), 350);
+};
+$('end-find').onclick = $('fa-find').onclick = reopen('open-find'); $('end-paste').onclick = $('fa-paste').onclick = reopen('open-paste');
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 $('tiles').onclick = e => {
   const t = e.target.closest('button.tile'); if (!t) return;
@@ -475,15 +496,25 @@ function findSearch() {
   const q = norm($('fq').value), words = q.split(' ').filter(Boolean);
   if (!words.length) { $('fl').innerHTML = ''; return; }
   const hits = FIND.map((p, i) => [p, i]).filter(([p]) => { const h = norm(p.n + ' ' + p.b); return words.every(w => h.includes(w)); }).slice(0, 6);
-  $('fl').innerHTML = hits.map(([p, i]) => `<li><button type="button" data-i="${i}"><b>${esc(p.n)}</b><span>${esc(p.b)} · ${p.i.length} ingredients</span></button></li>`).join('');
+  $('fl').innerHTML = hits.map(([p, i]) => `<li><button type="button" data-i="${i}"><b>${esc(p.n)}</b><span>${esc(p.b)} · ${p.i.length >= 3 ? p.i.length + ' ingredients' : 'label not in yet'}</span></button></li>`).join('');
   if (FIND.length) $('fmsg').textContent = hits.length ? 'Tap a product to check its label.' : 'No product called that yet. Snap or paste its label instead.';
 }
 $('fq').oninput = findSearch;
 $('find').onsubmit = e => { e.preventDefault(); const b = $('fl').querySelector('button'); if (b) b.click(); };
+// A catalog product whose label isn't in yet: say so, and offer the three ways to add it.
+function noLabel(p) {
+  last = { items: [], text: '', how: 'from our catalog', prod: p };
+  $('out').hidden = false; ROOT.querySelectorAll('#out .r').forEach(el => { el.hidden = true; });
+  $('hk').textContent = p.n; $('out-h').textContent = 'We don’t have this label yet.';
+  $('err').innerHTML = '<div class="err"><b>You can check it right now.</b>Snap the back of the bottle or type in its ingredient list, and every check runs straight away.</div>';
+  $('fixacts').hidden = false; $('fixbox').hidden = true; $('mylabel').closest('figure').hidden = true;
+  $('plink').href = '/products/' + encodeURIComponent(p.s) + '/'; $('plink').hidden = false;
+}
 $('fl').onclick = e => {
   const b = e.target.closest('button[data-i]'); if (!b) return;
   const p = FIND[+b.dataset.i];
-  last = { text: p.i.join(', '), prod: p }; decode(last.text, 'from our catalog');
+  if (split(p.i.join(', ')).length < 3) noLabel(p);
+  else { last = { text: p.i.join(', '), prod: p }; decode(last.text, 'from our catalog'); }
   $('find').hidden = true; $('open-find').setAttribute('aria-expanded', false); toTop();
 };
 $('paste').onsubmit = e => { e.preventDefault(); if ($('pt').value.trim()) { decode($('pt').value, 'from your list'); $('paste').hidden = true; $('open-paste').setAttribute('aria-expanded', false); toTop(); } };
