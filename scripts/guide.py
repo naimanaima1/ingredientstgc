@@ -622,12 +622,21 @@ def page(d):
     return d
 
 def index_page(guides):
-    cards = ''.join(f'''<li><a href="{g['slug']}/"><img src="../assets/img/{e(g['image'])}" alt="" width="848" height="1424" loading="lazy"><span class="eyebrow">{e(g['eyebrow'].split(' · ')[-1])}</span><h2>{e(g['name'])}</h2><p><em>{e(g['tagline'])}</em></p></a></li>''' for g in guides)
+    cfg = json.load(open(os.path.join(B.ROOT, 'content', 'plans-index.json'), encoding='utf-8'))
+    by = {g['slug']: g for g in guides}
+    feat = [by[x] for x in cfg['featured'] if x in by]
+    others = [g for g in guides if g['slug'] not in cfg['featured']]
+    cs = cfg.get('coming_soon')
+    cards = ''.join(f'''<li><a href="{g['slug']}/"><img src="../assets/img/{e(g['image'])}" alt="" width="848" height="1424" loading="lazy"><span class="eyebrow">{e(g['eyebrow'].split(' · ')[-1])}</span><h2>{e(g['name'])}</h2><p><em>{e(g['tagline'])}</em></p></a></li>''' for g in feat)
+    if cs:
+        cards += f'''<li class="plan-soon"><div class="plan-soon-art" aria-hidden="true"><span>{e(cs['eyebrow'])}</span></div><span class="eyebrow">{e(cs['eyebrow'])}</span><h2>{e(cs['name'])}</h2><p><em>{e(cs['blurb'])}</em></p></li>'''
+    rest = ''.join(f'<li><a href="{g["slug"]}/"><b>{e(g["name"])}</b><span>{e(g["tagline"])}</span></a></li>' for g in others)
     body = f'''  <section class="page-head"><span class="eyebrow"><span class="little-dot"></span>The Good Coil</span><h1>Hair plans</h1>
   <p>{len(guides)} guides: what is going on, what to do each week, and what to look for on a label. Steps are jobs, not brands, so you can follow them with what you already own.</p></section>
-  <section class="edits-hl"><span class="eyebrow">Edits</span><h2>Quick edits</h2><p>Short, hand-picked shortlists you can shop in one go. The first one, The Good Coil picks, is coming soon.</p></section>
-  <h2 class="plans-h">Plans</h2>
+  <h2 class="plans-h">Featured</h2>
   <ul class="plan-cards">{cards}</ul>
+  <h2 class="plans-h">{e(cfg.get('others_title', 'More plans'))}</h2>
+  <ul class="plan-list">{rest}</ul>
   <p class="fine">These are guides to cosmetic hair care, not medical advice. For hair loss, scalp conditions or allergies, talk to a dermatologist or doctor.</p>'''
     B.write('plans/index.html', B.shell('../', 'Hair plans · The Good Coil', f'{len(guides)} hair-care guides from The Good Coil: edges, length retention, moisture, shine, wash and goes and winter care.', body, 'plans/', 'plans'))
 

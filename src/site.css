@@ -2061,3 +2061,19 @@ body:has(.iv2) .nav-cta{white-space:normal;text-align:center;line-height:1.2}
 @media(max-width:480px){.hx{height:62px;gap:12px}.hx-mark{font-size:22px}.hx-sub{display:none}.smart-row{flex-direction:column;align-items:stretch}.smart .go{width:100%}}
 .hb-card.v-next .mini-chip.is-yes span{color:var(--ink);font-weight:800}
 .hb-card.v-next .mini-chip.is-yes{border-color:var(--ink)}
+
+/* hair plans index: featured cards, coming-soon tile, plain list of the rest */
+.plan-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.plan-soon{display:flex;flex-direction:column;gap:10px}
+.plan-soon-art{width:100%;aspect-ratio:4/5;max-height:440px;border:1px solid var(--ink);background:var(--ink);display:flex;align-items:flex-end;padding:20px}
+.plan-soon-art span{background:var(--citrus);color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px}
+.plan-soon .eyebrow{color:var(--cobalt);margin-top:8px}
+.plan-soon h2{font-size:28px;line-height:1.1;letter-spacing:-.04em}
+.plan-soon em{font-size:22px}
+.plan-list{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--ink)}
+.plan-list a{display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--ink);color:var(--ink);text-decoration:none}
+.plan-list b{font-size:20px;letter-spacing:-.02em}
+.plan-list span{font-size:15px;max-width:52ch;text-align:right;color:#5b4a52}
+.plan-list a:hover{background:var(--citrus)}
+@media(max-width:760px){.plan-list a{flex-direction:column;gap:4px}.plan-list span{text-align:left}.plan-soon-art{max-height:300px}}
+.plan-cards>li{min-width:0}.plan-cards h2,.plan-soon h2{overflow-wrap:anywhere}
