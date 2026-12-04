@@ -24,7 +24,7 @@
    LAYOUT: one action in the first screen; the answer is a stack of big yes / no rows. */
 :root{color-scheme:light dark;--bg:light-dark(#f8f7f2,#17121a);--card:light-dark(#fffef9,#221b25);--ink:light-dark(#432731,#f4efe8);--muted:light-dark(#6a5860,#b9adb3);--line:light-dark(#d7d1cf,#3d3340);--cobalt:#2548d7;--field:light-dark(#2548d7,#1c35a6);--citrus:#dcf473;--link:light-dark(#2548d7,#9fb2ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
 em{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em}
@@ -78,6 +78,21 @@ a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
 .shot .st{position:absolute;left:12px;right:12px;bottom:12px;background:#fffef9;color:#432731;padding:12px 14px;font-weight:800;border:1px solid #432731}
 .bar{height:8px;background:#e9e5dc;margin-top:8px}.bar i{display:block;height:100%;width:0;background:var(--cobalt);transition:width .3s}
 .busy .shot{display:block}.busy .label{display:none}
+.kick{font-weight:800;font-size:15px;color:#dfe5ff;margin-bottom:10px}
+.rh{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.05em;color:#fff;outline:0}
+.tiles{list-style:none;margin:22px 0 22px;padding:0;display:grid;gap:10px}
+.tile{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 14px;width:100%;min-height:58px;padding:9px 12px 9px 16px;border:2px solid #432731;background:var(--citrus);color:#432731;box-shadow:4px 4px 0 #0f1a5c;cursor:pointer}
+.tile:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tile b{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.tile small{grid-column:1;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yn{grid-row:1/span 2;grid-column:2;font-weight:800;font-size:15px;border:2px solid #432731;border-radius:999px;padding:4px 14px;background:#fffef9}
+.tile.no{background:transparent;border:2px dashed rgba(255,255,255,.5);color:#dfe5ff;box-shadow:none;cursor:default}
+.tile.no .yn{background:transparent;border-color:rgba(255,255,255,.5);color:#dfe5ff}
+#hres .err{color:var(--ink);margin:18px 0}
+.tmore{background:#fffef9;color:#432731;border:2px solid #432731;border-top:0;margin:0 4px 4px 0;box-shadow:4px 4px 0 #0f1a5c;padding-top:12px}
+.tmore a{color:#2548d7}.tw{font-weight:700}.tw i{font-style:normal;font-size:13px;color:#6a5860}
+.tile[aria-expanded=true]{box-shadow:none}
+.label.mine .inci{max-height:min(62vh,460px);overflow:auto}
 @media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.label{transform:rotate(-1deg);margin:18px 6px 0 0}.inci{font-size:14px}}
 @media(max-width:600px){.top a.back span{display:none}.sticker{right:-6px;top:-30px;min-width:104px;font-size:14px}.label-top{flex-direction:column;gap:2px;padding-right:100px}.label-top span{padding-right:0}.go .btn.snap{width:100%}}
 </style>
@@ -86,6 +101,7 @@ a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
 <section class="band hero" id="hero">
  <div class="in">
   <div>
+   <div id="intro">
    <h1>Snap the back of the <em>bottle.</em></h1>
    <p class="sub">See if it has <b>water binders</b>, <b>oils &amp; butters</b>, <b>silicones</b>, <b>protein</b> or <b>sulfates</b>, plus ceramides, bond builders and <span id="n-more">6</span> more. No scores, no verdicts.</p>
    <div class="go">
@@ -95,6 +111,18 @@ a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
     <button class="lk" type="button" id="try">Try a sample label</button>
    </div>
    <ul class="trust"><li>Your photo stays on your phone</li><li>Same rules as the Library's Label Decoder</li></ul>
+   </div>
+   <div id="hres" hidden aria-live="polite">
+    <p class="kick" id="hk"></p>
+    <h2 class="rh" id="out-h" tabindex="-1"></h2>
+    <ul class="tiles r" id="tiles"></ul>
+    <div id="err"></div>
+    <div class="go">
+     <label class="btn snap" for="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan another</label>
+     <button class="lk r" type="button" id="copy">Copy result</button>
+     <button class="lk" type="button" id="see">See more checks ↓</button>
+    </div>
+   </div>
    <form class="paste" id="paste" hidden>
     <label for="pt">Ingredient list</label>
     <textarea id="pt" placeholder="Water (Aqua), Cetearyl Alcohol, Glycerin, …"></textarea>
@@ -104,7 +132,7 @@ a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
   </div>
   <div class="pic" id="pic">
    <figure class="label" aria-label="A sample conditioner label with the important ingredients highlighted">
-    <div class="label-top"><b>INGREDIENTS</b><span>Sample label · conditioner</span></div>
+    <div class="label-top"><b>INGREDIENTS</b><span id="lt">Sample label · conditioner</span></div>
     <p class="inci" id="demo"></p>
     <div class="sticker" id="stk" aria-hidden="true">Water binder<small>#4 of 20</small></div>
    </figure>
@@ -116,18 +144,18 @@ a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
 <style>
 .out{border-bottom:1px solid var(--line)}
 .out-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 28px;margin-bottom:28px}
-.out h2{font-size:clamp(32px,4.4vw,52px)}
-#sum{font-size:18px;color:var(--muted);margin-top:10px;max-width:52ch}
+.out h2{font-size:clamp(28px,3.2vw,40px)}
+#sum{font-size:17px;color:var(--muted);margin:8px 0 22px;max-width:60ch}
 .acts{display:flex;flex-wrap:wrap;gap:14px}
 .acts .btn{min-height:50px;font-size:16px;white-space:nowrap;padding:0 18px}
 .acts .btn.pri{background:var(--citrus);color:#432731;border-color:#432731}
-.checks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:12px;align-items:start}
 .main{grid-template-columns:repeat(3,minmax(0,1fr))}
 .chk{border:2px solid var(--ink);background:var(--card)}
 .chk>button,.chk>div.h{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;width:100%;padding:18px 20px;cursor:default}
 .chk>button{cursor:pointer}
 .chk>button:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
-.cn{font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.03em}
+.cn{font-size:clamp(19px,2vw,23px);font-weight:800;letter-spacing:-.03em}
 .mk{align-self:center;font-weight:800;font-size:15px;padding:6px 14px;border:2px solid var(--ink);border-radius:999px;white-space:nowrap}
 .yes{box-shadow:5px 5px 0 var(--ink)}.yes .mk{background:var(--citrus);color:#432731;border-color:#432731}
 .no{border-style:dashed;border-color:var(--line)}.no .cn{color:var(--muted)}.no .mk{border-color:var(--line);color:var(--muted)}
@@ -153,19 +181,13 @@ a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
 .err{border:2px solid var(--ink);background:var(--card);padding:18px 20px;margin-bottom:20px}
 .err b{display:block;font-size:20px;margin-bottom:4px}
 @media(max-width:860px){.main,.small{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.main,.small{grid-template-columns:minmax(0,1fr)}.acts{width:100%}.acts .btn{flex:1;padding:0 10px}.small .chk>button{padding:12px 14px}.small .cn{font-size:18px}.chk>button,.chk>div.h{padding:16px}}
+@media(max-width:600px){.no>div.h{padding:12px 16px!important}.main,.small{grid-template-columns:minmax(0,1fr)}.acts{width:100%}.acts .btn{flex:1;padding:0 10px}.small .chk>button{padding:12px 14px}.small .cn{font-size:18px}.chk>button,.chk>div.h{padding:16px}}
 </style>
-<section class="band out" id="out" hidden aria-live="polite">
+<section class="band out" id="out" hidden>
  <div class="in">
-  <div id="err"></div>
-  <div class="out-head">
-   <div><h2 id="out-h">Here’s what’s in it.</h2><p id="sum"></p></div>
-   <div class="acts"><button class="btn pri r" type="button" id="copy">Copy result</button><button class="btn" type="button" id="again">Scan another</button></div>
-  </div>
+  <h2 class="r" id="all-h">More checks</h2><p id="sum" class="r"></p>
   <ul class="checks main r" id="main"></ul>
-  <h3 class="h3 r">More checks</h3>
-  <ul class="checks small r" id="small"></ul>
-  <details class="fix" id="fixbox"><summary>See the list we read, or fix a word</summary><p>Tiny print on a curved bottle can come through with a typo. Fix it here and every check updates.</p><textarea id="fix" aria-label="The ingredient list we read"></textarea></details>
+  <details class="fix" id="fixbox"><summary>See the list we checked, or fix a word</summary><p>This is the ingredient list we pulled from the label. Tiny print can come through with a typo: fix it here and every check updates.</p><textarea id="fix" aria-label="The ingredient list we checked"></textarea></details>
   <h3 class="h3 r">Every ingredient, in label order</h3>
   <ol class="words r" id="words"></ol>
   <p class="fine">Labels list ingredients from most to least, down to about 1%, so higher up usually means more. We sort each word by its name, using the same rules as the Library's Label Decoder, so a few may be sorted loosely. Regulatory notes are EU rules. This is information, not advice: every head of hair is different. If you have an allergy, check with the brand or your doctor.</p>
@@ -212,15 +234,25 @@ $('n-more').textContent = MORE.length - 2;
 
 // ---- reading the list (same steps as src/decoder.js, plus OCR clean-up) ----
 function scanClean(L) {
-  L = String(L).replace(/\r/g, '').replace(/[‐‑–—]/g, '-').replace(/([a-z])[!|]([a-z\s,.]|$)/gi, '$1l$2').replace(/([a-z])1([a-z])/gi, '$1l$2').replace(/([a-z])[!|]([a-z\s,.]|$)/gi, '$1l$2').replace(/([a-z])1([a-z])/gi, '$1l$2').replace(/[|_~«»]/g, ' ');
+  L = String(L).replace(/\r/g, '').replace(/[‐‑–—]/g, '-').replace(/([a-z])[!|]([a-z\s,.]|$)/gi, '$1l$2').replace(/([a-z])1([a-z])/gi, '$1l$2').replace(/[|_~«»]/g, ' ');
   L = L.replace(/[A-Za-z]{4,}/g, fuzzy);
   L = L.replace(/\b([O0])[il1][il1]\b/g, (m, o) => o === '0' ? 'Oil' : o + 'il');
-  const m = L.match(/(^|[\s.])(ingredients?|ingr[ée]dients|ingredientes|inci)(\s*[:：;.]\s*|\s+|(?=[A-Z][a-z]))/i);
-  if (m && m.index < 1200) L = L.slice(m.index + m[0].length);
-  L = L.replace(/(^|[\s.])(distributed by|manufactured (by|for)|made in (the )?[a-z]|warnings?\s*:|caution\s*:|directions\s*:|how to use|for external use|keep out of|net (wt|vol)|www\.|\d+\s?(ml|fl\.? ?oz))[\s\S]*$/i, '$1');
+  // Drug Facts labels (dandruff shampoos): the list starts at "Inactive ingredients"; keep the active one too.
+  let pre = '';
+  const ia = L.search(/inactive\s+ingredients?/i);
+  if (ia >= 0) {
+    const acts = (L.slice(0, ia).match(/pyrithione zinc|zinc pyrithione|selenium sulfide|ketoconazole|salicylic acid|coal tar|piroctone olamine|sulfur|minoxidil/gi) || [])
+      .map(a => a.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()));
+    pre = [...new Set(acts)].map(a => a + ', ').join('');
+    L = L.slice(ia).replace(/^inactive\s+ingredients?\s*[:：;.]?\s*/i, '');
+  } else {
+    const m = L.match(/(^|[\s.])(ingredients?|ingr[ée]dients|ingredientes|inci)(\s*[:：;.]\s*|\s+|(?=[A-Z][a-z]))/i);
+    if (m && m.index < 1200) L = L.slice(m.index + m[0].length);
+  }
+  L = L.replace(/(^|[\s.])(distributed by|manufactured (by|for)|made in (the )?[a-z]|warnings?\s*:|caution\s*:|directions\s*:|how to use|for external use|keep out of|net (wt|vol)|www\.|\d+\s?(ml|fl\.? ?oz)|questions\b|comments\?|call\s+[\d(]|\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}|other information|store (at|in|below)|see (top|bottom|back|side)|lot (number|no)|drug facts|warnings?\b|directions\b|uses\s)[\s\S]*$/i, '$1');
   L = L.replace(/([A-Za-z])-[ \t]*\n[ \t]*([a-z])/g, '$1$2').replace(/-[ \t]*\n[ \t]*/g, '-');
   if ((L.match(/[,;•·●]/g) || []).length >= 2) L = L.replace(/\s*\n\s*/g, ' ');
-  return L.replace(/[·●▪]/g, ',').replace(/\s\.\s/g, ', ');
+  return pre + L.replace(/[·●▪]/g, ',').replace(/\s\.\s/g, ', ');
 }
 function split(L) {
   L = scanClean(L).replace(/(^|[^\w-])(\d),\s+(\d)-/g, '$1$2,$3-').replace(/^\s*(ingredients?|inci)\s*:\s*/i, '');
@@ -245,7 +277,7 @@ const VOCAB = new Set(('water aqua eau alcohol cetearyl cetyl stearyl behenyl be
  + 'citric lactic acid hydroxide tocopherol tocopheryl acetate ascorbic phenoxyethanol ethylhexylglycerin caprylyl benzoate sorbate benzyl salicylate dehydroacetic dehydroacetate '
  + 'methylparaben propylparaben ethylparaben butylparaben paraben methylisothiazolinone methylchloroisothiazolinone hydantoin imidazolidinyl diazolidinyl '
  + 'fragrance parfum linalool limonene citronellol geraniol coumarin hexyl cinnamal eugenol citral aloe barbadensis honey mel niacinamide caffeine biotin rosemary rosmarinus officinalis peppermint mentha piperita '
- + 'lavender lavandula angustifolia tea melaleuca alternifolia polysorbate stearate glyceryl lecithin edta disodium tetrasodium phytate gluconate hyaluronate urea betaine ingredients').split(' '));
+ + 'lavender lavandula angustifolia tea melaleuca alternifolia polysorbate stearate glyceryl lecithin edta disodium tetrasodium phytate gluconate hyaluronate urea betaine ingredients inactive active pyrithione zinc selenium sulfide ketoconazole salicylic piroctone olamine information questions comments directions warnings purpose distearate cocamide hydrochloric methylcellulose hydroxypropyl sarcosinate').split(' '));
 const VLIST = [...VOCAB];
 function lev(a, b, max) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
@@ -290,64 +322,91 @@ function note(x) {
 }
 
 // ---- results ----
-let last = null;
+let last = null, mine = false;
+const hitsOf = (items, cats) => items.filter(x => x.cats.some(c => cats.includes(c)));
+const fixing = () => document.activeElement === $('fix');
 function decode(text, how) {
+  how = how || (last && last.how) || '';
   const items = split(text).map((t, i) => Object.assign(classify(t), { n: i + 1 }));
-  last = { items, text };
-  $('out').hidden = false; $('err').innerHTML = '';
+  last = { items, text, how };
+  mine = true; clearInterval(demoT); $('see').hidden = false;
+  $('intro').hidden = true; $('hres').hidden = false; $('out').hidden = false; $('err').innerHTML = '';
+  $('pic').querySelector('.label').classList.add('mine');
   const bad = items.length < 3;
-  document.querySelectorAll('#out .r').forEach(el => { el.hidden = bad; });
+  document.querySelectorAll('.r').forEach(el => { el.hidden = bad; });
+  $('lt').textContent = how === 'from the sample label' ? 'Sample label · conditioner' : bad ? 'What we read' : 'Your label';
   if (bad) {
-    $('fixbox').open = true;
-    $('out-h').textContent = 'We couldn’t read the list.'; $('sum').textContent = '';
-    $('err').innerHTML = '<div class="err"><b>Nothing was checked, so nothing is ruled out.</b>We found ' + (items.length ? 'only ' + items.length + ' word' + (items.length > 1 ? 's' : '') : 'no ingredient list') + ' in the photo. Try again with the list filling most of the frame, flat and in good light, or type or fix the list in the box below.</div>';
-    if (document.activeElement !== $('fix')) $('fix').value = text;
+    $('hk').textContent = how === 'from your photo' ? 'Your photo' : 'Your list';
+    $('out-h').textContent = 'We couldn’t read the list.';
+    $('err').innerHTML = '<div class="err"><b>Nothing was checked, so nothing is ruled out.</b>We found ' + (items.length ? 'only ' + items.length + ' word' + (items.length > 1 ? 's' : '') : 'no ingredient list') + '. Try again with the list filling most of the frame, flat and in good light, or type or fix the list below.</div>';
+    $('demo').textContent = String(text).trim().slice(0, 600) || 'Nothing yet.';
+    $('stk').hidden = true; $('see').textContent = 'Type or fix the list ↓'; $('fixbox').open = true;
+    if (!fixing()) $('fix').value = String(text).trim();
     return;
   }
-  if (document.activeElement !== $('fix')) $('fix').value = text;
+  $('see').textContent = 'See more checks ↓';
+  if (!fixing()) $('fix').value = items.map(x => x.t).join(', ');
   const total = items.length;
-  const row = (key, name, cats, big) => {
-    const hits = items.filter(x => x.cats.some(c => cats.includes(c)));
-    const yes = hits.length > 0;
-    if (!yes) {
+  const row = (key, name, cats) => {
+    const hits = hitsOf(items, cats);
+    if (!hits.length) {
       const strong = key === 'sulfate' && items.find(x => x.cats.includes('strong'));
-      return `<li class="chk no"><div class="h"><span class="cn">${esc(name)}</span><span class="mk">No</span>${strong ? `<span class="mknote">But it has a strong non-sulfate cleanser: ${esc(strong.t)} #${strong.n}</span>` : ''}</div></li>`;
+      return `<li class="chk no" id="c-${key}"><div class="h"><span class="cn">${esc(name)}</span><span class="mk">No</span>${strong ? `<span class="mknote">But it has a strong non-sulfate cleanser: ${esc(strong.t)} #${strong.n}</span>` : ''}</div></li>`;
     }
-    const who = hits.map(x => `${esc(x.t)}<i>#${x.n}${x.n <= 6 ? ' · near the top' : ''}</i>`).join(', ');
+    const tag = x => key === 'fragrance' && !x.cats.includes('fragrance') ? (x.cats.includes('allergen') ? ' · EU fragrance allergen' : x.cats.includes('essential') ? ' · essential oil' : '') : '';
+    const who = hits.map(x => `${esc(x.t)}<i>#${x.n}${x.n <= 6 ? ' · near the top' : ''}${tag(x)}</i>`).join(', ');
     const notes = hits.map(note).filter(Boolean);
     const libs = hits.filter(x => x.lib).map(x => `<p><a href="https://library.thegoodcoil.com/${esc(x.lib[0])}/">${esc(x.t)}</a>: ${esc(x.lib[1])}</p>`).join('');
-    return `<li class="chk yes"><button type="button" aria-expanded="false" data-k="${key}"><span class="cn">${esc(name)}</span><span class="mk">Yes${hits.length > 1 ? ' · ' + hits.length : ''}</span><span class="who">${who}</span><span class="chev">What is it?</span></button><div class="more" hidden><p>${esc(CAT[cats[0]].d)}</p>${[...new Set(notes)].map(n => `<p class="eu">EU: ${esc(n)}</p>`).join('')}${libs}</div></li>`;
+    return `<li class="chk yes" id="c-${key}"><button type="button" aria-expanded="false" data-k="${key}"><span class="cn">${esc(name)}</span><span class="mk">Yes${hits.length > 1 ? ' · ' + hits.length : ''}</span><span class="who">${who}</span><span class="chev">What is it?</span></button><div class="more" hidden><p>${esc(CAT[cats[0]].d)}</p>${[...new Set(notes)].map(n => `<p class="eu">EU: ${esc(n)}</p>`).join('')}${libs}</div></li>`;
   };
-  $('main').innerHTML = MAIN.map(c => row(c[0], c[1], c[2], true)).join('');
-  $('small').innerHTML = MORE.map(c => row(c[0], c[1], c[2], false)).join('');
-  const yesMain = MAIN.filter(c => items.some(x => x.cats.some(k => c[2].includes(k)))).map(c => c[1].toLowerCase());
+  $('main').innerHTML = MORE.map(c => row(c[0], c[1], c[2])).join('');
+  $('tiles').innerHTML = MAIN.map(c => {
+    const h = hitsOf(items, c[2]);
+    if (!h.length) {
+      const strong = c[0] === 'sulfate' && items.find(x => x.cats.includes('strong'));
+      return `<li><div class="tile no"><b>${esc(c[1])}</b>${strong ? `<small>But has a strong cleanser</small>` : ''}<span class="yn">No</span></div></li>`;
+    }
+    const r = row(c[0], c[1], c[2]), more = r.slice(r.indexOf('<div class="more"'), r.lastIndexOf('</li>'));
+    const who = h.map(x => `${esc(x.t)} <i>#${x.n}${x.n <= 6 ? ' · near the top' : ''}</i>`).join('<br>');
+    return `<li><button type="button" class="tile" aria-expanded="false"><b>${esc(c[1])}</b><small>${esc(h[0].t)}${h.length > 1 ? ' + ' + (h.length - 1) + ' more' : ''}</small><span class="yn">Yes</span></button>${more.replace('<div class="more" hidden>', `<div class="more tmore" hidden><p class="tw">${who}</p>`)}</li>`;
+  }).join('');
+  const yesMain = MAIN.filter(c => hitsOf(items, c[2]).length).map(c => c[1].toLowerCase());
+  $('hk').textContent = `${total} ingredients ${how || 'read'}`;
   $('out-h').textContent = yesMain.length ? 'Has ' + list(yesMain) + '.' : 'None of the big five.';
-  $('sum').textContent = total ? `${total} ingredients read${how ? ' ' + how : ''}. Tap a yellow row to see what it is.` : '';
-  if (how === 'from your photo') $('sum').textContent += ' A word looks wrong? Fix it in the box below.';
-  $('words').innerHTML = items.map(x => `<li class="${x.cats.some(c => MAIN.some(m => m[2].includes(c))) ? 'hit' : ''}"><b>${x.n}</b>${esc(x.t)}${x.main ? `<span>${esc(CAT[x.main].n)}</span>` : ''}</li>`).join('');
-  try { localStorage.setItem('tgc-scan-last', text.slice(0, 4000)); } catch (e) {}
+  $('sum').textContent = 'Tap a yellow row to see what it is.' + (how === 'from your photo' ? ' A word looks wrong? Fix it in the box below the list.' : '');
+  const big = new Set(MAIN.flatMap(m => m[2]));
+  $('demo').innerHTML = items.map(x => `<span class="w${x.cats.some(c => big.has(c)) ? ' on' : ''}">${esc(x.t)}</span>`).join(', ');
+  $('stk').hidden = false; $('stk').innerHTML = `${yesMain.length} of 5<small>big five found</small>`;
+  $('words').innerHTML = items.map(x => `<li class="${x.cats.some(c => big.has(c)) ? 'hit' : ''}"><b>${x.n}</b>${esc(x.t)}${x.main ? `<span>${esc(CAT[x.main].n)}</span>` : ''}</li>`).join('');
+  try { localStorage.setItem('tgc-scan-last', String(text).slice(0, 4000)); } catch (e) {}
 }
+const toTop = () => { window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => $('out-h').focus({ preventScroll: true }), 50); };
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
-$('main').onclick = $('small').onclick = e => {
+$('tiles').onclick = e => {
+  const t = e.target.closest('button.tile'); if (!t) return;
+  const open = t.getAttribute('aria-expanded') !== 'true';
+  t.setAttribute('aria-expanded', open); t.nextElementSibling.hidden = !open;
+};
+$('see').onclick = () => { const bad = last && last.items.length < 3; (bad ? $('fixbox') : $('out')).scrollIntoView({ behavior: 'smooth' }); if (bad) setTimeout(() => $('fix').focus({ preventScroll: true }), 400); };
+$('main').onclick = e => {
   const b = e.target.closest('button[aria-expanded]'); if (!b) return;
   const open = b.getAttribute('aria-expanded') !== 'true';
   b.setAttribute('aria-expanded', open); b.nextElementSibling.hidden = !open;
   b.querySelector('.chev').textContent = open ? 'Close' : 'What is it?';
 };
-let t0; $('fix').oninput = () => { clearTimeout(t0); t0 = setTimeout(() => decode($('fix').value), 350); };
+let t0; $('fix').oninput = () => { clearTimeout(t0); t0 = setTimeout(() => decode($('fix').value), 400); };
 function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); }
 $('copy').onclick = async () => {
   if (!last) return;
   const line = c => { const h = last.items.filter(x => x.cats.some(k => c[2].includes(k))); return `${c[1]}: ${h.length ? 'yes (' + h.map(x => x.t + ' #' + x.n).join(', ') + ')' : 'no'}`; };
-  const more = MORE.filter(c => last.items.some(x => x.cats.some(k => c[2].includes(k))));
+  const more = MORE.filter(c => hitsOf(last.items, c[2]).length);
   const txt = ['What’s in this bottle, decoded by The Good Coil:', ...MAIN.map(line), ...more.map(line), '', 'Scan yours: library.thegoodcoil.com/scan/'].join('\n');
   try { await navigator.clipboard.writeText(txt); toast('Copied. Paste it anywhere.'); }
-  catch (e) { $('fixbox').open = true; $('fix').value = txt; $('fix').select(); toast('Select and copy the text in the box.'); }
+  catch (e) { toast('Copy didn’t work here. Long-press the result to copy it.'); }
 };
-$('again').onclick = () => { $('hero').scrollIntoView({ behavior: 'smooth' }); $('cam').click(); };
 $('open-paste').onclick = () => { const p = $('paste'), o = p.hidden; p.hidden = !o; $('open-paste').setAttribute('aria-expanded', o); if (o) $('pt').focus(); };
-$('paste').onsubmit = e => { e.preventDefault(); if ($('pt').value.trim()) { decode($('pt').value, 'from your list'); $('out').scrollIntoView({ behavior: 'smooth' }); } };
-$('try').onclick = () => { decode(E.example, 'from the sample label'); $('out').scrollIntoView({ behavior: 'smooth' }); };
+$('paste').onsubmit = e => { e.preventDefault(); if ($('pt').value.trim()) { decode($('pt').value, 'from your list'); $('paste').hidden = true; $('open-paste').setAttribute('aria-expanded', false); toTop(); } };
+$('try').onclick = () => { decode(E.example, 'from the sample label'); toTop(); };
 if (matchMedia('(pointer:fine)').matches) $('snap-t').textContent = 'Upload a label photo';
 
 // ---- the demo label: a highlighter runs across the words that matter ----
@@ -366,7 +425,7 @@ function step() {
 if (still) stops.forEach(([i]) => ws[i].classList.add('on'));
 else {
   const pi = stops.findIndex(s => s[1] === 'Water binder'); si = Math.max(0, pi); step();
-  const io = new IntersectionObserver(es => { clearInterval(demoT); if (es[0].isIntersecting) demoT = setInterval(step, 1800); });
+  const io = new IntersectionObserver(es => { clearInterval(demoT); if (es[0].isIntersecting && !mine) demoT = setInterval(step, 1800); });
   io.observe($('demo'));
 }
 
@@ -412,13 +471,14 @@ async function readPhoto(file) {
       const t = (await worker.recognize(prep(img, turn))).data.text, sc = score(t);
       if (sc > bs) { best = t; bs = sc; }
     }
-    decode(best, 'from your photo');
-    $('out').scrollIntoView({ behavior: 'smooth' });
+    decode(best, 'from your photo'); toTop();
   } catch (e) {
-    $('out').hidden = false; document.querySelectorAll('#out .r').forEach(el => { el.hidden = true; }); $('out-h').textContent = 'Paste the list instead.'; $('sum').textContent = '';
-    $('err').innerHTML = '<div class="err"><b>We couldn’t open the photo reader here.</b>Your browser blocked it. Tap “Paste the list instead”: on iPhone, tap the box and choose Scan Text to fill it from your camera.</div>';
-    $('paste').hidden = false; $('open-paste').setAttribute('aria-expanded', true); $('out').scrollIntoView({ behavior: 'smooth' });
-  } finally { hero.classList.remove('busy'); URL.revokeObjectURL(url); if (!still) demoT = setInterval(step, 1800); }
+    $('intro').hidden = true; $('hres').hidden = false; $('out').hidden = true;
+    document.querySelectorAll('.r').forEach(el => { el.hidden = true; });
+    $('hk').textContent = 'Your photo'; $('out-h').textContent = 'Paste the list instead.'; $('see').hidden = true;
+    $('err').innerHTML = '<div class="err"><b>We couldn’t open the photo reader here.</b>Your browser blocked it. Paste the list in the box below: on iPhone, tap the box and choose Scan Text to fill it from your camera.</div>';
+    $('paste').hidden = false; $('open-paste').setAttribute('aria-expanded', true); toTop();
+  } finally { hero.classList.remove('busy'); URL.revokeObjectURL(url); if (!still && !mine) demoT = setInterval(step, 1800); }
 }
 $('cam').onchange = e => { const f = e.target.files[0]; if (f) readPhoto(f); e.target.value = ''; };
 
