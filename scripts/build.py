@@ -832,11 +832,12 @@ def main():
     plan_preview.build()
     import fiber_quiz
     import devotional
-    devotional.build()
+    dev_url = devotional.build()
     fiber_quiz.build()                     # hidden quiz version of the fiber guide                   # hidden page-standard previews at /test-program/<plan>/
     plan_urls = [f"plans/{g['slug']}/" for g in guides if not g.get('hidden')]
     import products as PR
     PR.build()
+    plan_urls.append(dev_url)
     plan_urls += PR.DUPE_URLS              # dupe pages go in the sitemap
     import home
     home.build(scanner=True)                                # the homepage at /: the Label Scanner as the hero (Dec 4)

@@ -204,7 +204,7 @@ def build(out='', root='', quiet=True, scanner=False):
     body = hero + f'''
 
 <div class="wrap home-rest"><section class="doors2" aria-label="Where to go next">
-  <a class="door door-photo" href="{R}plans/"><span class="door-n">{len(plans)}</span><h2>My Hair Plans</h2><p>Personalized routines and educational plans: what is going on, what to do each week, and what to look for on a label.</p>
+  <a class="door door-photo" href="{R}plans/"><span class="door-n">{len(plans)+1}</span><h2>My Hair Plans</h2><p>Personalized routines and educational plans: what is going on, what to do each week, and what to look for on a label.</p>
     <img src="{R}assets/img/ends.jpg" alt="A woman with long dark curls holds the ends of a curl between her fingers." width="799" height="1344" loading="lazy">
     <span class="door-go">See the plans →</span></a>
   <a class="door" href="{R}products/"><span class="door-n">{n_products}</span><h2>Product Finder</h2><p>Popular products, with {len(B.labels)} labels read so far, each decoded ingredient by ingredient.</p>
@@ -218,6 +218,12 @@ def build(out='', root='', quiet=True, scanner=False):
   <div class="jara-txt"><h2>Found your ingredients? Track how your hair responds.</h2>
   <p>JARA connects your wash days, products, and monthly progress photos.</p></div>
   <a class="btn" href="{B.utm('https://itsjara.com', 'home_banner')}">Try JARA free</a>
+</div></aside>
+<aside class="jara home-jara home-dv" aria-label="Free devotional"><div class="jara-in">
+  <a class="jara-shot" href="{R}plans/wear-your-god-given-hair/" tabindex="-1" aria-hidden="true"><img src="{R}assets/img/devotional-cover.jpg" alt="" width="636" height="900" loading="lazy"></a>
+  <div class="jara-txt"><h2>Wear your God-given hair.</h2>
+  <p>A free 11-day devotional: scripture, reflection, and room to write.</p></div>
+  <a class="btn" href="{R}plans/wear-your-god-given-hair/">See the devotional</a>
 </div></aside>
 </div>
 {faq}{script}'''

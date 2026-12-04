@@ -626,13 +626,13 @@ def index_page(guides):
     by = {g['slug']: g for g in guides}
     feat = [by[x] for x in cfg['featured'] if x in by]
     others = [g for g in guides if g['slug'] not in cfg['featured']]
-    cs = cfg.get('coming_soon')
+    cs = cfg.get('devotional')
     cards = ''.join(f'''<li><a href="{g['slug']}/"><img src="../assets/img/{e(g['image'])}" alt="" width="848" height="1424" loading="lazy"><span class="eyebrow">{e(g['eyebrow'].split(' · ')[-1])}</span><h2>{e(g['name'])}</h2><p><em>{e(g['tagline'])}</em></p></a></li>''' for g in feat)
     if cs:
-        cards += f'''<li class="plan-soon"><div class="plan-soon-art" aria-hidden="true"><span>{e(cs['eyebrow'])}</span></div><span class="eyebrow">{e(cs['eyebrow'])}</span><h2>{e(cs['name'])}</h2><p><em>{e(cs['blurb'])}</em></p></li>'''
+        cards += f'''<li><a href="{cs['slug']}/"><img src="../assets/img/{e(cs['image'])}" alt="" width="{cs['w']}" height="{cs['h']}" loading="lazy"><span class="eyebrow">{e(cs['eyebrow'])}</span><h2>{e(cs['name'])}</h2><p><em>{e(cs['blurb'])}</em></p></a></li>'''
     rest = ''.join(f'<li><a href="{g["slug"]}/"><b>{e(g["name"])}</b><span>{e(g["tagline"])}</span></a></li>' for g in others)
     body = f'''  <section class="page-head"><span class="eyebrow"><span class="little-dot"></span>The Good Coil</span><h1>Hair plans</h1>
-  <p>{len(guides)} guides: what is going on, what to do each week, and what to look for on a label. Steps are jobs, not brands, so you can follow them with what you already own.</p></section>
+  <p>{len(guides)+1} guides: what is going on, what to do each week, and what to look for on a label. Steps are jobs, not brands, so you can follow them with what you already own.</p></section>
   <h2 class="plans-h">Featured</h2>
   <ul class="plan-cards">{cards}</ul>
   <h2 class="plans-h">{e(cfg.get('others_title', 'More plans'))}</h2>

@@ -851,6 +851,8 @@ a.gp-ing:hover{background:var(--ink);color:var(--paper)}
 .jara .btn{flex:none;background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:13px 22px;font-size:16px;font-weight:700;text-decoration:none;border-radius:999px;white-space:nowrap}
 .jara .btn:hover{background:var(--cobalt);border-color:var(--cobalt)}
 .home-jara{margin:0;border-bottom:0}
+.home-dv .jara-shot img{object-position:50% 28%}
+.home-dv{border-bottom:1px solid var(--ink)}
 @media(max-width:700px){.jara-in{flex-wrap:wrap;gap:14px 14px;padding:18px 20px}.jara-shot{width:60px}.jara-txt{flex:1 1 calc(100% - 80px)}.jara h2{font-size:19px}.jara p{font-size:15px!important}.jara .btn{width:100%;text-align:center}}
 
 /* readiness cards */
@@ -2105,3 +2107,6 @@ body:has(.iv2) .nav-cta{white-space:normal;text-align:center;line-height:1.2}
 @media(max-width:760px){.dv-why{grid-template-columns:minmax(0,1fr)}.dv-days li,.dv-steps li{grid-template-columns:44px minmax(0,1fr)}.dv-day{font-size:26px}}
 .gd .fd-banner{width:100%;max-width:none;box-sizing:border-box}
 @media(max-width:760px){.dv-hero{grid-template-columns:minmax(0,1fr)}.dv-art{padding:24px 6%}.dv-art img{max-width:260px}}
+@media(max-width:640px){@media(max-width:980px){.plan-cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:640px){.plan-cards{grid-template-columns:minmax(0,1fr)}}
+.plan-cards+.plans-h{margin-top:56px}
