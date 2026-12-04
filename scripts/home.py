@@ -227,9 +227,9 @@ def build(out='', root='', quiet=True, scanner=False):
     title = 'The Good Coil Library: read any hair-care label'
     if scanner:  # search and AI answers: lead with what people type, keep the brand last
         import scan
-        title = 'Hair Label Decoder: Scan Hair Product Ingredients | The Good Coil'
-        desc = ('Free hair label decoder. Snap any hair-care label to see if it has protein, silicones, sulfates, '
-                'humectants or oils, with every ingredient explained.')
+        title = 'Free Hair Ingredient Checker: Scan Any Label | The Good Coil'
+        desc = ('Snap or paste any shampoo or conditioner label. Free hair ingredient checker for protein, silicones, '
+                'sulfates, humectants and Curly Girl Method ingredients.')
     html = B.shell(R, title, desc, body, OUT_PATH, 'home')
     if scanner:
         html = html.replace('</head>', scan.structured_data() + '\n</head>', 1)
