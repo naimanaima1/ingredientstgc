@@ -3,19 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Label Scanner · The Good Coil</title>
-<meta name="description" content="Snap the back of a hair product and see if it has water binders, oils and butters, silicones, protein or sulfates, plus ceramides, bond builders and more. Free, in your browser, no scores or verdicts.">
+<title>Hair Label Decoder: Scan Hair Product Ingredients | The Good Coil</title>
+<link rel="canonical" href="https://library.thegoodcoil.com/">
+<meta name="description" content="Free hair label decoder. Snap any hair-care label to see if it has protein, silicones, sulfates, humectants or oils, with every ingredient explained.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<script type="application/ld+json">
+<!--SC:LD--><script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"The Good Coil Label Scanner","url":"https://library.thegoodcoil.com/scan/","applicationCategory":"LifestyleApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"The Good Coil","url":"https://thegoodcoil.com"},"description":"Photograph a hair-care label. The scanner reads the ingredient list on your device and shows whether it contains humectants (water binders), oils and butters, silicones, protein, sulfates, ceramides, bond builders, amino acids and peptides, fragrance, parabens, phthalates, formaldehyde releasers, coconut and wheat or oat."},
+{"@type":"WebApplication","name":"The Good Coil Hair Label Decoder","alternateName":["Hair label scanner","Hair ingredient checker"],"url":"https://library.thegoodcoil.com/","applicationCategory":"LifestyleApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"The Good Coil","url":"https://thegoodcoil.com"},"description":"Photograph a hair-care label. The scanner reads the ingredient list on your device and shows whether it contains humectants (water binders), oils and butters, silicones, protein, sulfates, ceramides, bond builders, amino acids and peptides, fragrance, parabens, phthalates, formaldehyde releasers, coconut and wheat or oat."},
 {"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a hair label decoder?","acceptedAnswer":{"@type":"Answer","text":"A hair label decoder reads the ingredient list on a shampoo, conditioner, leave-in or styler and tells you what each ingredient is and what it does. The Good Coil's is free: snap the label, find the product or paste the list, and it shows whether the product has water binders (humectants), oils and butters, silicones, protein or sulfates, then explains every ingredient."}},
 {"@type":"Question","name":"How do I check if a shampoo or conditioner has protein?","acceptedAnswer":{"@type":"Answer","text":"Look for hydrolyzed proteins (wheat, rice, silk, keratin, quinoa), keratin, collagen or silk on the ingredient list. The Good Coil Label Scanner finds them for you from a photo of the label and shows where each one sits on the list."}},
 {"@type":"Question","name":"How can I tell if a product has sulfates?","acceptedAnswer":{"@type":"Answer","text":"Sulfates show up as names like sodium lauryl sulfate, sodium laureth sulfate or ammonium lauryl sulfate. Some sulfate-free shampoos use other strong cleansers such as sodium C14-16 olefin sulfonate, so the scanner checks for those separately."}},
 {"@type":"Question","name":"Are parabens banned?","acceptedAnswer":{"@type":"Answer","text":"In the EU, isopropyl-, isobutyl-, phenyl-, benzyl- and pentylparaben have been banned in cosmetics since 2014. Propylparaben and butylparaben are capped at 0.14%. Methylparaben and ethylparaben were confirmed safe at the maximum allowed amounts."}},
 {"@type":"Question","name":"Is my photo uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The text is read inside your browser. The photo never leaves your phone."}}]}]}
-</script>
+</script><!--/SC:LD-->
 <!--SC:BASE--><style>
 /* VOICE: a friend who reads labels for fun. Short, plain, never a verdict.
    IDEA: a highlighter run across the back of a bottle.
@@ -45,8 +47,8 @@ a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
 .top a.back{color:#fff;font-size:14px;font-weight:700;padding:10px 0}
 .hero{background:var(--field);color:#fff;padding-top:clamp(12px,3vw,40px);padding-bottom:clamp(40px,6vw,88px)}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.hero h1{font-size:clamp(40px,6.4vw,76px);letter-spacing:-.055em;line-height:.98}
-.hero h1 em{font-style:italic}
+.nw{white-space:nowrap}.hero h1{font-size:clamp(38px,5.4vw,66px);letter-spacing:-.055em;line-height:.98}
+.hero h1 em{font-style:italic;display:block;margin-top:.04em;font-size:.86em}
 .sub{font-size:clamp(17px,1.6vw,20px);line-height:1.5;margin:20px 0 28px;max-width:34ch;color:#e9edff}
 .sub b{color:#fff;background:linear-gradient(transparent 62%,rgba(220,244,115,.45) 62%)}
 .go{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
@@ -107,8 +109,8 @@ a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
  <div class="in">
   <div>
    <div id="intro">
-   <h1>Snap the back of the <em>bottle.</em></h1>
-   <p class="sub">See if it has <b>water binders</b>, <b>oils &amp; butters</b>, <b>silicones</b>, <b>protein</b> or <b>sulfates</b>, plus ceramides, bond builders and <span id="n-more">6</span> more. No scores, no verdicts.</p>
+   <h1>Snap any <span class="nw">hair-care</span> label. <em>See what’s really in it.</em></h1>
+   <p class="sub">A free hair label decoder. See if it has <b>water binders</b>, <b>oils &amp; butters</b>, <b>silicones</b>, <b>protein</b> or <b>sulfates</b>, plus ceramides, bond builders and <span id="n-more">6</span> more. No scores, no verdicts.</p>
    <div class="go">
     <label class="btn snap" for="cam" id="snap-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="snap-t">Snap the label</span></label>
     <input type="file" id="cam" accept="image/*" capture="environment" hidden>
@@ -248,7 +250,7 @@ a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
  </div>
 </section><!--/SC:OUT-->
 
-<style>
+<!--SC:FAQ--><style>
 .faq{max-width:780px}
 .faq h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
 .faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
@@ -258,11 +260,12 @@ footer{background:var(--field);color:#fff}footer .in{display:flex;flex-wrap:wrap
 </style>
 <section class="band"><div class="in faq">
  <h2>Good to know</h2>
+ <details><summary>What is a hair label decoder?</summary><p>It reads the ingredient list on a shampoo, conditioner, leave-in or styler and tells you what each ingredient is and what it does. Ours is free: snap the label, find the product or paste the list, and it shows whether the product has water binders (humectants), oils and butters, silicones, protein or sulfates, then explains every ingredient.</p></details>
  <details><summary>How does it find the ingredient list?</summary><p>It reads all the text in your photo, skips everything before “Ingredients:”, drops the directions and warnings after the list, then splits what’s left at the commas. Get close so the list fills most of the frame, in good light.</p></details>
  <details><summary>Does it tell me if a product is good or bad?</summary><p>No. It tells you what’s in the bottle and where each thing sits on the list. Protein can be exactly what one head of hair wants and too much for another. You decide.</p></details>
  <details><summary>Are parabens banned?</summary><p>Some are. In the EU, isopropyl-, isobutyl-, phenyl-, benzyl- and pentylparaben have been banned since 2014. Propylparaben and butylparaben are capped at 0.14%. Methylparaben and ethylparaben were confirmed safe at the maximum allowed amounts. The scanner tells you which one is on your label.</p></details>
  <details><summary>Is my photo uploaded?</summary><p>No. The text is read inside your browser, and the photo never leaves your phone.</p></details>
-</div></section>
+</div></section><!--/SC:FAQ-->
 </main>
 <footer class="band"><div class="in"><span>Descriptions, not verdicts. Educational guidance, not medical advice.</span><a href="https://library.thegoodcoil.com/label-decoder/">Want the full breakdown? Open the Label Decoder →</a></div></footer>
 <!--SC:TOAST--><div class="toast" id="toast" role="status"></div><!--/SC:TOAST-->

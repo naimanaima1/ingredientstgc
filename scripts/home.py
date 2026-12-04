@@ -194,9 +194,11 @@ def build(out='', root='', quiet=True, scanner=False):
     <p class="bridge"><span>Not sure what your hair needs right now?</span> <a href="{B.utm(B.QUIZ_URL, 'label_decoder', 'hair_quiz')}">Take the 2-minute hair quiz &rarr;</a></p></div>
   </div>
 </section>'''
+    faq = ''
     if scanner:  # the Label Scanner as the hero (scripts/scan.py); same doors below
         import scan
         quiz = B.utm(B.QUIZ_URL, 'label_scanner', 'hair_quiz')
+        faq = scan.embed_faq()  # "Good to know" answers below the doors, for people and AI answers
         hero = scan.embed(f'<p class="bridge">Not sure what your hair needs right now? <a href="{e(quiz)}">Take the 2-minute hair quiz &rarr;</a></p>')
         script = ''
     body = hero + f'''
@@ -218,14 +220,19 @@ def build(out='', root='', quiet=True, scanner=False):
   <a class="btn" href="{B.utm('https://itsjara.com', 'home_banner')}">Try JARA free</a>
 </div></aside>
 </div>
-{script}'''
+{faq}{script}'''
     desc = ('Find a hair-care product or paste its ingredient list and see what is in it: water binders, '
             'oils and butters, protein, silicones, cleansers and fragrance, with every ingredient explained.' if quiet
             else 'Paste a hair-care ingredient list and see every ingredient explained by what it does.')
+    title = 'The Good Coil Library: read any hair-care label'
+    if scanner:  # search and AI answers: lead with what people type, keep the brand last
+        import scan
+        title = 'Hair Label Decoder: Scan Hair Product Ingredients | The Good Coil'
+        desc = ('Free hair label decoder. Snap any hair-care label to see if it has protein, silicones, sulfates, '
+                'humectants or oils, with every ingredient explained.')
+    html = B.shell(R, title, desc, body, OUT_PATH, 'home')
     if scanner:
-        desc = ('Snap the back of a hair-care bottle, find a product or paste its ingredient list, and see if it has '
-                'water binders, oils and butters, silicones, protein or sulfates. No scores, no verdicts.')
-    html = B.shell(R, 'The Good Coil Library: read any hair-care label', desc, body, OUT_PATH, 'home')
+        html = html.replace('</head>', scan.structured_data() + '\n</head>', 1)
     if OUT_PATH:  # every copy that isn't the real homepage stays out of search
         html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>')
     html = html.replace('<main id="main" class="wrap">', '<main id="main" class="home">', 1)

@@ -75,3 +75,22 @@ def embed(extra_intro=''):
             'if(!h.shadowRoot){const t=h.querySelector("template");h.attachShadow({mode:"open"}).appendChild(t.content);t.remove();}'
             'window.SC_ROOT_NODE=h.shadowRoot;}</script>')
     return f'<div id="sc-host"><template shadowrootmode="open">{shadow}</template></div>\n{boot}{_piece(html, "JS")}'
+
+
+def _base_css(html):
+    base = re.sub(r'</?style>', '', _piece(html, 'BASE'))
+    base = re.sub(r':root\[data-theme=(light|dark)\]\{[^}]*\}', '', base)
+    return base.replace(':root{', ':host{').replace('body{', ':host{display:block;') + ':host{color-scheme:light}'
+
+
+def embed_faq():
+    """The scanner's "Good to know" answers as their own block, for below the homepage doors."""
+    html = page()
+    return (f'<div id="sc-faq"><template shadowrootmode="open"><style>{_base_css(html)}</style>{_piece(html, "FAQ")}</template></div>'
+            '<script>{const h=document.getElementById("sc-faq");if(!h.shadowRoot){const t=h.querySelector("template");'
+            'h.attachShadow({mode:"open"}).appendChild(t.content);t.remove();}}</script>')
+
+
+def structured_data():
+    """The WebApplication and FAQ structured data, for the page that hosts the scanner."""
+    return _piece(page(), 'LD')
