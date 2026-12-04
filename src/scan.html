@@ -93,11 +93,11 @@ a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
 .yn{grid-row:1/span 2;grid-column:2;font-weight:800;font-size:15px;border:2px solid #432731;border-radius:999px;padding:4px 14px;background:#fffef9}
 .tile.no{background:transparent;border:2px dashed rgba(255,255,255,.5);color:#dfe5ff;box-shadow:none;cursor:default}
 .tile.no .yn{background:transparent;border-color:rgba(255,255,255,.5);color:#dfe5ff}
-#hres .err{color:var(--ink);margin:18px 0}
+.perr{font-weight:700;margin-bottom:8px}
 .tmore{background:#fffef9;color:#432731;border:2px solid #432731;border-top:0;margin:0 4px 4px 0;box-shadow:4px 4px 0 #0f1a5c;padding-top:12px}
 .tmore a{color:#2548d7}.tw{font-weight:700}.tw i{font-style:normal;font-size:13px;color:#6a5860}
 .tile[aria-expanded=true]{box-shadow:none}
-.label.mine .inci{max-height:min(62vh,460px);overflow:auto}
+
 @media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.label{transform:rotate(-1deg);margin:18px 6px 0 0}.inci{font-size:14px}}
 @media(max-width:600px){.top a.back span{display:none}.sticker{right:-6px;top:-30px;min-width:104px;font-size:14px}.label-top{flex-direction:column;gap:2px;padding-right:100px}.label-top span{padding-right:0}.go .btn.snap{width:100%}}
 </style>
@@ -118,21 +118,10 @@ a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
    </div>
    <ul class="trust"><li>Your photo stays on your phone</li><li>Same rules as the Library's Label Decoder</li></ul>
    </div>
-   <div id="hres" hidden aria-live="polite">
-    <p class="kick" id="hk"></p>
-    <h2 class="rh" id="out-h" tabindex="-1"></h2>
-    <ul class="tiles r" id="tiles"></ul>
-    <div id="err"></div>
-    <div class="go">
-     <label class="btn snap" for="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan another</label>
-     <button class="lk r" type="button" id="copy">Copy result</button>
-     <button class="lk" type="button" id="see">See more checks ↓</button>
-     <a class="lk" id="plink" href="https://library.thegoodcoil.com/products/" hidden>Full product page →</a>
-    </div>
-   </div>
    <form class="paste" id="paste" hidden>
     <label for="pt">Ingredient list</label>
     <textarea id="pt" placeholder="Water (Aqua), Cetearyl Alcohol, Glycerin, …"></textarea>
+    <p class="perr" id="perr" hidden>We couldn’t open the photo reader here: your browser blocked it. Paste the list instead.</p>
     <p class="tip">On iPhone, tap the box, then <b>Scan Text</b> and point at the list. On Android, copy it from Google Lens.</p>
     <div class="row"><button class="btn" type="submit">Check this list</button></div>
    </form>
@@ -156,6 +145,22 @@ a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
 
 <!--/SC:HERO--><!--SC:OUT--><style>
 .out{border-bottom:1px solid var(--line)}
+.ans{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start;margin-bottom:12px}
+.out .kick{color:var(--muted)}.out .rh{color:var(--ink)}
+.acts-top{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin:8px 0 14px}
+.out .lk{color:var(--ink);cursor:pointer}.out .down{font-size:17px;font-weight:800;color:var(--link)}
+.out .err{margin:14px 0}
+.out .tile{box-shadow:4px 4px 0 var(--ink)}.out .tile:focus-visible{outline-color:var(--cobalt)}
+.out .tile.no{border-color:var(--line);color:var(--muted);box-shadow:none}.out .tile.no .yn{border-color:var(--line);color:var(--muted)}
+.out .tmore{box-shadow:4px 4px 0 var(--ink)}
+.mylabel{margin-top:10px;box-shadow:8px 8px 0 var(--ink);transform:rotate(1.2deg)}.mylabel .inci{max-height:min(64vh,500px);overflow:auto}
+.minis{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.minis .chk>button,.minis .chk>div.h{padding:12px 16px}.minis .cn{font-size:18px}.minis .who{font-size:14px}.minis .mk{font-size:13px;padding:3px 11px}.minis .chev{font-size:13px}
+.minis .yes{box-shadow:3px 3px 0 var(--ink)}
+.end{margin-top:44px;padding-top:28px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.end .btn.snap{box-shadow:5px 5px 0 var(--ink)}
+@media(max-width:860px){.ans{grid-template-columns:minmax(0,1fr)}.mylabel{display:none}.minis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.minis{grid-template-columns:minmax(0,1fr)}.end .btn.snap{width:100%}}
 .out-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 28px;margin-bottom:28px}
 .out h2{font-size:clamp(28px,3.2vw,40px)}
 #sum{font-size:17px;color:var(--muted);margin:8px 0 22px;max-width:60ch}
@@ -201,14 +206,37 @@ a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:860px){.main,.small{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.no>div.h{padding:12px 16px!important}.main,.small{grid-template-columns:minmax(0,1fr)}.acts{width:100%}.acts .btn{flex:1;padding:0 10px}.small .chk>button{padding:12px 14px}.small .cn{font-size:18px}.chk>button,.chk>div.h{padding:16px}}
 </style>
-<section class="band out" id="out" hidden>
+<section class="band out" id="out" hidden aria-live="polite">
  <div class="in">
-  <h2 class="r" id="all-h">More checks</h2><p id="sum" class="r"></p>
-  <ul class="checks main r" id="sc-list"></ul>
+  <div class="ans">
+   <div>
+    <p class="kick" id="hk"></p>
+    <h2 class="rh" id="out-h" tabindex="-1"></h2>
+    <div class="acts-top">
+     <button class="lk down r" type="button" id="down"></button>
+     <label class="lk" for="cam">Scan another</label>
+     <button class="lk r" type="button" id="copy">Copy result</button>
+     <a class="lk" id="plink" href="https://library.thegoodcoil.com/products/" hidden>Full product page →</a>
+    </div>
+    <div id="err"></div>
+    <ul class="tiles r" id="tiles"></ul>
+   </div>
+   <figure class="label mylabel" aria-label="Your ingredient list with the big five highlighted">
+    <div class="label-top"><b>INGREDIENTS</b><span id="my-lt">Your label</span></div>
+    <p class="inci" id="mylabel"></p>
+   </figure>
+  </div>
+  <h3 class="h3 r">More checks</h3>
+  <ul class="checks main minis r" id="sc-list"></ul>
   <details class="fix" id="fixbox"><summary>See the list we checked, or fix a word</summary><p>This is the ingredient list we pulled from the label. Tiny print can come through with a typo: fix it here and every check updates.</p><textarea id="fix" aria-label="The ingredient list we checked"></textarea></details>
-  <h3 class="h3 r">Every ingredient, explained</h3>
+  <h3 class="h3 r" id="words-h" tabindex="-1">Every ingredient, explained</h3>
   <div class="wh r" aria-hidden="true"><span>Ingredient and what it is</span><span>What it does</span></div>
   <ol class="words r" id="words"></ol>
+  <div class="end">
+   <label class="btn snap" for="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan another label</label>
+   <button class="lk" type="button" id="end-find">Find a product</button>
+   <button class="lk" type="button" id="end-paste">Paste a list</button>
+  </div>
   <p class="fine">Labels list ingredients from most to least, down to about 1%, so higher up usually means more. We sort each word by its name, using the same rules as the Library's Label Decoder, so a few may be sorted loosely. Regulatory notes are EU rules. This is information, not advice: every head of hair is different. If you have an allergy, check with the brand or your doctor.</p>
  </div>
 </section><!--/SC:OUT-->
@@ -342,29 +370,26 @@ function note(x) {
 }
 
 // ---- results ----
-let last = null, mine = false;
+let last = null; const mine = false;
 const hitsOf = (items, cats) => items.filter(x => x.cats.some(c => cats.includes(c)));
 const fixing = () => ROOT.activeElement === $('fix');
 function decode(text, how) {
   how = how || (last && last.how) || '';
   const items = split(text).map((t, i) => Object.assign(classify(t), { n: i + 1 }));
   last = { items, text, how, prod: last && last.text === text ? last.prod : null };
-  mine = true; clearInterval(demoT); $('see').hidden = false; $('plink').hidden = true;
-  $('intro').hidden = true; $('hres').hidden = false; $('out').hidden = false; $('err').innerHTML = '';
-  $('pic').querySelector('.label').classList.add('mine');
+  $('plink').hidden = true; $('out').hidden = false; $('err').innerHTML = ''; $('perr').hidden = true;
   const bad = items.length < 3;
-  ROOT.querySelectorAll('#hres .r, #out .r').forEach(el => { el.hidden = bad; });
-  $('lt').textContent = how === 'from the sample label' ? 'Sample label · conditioner' : bad ? 'What we read' : 'Your label';
+  ROOT.querySelectorAll('#out .r').forEach(el => { el.hidden = bad; });
+  $('my-lt').textContent = how === 'from the sample label' ? 'Sample label · conditioner' : bad ? 'What we read' : 'Your label';
   if (bad) {
     $('hk').textContent = how === 'from your photo' ? 'Your photo' : 'Your list';
     $('out-h').textContent = 'We couldn’t read the list.';
     $('err').innerHTML = '<div class="err"><b>Nothing was checked, so nothing is ruled out.</b>We found ' + (items.length ? 'only ' + items.length + ' word' + (items.length > 1 ? 's' : '') : 'no ingredient list') + '. Try again with the list filling most of the frame, flat and in good light, or type or fix the list below.</div>';
-    $('demo').textContent = String(text).trim().slice(0, 600) || 'Nothing yet.';
-    $('stk').hidden = true; $('see').textContent = 'Type or fix the list ↓'; $('fixbox').open = true;
+    $('mylabel').textContent = String(text).trim().slice(0, 600) || 'Nothing yet.';
+    $('fixbox').open = true;
     if (!fixing()) $('fix').value = String(text).trim();
     return;
   }
-  $('see').textContent = 'See more checks ↓';
   if (!fixing()) $('fix').value = items.map(x => x.t).join(', ');
   const total = items.length;
   const row = (key, name, cats) => {
@@ -391,12 +416,11 @@ function decode(text, how) {
     return `<li><button type="button" class="tile" aria-expanded="false"><b>${esc(c[1])}</b><small>${esc(h[0].t)}${h.length > 1 ? ' + ' + (h.length - 1) + ' more' : ''}</small><span class="yn">Yes</span></button>${more.replace('<div class="more" hidden>', `<div class="more tmore" hidden><p class="tw">${who}</p>`)}</li>`;
   }).join('');
   const yesMain = MAIN.filter(c => hitsOf(items, c[2]).length).map(c => c[1].toLowerCase());
-  $('hk').textContent = `${total} ingredients ${how || 'read'}`;
-  $('out-h').textContent = yesMain.length ? 'Has ' + list(yesMain) + '.' : 'None of the big five.';
-  $('sum').textContent = 'Tap a yellow row to see what it is.' + (how === 'from your photo' ? ' A word looks wrong? Fix it in the box below the list.' : '');
+  $('hk').textContent = ({ 'from your photo': 'Your photo', 'from your list': 'Your list', 'from the sample label': 'Sample label · conditioner' })[how] || 'Your label';
+  $('out-h').textContent = yesMain.length ? 'This has ' + list(yesMain) + '.' : 'None of the big five in this one.';
+  $('down').textContent = `${total} ingredients, each explained below ↓`;
   const big = new Set(MAIN.flatMap(m => m[2]));
-  $('demo').innerHTML = items.map(x => `<span class="w${x.cats.some(c => big.has(c)) ? ' on' : ''}">${esc(x.t)}</span>`).join(', ');
-  $('stk').hidden = true; // the sticker belongs to the sample only
+  $('mylabel').innerHTML = items.map(x => `<span class="w${x.cats.some(c => big.has(c)) ? ' on' : ''}">${esc(x.t)}</span>`).join(', ');
   $('words').innerHTML = items.map(x => {
     const is = x.cats.filter(c => (!FLAGS.has(c) || x.cats.length === 1) && !(c === 'silicone' && x.cats.some(k => k.startsWith('sil-')))).map(c => CAT[c].n).join(' · ') || 'Not sorted yet';
     const does = x.lib && x.lib[1] ? x.lib[1] : x.main ? CAT[x.main].d : 'Not in our library yet, and we couldn’t sort it by its name.';
@@ -404,17 +428,19 @@ function decode(text, how) {
     const nt = note(x);
     return `<li class="${x.cats.some(c => big.has(c)) ? 'hit' : ''}"><div class="ig"><i>${x.n}</i><span class="hl">${name}</span><span class="is">${esc(is)}</span></div><p class="does">${esc(does)}${nt ? `<small>EU: ${esc(nt)}</small>` : ''}</p></li>`;
   }).join('');
-  if (last.prod) { const p = last.prod; $('hk').textContent = `${p.n} · ${total} ingredients`; $('lt').textContent = p.n; $('plink').href = '/products/' + encodeURIComponent(p.s) + '/'; $('plink').hidden = false; }
+  if (last.prod) { const p = last.prod; $('hk').textContent = p.n; $('my-lt').textContent = p.n; $('plink').href = '/products/' + encodeURIComponent(p.s) + '/'; $('plink').hidden = false; }
   try { localStorage.setItem('tgc-scan-last', String(text).slice(0, 4000)); } catch (e) {}
 }
-const toTop = () => { $('hero').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('out-h').focus({ preventScroll: true }), 50); };
+const toTop = () => { $('out').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('out-h').focus({ preventScroll: true }), 50); };
+$('down').onclick = () => { $('words-h').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('words-h').focus({ preventScroll: true }), 50); };
+const reopen = id => () => { $('hero').scrollIntoView({ behavior: 'smooth' }); if ($(id === 'open-find' ? 'find' : 'paste').hidden) $(id).click(); };
+$('end-find').onclick = reopen('open-find'); $('end-paste').onclick = reopen('open-paste');
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 $('tiles').onclick = e => {
   const t = e.target.closest('button.tile'); if (!t) return;
   const open = t.getAttribute('aria-expanded') !== 'true';
   t.setAttribute('aria-expanded', open); t.nextElementSibling.hidden = !open;
 };
-$('see').onclick = () => { const bad = last && last.items.length < 3; (bad ? $('fixbox') : $('out')).scrollIntoView({ behavior: 'smooth' }); if (bad) setTimeout(() => $('fix').focus({ preventScroll: true }), 400); };
 $('sc-list').onclick = e => {
   const b = e.target.closest('button[aria-expanded]'); if (!b) return;
   const open = b.getAttribute('aria-expanded') !== 'true';
@@ -528,11 +554,9 @@ async function readPhoto(file) {
     }
     decode(best, 'from your photo'); toTop();
   } catch (e) {
-    $('intro').hidden = true; $('hres').hidden = false; $('out').hidden = true;
-    ROOT.querySelectorAll('#hres .r, #out .r').forEach(el => { el.hidden = true; });
-    $('hk').textContent = 'Your photo'; $('out-h').textContent = 'Paste the list instead.'; $('see').hidden = true;
-    $('err').innerHTML = '<div class="err"><b>We couldn’t open the photo reader here.</b>Your browser blocked it. Paste the list in the box below: on iPhone, tap the box and choose Scan Text to fill it from your camera.</div>';
-    $('paste').hidden = false; $('open-paste').setAttribute('aria-expanded', true); toTop();
+    $('find').hidden = true; $('open-find').setAttribute('aria-expanded', false);
+    $('paste').hidden = false; $('open-paste').setAttribute('aria-expanded', true); $('perr').hidden = false;
+    $('hero').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('pt').focus({ preventScroll: true }), 300);
   } finally { hero.classList.remove('busy'); URL.revokeObjectURL(url); if (!still && !mine) demoT = setInterval(step, 1800); }
 }
 $('cam').onchange = e => { const f = e.target.files[0]; if (f) readPhoto(f); e.target.value = ''; };

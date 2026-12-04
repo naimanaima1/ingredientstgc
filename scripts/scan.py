@@ -66,9 +66,9 @@ def embed(extra_intro=''):
     hero = _piece(html, 'HERO')
     hero = re.sub(r'<header class="top">.*?</header>\s*', '', hero, flags=re.S).replace('<main>', '')
     if extra_intro:
-        anchor = '</ul>\n   </div>\n   <div id="hres"'
+        anchor = '</ul>\n   </div>\n   <form class="paste" id="paste"'
         assert anchor in hero, 'scanner intro changed: update scan.embed()'
-        hero = hero.replace(anchor, '</ul>\n   ' + extra_intro + '\n   </div>\n   <div id="hres"', 1)
+        hero = hero.replace(anchor, '</ul>\n   ' + extra_intro + '\n   </div>\n   <form class="paste" id="paste"', 1)
     shadow = f'<style>{base}</style>{hero}{_piece(html, "OUT")}{_piece(html, "TOAST")}'
     boot = ('<script>{const h=document.getElementById("sc-host");'
             'if(!h.shadowRoot){const t=h.querySelector("template");h.attachShadow({mode:"open"}).appendChild(t.content);t.remove();}'
