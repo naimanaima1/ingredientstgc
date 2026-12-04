@@ -5,7 +5,7 @@ so the scanner and the Label Decoder always sort every word the same way. Photos
 browser with Tesseract.js; nothing is uploaded. On the live site the page also loads data/tips.json
 to link each ingredient it finds to its Library page.
 """
-import json, os
+import json, os, re
 import build as B
 import watchlist as W
 import decoder as D
@@ -17,9 +17,44 @@ def engine():
             'example': D.EXAMPLE}
 
 
+def page():
+    html = open(os.path.join(B.ROOT, 'src', 'scan.html'), encoding='utf-8').read()
+    assert '/*ENGINE*/null' in html, 'src/scan.html lost its /*ENGINE*/null marker'
+    return html.replace('/*ENGINE*/null', json.dumps(engine(), ensure_ascii=False, separators=(',', ':')))
+
+
 def build():
     D.check_rules()
-    page = open(os.path.join(B.ROOT, 'src', 'scan.html'), encoding='utf-8').read()
-    assert '/*ENGINE*/null' in page, 'src/scan.html lost its /*ENGINE*/null marker'
-    B.write('scan/index.html', page.replace('/*ENGINE*/null', json.dumps(engine(), ensure_ascii=False, separators=(',', ':'))))
+    B.write('scan/index.html', page())
     return 'scan/'
+
+
+def _piece(html, name):
+    a, b = f'<!--SC:{name}-->', f'<!--/SC:{name}-->'
+    assert a in html and b in html, f'src/scan.html lost its {a} marker'
+    return html.split(a, 1)[1].split(b, 1)[0]
+
+
+def embed(extra_intro=''):
+    """The scanner's hero and answer, ready to drop into another page (the homepage).
+
+    It sits in a declarative shadow root, so the site's stylesheet and the scanner's never touch:
+    both use names like .paste, .go and .btn. Light theme only, like the rest of the site.
+    """
+    html = page()
+    base = re.sub(r'</?style>', '', _piece(html, 'BASE'))
+    base = re.sub(r':root\[data-theme=(light|dark)\]\{[^}]*\}', '', base)
+    base = base.replace(':root{', ':host{').replace('body{', ':host{display:block;')
+    base += (':host{color-scheme:light}'
+             '.bridge{margin-top:16px;font-size:15px;color:#e9edff}.bridge a{color:#fff;font-weight:800}')
+    hero = _piece(html, 'HERO')
+    hero = re.sub(r'<header class="top">.*?</header>\s*', '', hero, flags=re.S).replace('<main>', '')
+    if extra_intro:
+        anchor = '</ul>\n   </div>\n   <div id="hres"'
+        assert anchor in hero, 'scanner intro changed: update scan.embed()'
+        hero = hero.replace(anchor, '</ul>\n   ' + extra_intro + '\n   </div>\n   <div id="hres"', 1)
+    shadow = f'<style>{base}</style>{hero}{_piece(html, "OUT")}{_piece(html, "TOAST")}'
+    boot = ('<script>{const h=document.getElementById("sc-host");'
+            'if(!h.shadowRoot){const t=h.querySelector("template");h.attachShadow({mode:"open"}).appendChild(t.content);t.remove();}'
+            'window.SC_ROOT_NODE=h.shadowRoot;}</script>')
+    return f'<div id="sc-host"><template shadowrootmode="open">{shadow}</template></div>\n{boot}{_piece(html, "JS")}'

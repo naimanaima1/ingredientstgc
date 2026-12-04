@@ -68,7 +68,7 @@ def find_json():
     return len(out)
 
 
-def build(out='', root='', quiet=True):
+def build(out='', root='', quiet=True, scanner=False):
     OUT_PATH, R = out, root
     library_js(root)
     n_found = find_json()
@@ -182,7 +182,7 @@ def build(out='', root='', quiet=True):
       <ul class="btl-groups" id="groups">{group_rows}</ul>
     </figure>'''
         script = f'<script src="{R}assets/library.js" defer></script>'
-    body = f'''<section class="band" id="find">
+    hero = f'''<section class="band" id="find">
   <div class="band-in">
     <div class="band-copy">
       <h1>Read any <span class="nw">hair-care</span> label</h1>
@@ -192,7 +192,13 @@ def build(out='', root='', quiet=True):
     <div class="band-card">{card}
     <p class="bridge"><span>Not sure what your hair needs right now?</span> <a href="{B.utm(B.QUIZ_URL, 'label_decoder', 'hair_quiz')}">Take the 2-minute hair quiz &rarr;</a></p></div>
   </div>
-</section>
+</section>'''
+    if scanner:  # the Label Scanner as the hero (scripts/scan.py); same doors below
+        import scan
+        quiz = B.utm(B.QUIZ_URL, 'label_scanner', 'hair_quiz')
+        hero = scan.embed(f'<p class="bridge">Not sure what your hair needs right now? <a href="{e(quiz)}">Take the 2-minute hair quiz &rarr;</a></p>')
+        script = ''
+    body = hero + f'''
 
 <div class="wrap home-rest"><section class="doors2" aria-label="Where to go next">
   <a class="door door-photo" href="{R}plans/"><span class="door-n">{len(plans)}</span><h2>My Hair Plans</h2><p>Personalized routines and educational plans: what is going on, what to do each week, and what to look for on a label.</p>
@@ -215,8 +221,11 @@ def build(out='', root='', quiet=True):
     desc = ('Find a hair-care product or paste its ingredient list and see what is in it: water binders, '
             'oils and butters, protein, silicones, cleansers and fragrance, with every ingredient explained.' if quiet
             else 'Paste a hair-care ingredient list and see every ingredient explained by what it does.')
+    if scanner:
+        desc = ('Snap the back of a hair-care bottle, find a product or paste its ingredient list, and see if it has '
+                'water binders, oils and butters, silicones, protein or sulfates. No scores, no verdicts.')
     html = B.shell(R, 'The Good Coil Library: read any hair-care label', desc, body, OUT_PATH, 'home')
-    if not quiet:
+    if not quiet or scanner:
         html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>')
     html = html.replace('<main id="main" class="wrap">', '<main id="main" class="home">', 1)
     B.write(OUT_PATH + 'index.html', html)

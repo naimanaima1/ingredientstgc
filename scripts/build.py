@@ -839,6 +839,7 @@ def main():
     import home
     home.build()                                            # the homepage at /
     home.build(out='previous-home/', root='../', quiet=False)  # the first one, noindex
+    home.build(out='home-v2/', root='../', scanner=True)       # PREVIEW: the Label Scanner as the hero, noindex
     import home_brief
     home_brief.build()                                      # DRAFT homepage from the brief at /home-draft/ (noindex)
     import home_test
