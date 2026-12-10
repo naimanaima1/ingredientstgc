@@ -868,6 +868,11 @@ def main():
     plan_urls.append(scan.build())     # in the sitemap
     import ecosystem_tests  # TEST JARA landing + Good Coil homepage (noindex)
     ecosystem_tests.build()
+    try:  # TEST: "What can my stash do?" at /stash/ (noindex); see scripts/stash.py
+        import stash
+        stash.build()
+    except Exception as ex:
+        print('Stash tool skipped:', ex)
     extras(tags, plan_urls)
     bust_cache()
     checks(counts)
