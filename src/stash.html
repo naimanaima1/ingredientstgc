@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What can my stash do?</title>
+<meta name="claude:search" content="A test version of a hair-product tool: pick the products you own from a library of real labels and see which styles they can do, such as wash and go, twist-out and braids, with the order to apply them. Styles that need one more product say what to look for and suggest library products. Warm paper background, deep plum ink, cobalt and citrus accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, plain, a friend who reads labels. IDEA a shelf: your bottles become routines, one card per style.
+   PICTURE the style cards themselves, numbered steps like a recipe. COLOUR Good Coil paper, plum ink, cobalt, citrus.
+   TYPE Manrope, Instrument Serif italic for titles. LAYOUT one column on phones; picker left, styles right on wide screens. */
+:root{color-scheme:light dark;--bg:light-dark(#F8F7F2,#1c1418);--ink:light-dark(#432731,#f3ebe6);--soft:light-dark(#7a6168,#bba8ae);--card:light-dark(#fff,#271c21);--line:light-dark(#e7e1d8,#3a2c32);--cobalt:light-dark(#2548D7,#8ea6ff);--citrus:#DCF473;--mist:light-dark(#DCE6F0,#26303d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cobalt)}button,input{font:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:22px max(5vw,16px) 6px;max-width:1240px;margin:auto}
+.kick{font-size:13px;color:var(--soft);font-weight:600}
+h1{font:400 clamp(34px,7vw,52px)/1.05 'Instrument Serif',serif;margin:6px 0 8px;text-wrap:balance}
+h1 i{font-style:italic}
+.lede{max-width:60ch;margin:0;color:var(--soft)}
+.test{display:inline-block;margin-top:10px;font-size:13px;background:var(--mist);padding:4px 10px;border-radius:99px}
+</style>
+<header class="top">
+  <div class="kick"><a href="../" style="color:inherit;text-decoration:none">The Good Coil Library</a></div>
+  <h1>What can my <i>stash</i> do?</h1>
+  <p class="lede">Add the products on your shelf. We read their labels and show which styles they can do, and in what order to use them.</p>
+  <span class="test">Test version: not linked from the site yet and hidden from search engines.</span>
+</header>
+
+<style>
+.wrap{max-width:1240px;margin:auto;padding:14px max(5vw,16px) 40px;display:grid;gap:22px}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:start}.pick{position:sticky;top:12px}}
+.pick{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pick h2,.res h2{font-size:17px;margin:0 0 10px}
+.search{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.hits{list-style:none;margin:8px 0 0;padding:0;max-height:300px;overflow:auto}
+.hits button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 4px;min-height:44px;color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:center}
+.hits button:hover{background:var(--mist)}
+.hits b{font-weight:700}.hits small{color:var(--soft);margin-left:auto;white-space:nowrap;font-size:13px}
+.plus{flex:none;width:26px;height:26px;border-radius:50%;background:var(--citrus);color:#432731;display:grid;place-items:center;font-weight:800}
+.shelf{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{display:flex;align-items:center;gap:6px;background:var(--mist);border-radius:99px;padding:6px 6px 6px 12px;font-size:14px}
+.chip button{border:0;background:var(--card);color:var(--ink);width:28px;height:28px;border-radius:50%;cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ghost{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:14px;font-weight:600}
+.empty{color:var(--soft);font-size:14px;margin:6px 0}
+</style>
+<main class="wrap">
+  <section class="pick" aria-labelledby="pick-h">
+    <h2 id="pick-h">Your shelf</h2>
+    <label for="q" class="empty">Search by brand or product name</label>
+    <input id="q" class="search" type="search" placeholder="e.g. Camille Rose, gel, leave-in" autocomplete="off">
+    <ul class="hits" id="hits"></ul>
+    <div class="shelf" id="shelf" aria-live="polite"></div>
+    <div class="row"><button class="ghost" id="clear" type="button">Clear shelf</button><button class="ghost" id="sample" type="button">Try a sample shelf</button></div>
+  </section>
+
+<style>
+.res{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+.head h3{font:400 28px/1.1 'Instrument Serif',serif;margin:0}
+.pill{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.s0{background:var(--citrus);color:#432731}.s1{background:var(--mist);color:var(--ink)}.s2{border:1.5px solid var(--line);color:var(--soft)}
+.when{color:var(--soft);font-size:14px;width:100%}
+ol.steps{margin:12px 0 0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+ol.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.lbl{font-size:13px;color:var(--soft);display:block}
+.alt{font-size:13px;color:var(--soft)}
+.miss{margin-top:12px;background:var(--mist);border-radius:14px;padding:12px 14px}
+.miss strong{display:block}
+.miss ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+.extra{font-size:14px;margin:10px 0 0;color:var(--soft)}
+.note{font-size:14px;margin:10px 0 0;padding-left:12px;border-left:3px solid var(--citrus)}
+.foot{font-size:13px;color:var(--soft);max-width:70ch}
+</style>
+  <section class="res" aria-labelledby="res-h">
+    <h2 id="res-h">What your shelf can do</h2>
+    <div id="out" aria-live="polite"></div>
+    <p class="foot">Based on each product's ingredient list, read with the Library's Label Decoder. Labels don't give amounts, so these are estimates from where each ingredient sits on the label. <span id="cov"></span> We describe what formulas do; we don't promise results. Library picks are chosen by label first.</p>
+  </section>
+</main>
+
+<script>
+{
+const DATA = __DATA__;
+const LIB = '../products/';
+const P = DATA.map(([id, brand, name, role, p, spray, url]) => ({id, brand, name, role, spray: !!spray, url,
+  p: Object.assign({slip:0,moist:0,hold:0,soft:0,weight:0,light:0,protein:0,clean:0,cationic:false,anionic:false,butterLed:false}, p)}));
+const BY = Object.fromEntries(P.map(x => [x.id, x]));
+const ROLE = {cleanser:'Cleanser',conditioner:'Conditioner',treatment:'Mask or treatment',leave_in:'Leave-in',hold:'Gel or hold',cream:'Cream or butter',sealant:'Oil or sealant'};
+const SAMPLE = ['TGC-017','TGC-022','TGC-047','TGC-023'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const full = x => (x.brand && !x.name.toLowerCase().startsWith(x.brand.toLowerCase()) ? x.brand + ' ' : '') + x.name;
+
+// Same slots and rules as scripts/stash.py
+const STYLES = [
+ {name:'Wash & go', when:'On soaking-wet hair', slots:[
+  {id:'slip', label:'Leave-in for slip', req:true,
+   fits:x => (x.role==='leave_in'||x.role==='conditioner') && x.p.slip>=2,
+   rank:x => 2*x.p.slip + x.p.moist - Math.max(0,x.p.weight-1) + (x.role==='leave_in'?1:0),
+   look:'a leave-in with conditioning agents near the top of the label (behentrimonium, cetrimonium, a polyquaternium) for slip and clumping'},
+  {id:'hold', label:'Gel for hold', req:true,
+   fits:x => x.role==='hold' && (x.p.hold>=1 || x.p.soft>=2),
+   rank:x => 2*x.p.hold + x.p.soft,
+   look:'a gel with film-formers near the top (PVP, VP/VA copolymer, polyquaternium-11 or -69) for firm hold, or flaxseed and gums for a softer hold'}],
+  checks:[
+   c => c.slip && c.hold && c.slip.p.cationic && c.hold.p.anionic && 'Your leave-in has positively charged conditioners and your gel is carbomer-based. Some pairs like this flake, so try them together on one section first.',
+   c => c.slip && c.slip.p.weight>=2 && 'Your leave-in is on the rich side (butters or heavy oils near the top). A small amount keeps it from loosening your definition.',
+   c => c.hold && c.hold.p.hold===0 && 'Your gel gets its hold from natural gums, so expect a softer hold that may need refreshing sooner.']},
+ {name:'Twist-out or braid-out', when:'On damp, not soaking, hair', slots:[
+  {id:'cream', label:'Cream or butter', req:true,
+   fits:x => (x.role==='cream'||x.role==='leave_in') && x.p.weight>=1 && x.p.slip>=1,
+   rank:x => x.p.weight + x.p.slip + (x.role==='cream'?2:0),
+   look:'a twisting or curl cream with butters or oils plus fatty alcohols (cetearyl alcohol) for a smooth, clumped set'},
+  {id:'set', label:'Light hold (foam, custard or soft gel)', req:false,
+   fits:x => x.role==='hold', rank:x => 2*x.p.soft + x.p.hold,
+   look:'a foam, mousse or custard with light film-formers, so the set lasts longer'},
+  {id:'finish', label:'Light oil for separating', req:false,
+   fits:x => x.role==='sealant' && x.p.light>=1, rank:x => 2*x.p.light - x.p.weight,
+   look:'a lightweight oil (jojoba, grapeseed, argan) to rub on your fingers when separating'}],
+  checks:[c => c.cream && c.cream.p.butterLed && 'Your cream is built on butter. That gives a well-defined set on thicker strands but can feel heavy on fine strands, so use a little less if yours are fine.']},
+ {name:'Braids and twists', when:'For upkeep while the style is in', slots:[
+  {id:'spray', label:'Light leave-in or spray', req:true,
+   fits:x => x.role==='leave_in' && x.p.weight<=1 && (x.p.moist>=1 || x.p.slip>=1),
+   rank:x => 2*x.p.moist + x.p.slip - 2*x.p.weight + (x.spray?2:0),
+   look:'a water-based leave-in spray with water binders (glycerin, aloe) and little or no butter, so it does not build up along the braids'},
+  {id:'scalp', label:'Scalp cleanser', req:true,
+   fits:x => x.role==='cleanser', rank:x => x.p.clean===1 ? 2 : 1,
+   look:'a gentle cleanser (betaine or glucoside-based) you can dilute and apply between braids'},
+  {id:'oil', label:'Light oil', req:false,
+   fits:x => x.role==='sealant' && x.p.light>=1, rank:x => 2*x.p.light - x.p.weight,
+   look:'a light oil for the length of the braids'}],
+  checks:[(c, s) => { const b = s.filter(x => x.p.butterLed); return b.length && 'Built on butter: ' + b.map(full).join(', ') + '. Use these sparingly while in braids, since butters can build up at the base.'; }]}
+];
+const STATUS = ['Ready','One product away','Not yet'];
+
+let shelf = [];
+try { shelf = JSON.parse(localStorage.getItem('tgc-shelf') || 'null') || SAMPLE; } catch (e) { shelf = SAMPLE; }
+shelf = shelf.filter(id => BY[id]);
+const save = () => { try { localStorage.setItem('tgc-shelf', JSON.stringify(shelf)); } catch (e) {} };
+
+const q = document.getElementById('q'), hits = document.getElementById('hits'), shelfEl = document.getElementById('shelf'), out = document.getElementById('out');
+document.getElementById('cov').textContent = `This test uses the ${P.length} Library products whose full label we have.`;
+
+function renderHits() {
+  const t = q.value.trim().toLowerCase();
+  if (!t) { hits.innerHTML = ''; return; }
+  const words = t.split(/\s+/);
+  const m = P.filter(x => !shelf.includes(x.id) && words.every(w => (x.brand + ' ' + x.name + ' ' + ROLE[x.role]).toLowerCase().includes(w))).slice(0, 12);
+  hits.innerHTML = m.length ? m.map(x => `<li><button type="button" data-add="${esc(x.id)}"><span class="plus" aria-hidden="true">+</span><span><b>${esc(x.brand)}</b> ${esc(x.name.replace(x.brand + ' ', ''))}</span><small>${esc(ROLE[x.role])}</small></button></li>`).join('')
+    : `<li class="empty">Nothing found with a full label yet. Try the brand name.</li>`;
+}
+function renderShelf() {
+  shelfEl.innerHTML = shelf.length ? shelf.map(id => `<span class="chip">${esc(full(BY[id]))}<button type="button" data-del="${esc(id)}" aria-label="Remove ${esc(full(BY[id]))}">×</button></span>`).join('')
+    : `<p class="empty">Your shelf is empty. Search above to add what you own.</p>`;
+}
+function picks(slot) {
+  return P.filter(x => !shelf.includes(x.id) && slot.fits(x)).sort((a, b) => slot.rank(b) - slot.rank(a)).slice(0, 3);
+}
+function renderResults() {
+  const s = shelf.map(id => BY[id]);
+  if (!s.length) { out.innerHTML = '<div class="card"><p class="empty">Add a few products and your styles will show up here.</p></div>'; return; }
+  out.innerHTML = STYLES.map(st => {
+    const c = {}, alts = {}, miss = [];
+    for (const sl of st.slots) {
+      const cand = s.filter(sl.fits).sort((a, b) => sl.rank(b) - sl.rank(a));
+      if (cand.length) { c[sl.id] = cand[0]; alts[sl.id] = cand.slice(1); } else if (sl.req) miss.push(sl);
+    }
+    const k = Math.min(miss.length, 2);
+    const steps = st.slots.filter(sl => c[sl.id]).map(sl => `<li><span><span class="lbl">${esc(sl.label)}</span><a href="${LIB + esc(c[sl.id].url)}">${esc(full(c[sl.id]))}</a>${alts[sl.id].length ? `<br><span class="alt">or ${alts[sl.id].map(a => esc(full(a))).join(', ')}</span>` : ''}</span></li>`).join('');
+    const missing = miss.map(sl => { const pk = picks(sl); return `<div class="miss"><strong>Missing: ${esc(sl.label.toLowerCase())}</strong>Look for ${esc(sl.look)}.${pk.length ? `<ul>${pk.map(x => `<li><a href="${LIB + esc(x.url)}">${esc(full(x))}</a></li>`).join('')}</ul>` : ''}</div>`; }).join('');
+    const extras = st.slots.filter(sl => !sl.req && !c[sl.id]).map(sl => `<p class="extra">Would help: ${esc(sl.label.toLowerCase())}. Look for ${esc(sl.look)}.</p>`).join('');
+    const notes = st.checks.map(f => f(c, s)).filter(Boolean).map(n => `<p class="note">${esc(n)}</p>`).join('');
+    return `<article class="card"><div class="head"><h3>${esc(st.name)}</h3><span class="pill s${k}">${STATUS[k]}</span><span class="when">${esc(st.when)}</span></div>${steps ? `<ol class="steps">${steps}</ol>` : ''}${missing}${extras}${notes}</article>`;
+  }).join('');
+}
+function all() { renderHits(); renderShelf(); renderResults(); save(); }
+
+q.addEventListener('input', renderHits);
+hits.addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (!b) return; shelf.push(b.dataset.add); q.value = ''; all(); q.focus(); });
+shelfEl.addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; shelf = shelf.filter(id => id !== b.dataset.del); all(); });
+document.getElementById('clear').addEventListener('click', () => { shelf = []; all(); });
+document.getElementById('sample').addEventListener('click', () => { shelf = SAMPLE.slice(); all(); });
+all();
+}
+</script>
+</body>
+</html>
