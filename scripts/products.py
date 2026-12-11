@@ -55,7 +55,7 @@ def product_page(p):
     items = items_of(p)
     step = step_of(p)
     strip = B.check_strip(items if items else None, r, props_of(p))
-    tags = ''.join(f'<a class="tag" href="{r}properties/{B.prop_slug(t)}/">{e(t)}</a>' for t in props_of(p))
+    tags = ''.join(B.prop_tag(t, r) for t in props_of(p))
     photo = photo_of(p)
     pin = f'<img class="label-photo" src="{r}assets/products/{photo}" alt="" width="800" height="1000">' if photo else ''
     if items:
@@ -73,7 +73,7 @@ def product_page(p):
         def ing_link(i):
             return f'<a href="{r}{i["_slug"]}/">{e(i["_title"])}</a>'
         group_rows = ''.join(
-            f'<li><a class="tag" href="{r}properties/{B.prop_slug(t)}/">{e(t)}</a><span>{", ".join(ing_link(i) for i in v)}</span></li>'
+            f'<li>{B.prop_tag(t, r)}<span>{", ".join(ing_link(i) for i in v)}</span></li>'
             for t, v in sorted(groups.items(), key=lambda kv: -len(kv[1])))
         inside = f'''<figure class="label label-product" aria-labelledby="lbl">
       <div class="label-top"><span>Ingredients · as printed</span><b id="lbl">{e(B.product_full_name(p))}</b></div>
@@ -112,7 +112,8 @@ def product_page(p):
   {f'<p class="dupe-more"><a href="{r}{DUPE_PAGES[p["id"]]}">See the full comparison: closest wash and closest overall <span aria-hidden="true">&#8594;</span></a></p>' if p['id'] in DUPE_PAGES else ''}
   <p class="source"><span>The Good Coil catalog · Ref {e(p['id'])}. Properties come from our catalog tags and describe what the product contains, not how it will work on your hair.</span><a href="{r}data/catalog.json">Get this as data (JSON)</a><a href="{r}about/">How we write these</a></p>'''
     name = B.product_full_name(p)
-    desc = f"What's inside {name}: the full ingredient list, decoded." if items else f"{name} in The Good Coil catalog."
+    desc = (f"What's inside {name}: the full ingredient list, decoded, with what each ingredient does." if items
+            else f"{name}: what it is, how it fits a curly or coily routine, and where to find it in The Good Coil catalog.")
     B.write(f"products/{p['_slug']}/index.html", B.shell(r, f"{name}: ingredients · The Good Coil", desc, body, f"products/{p['_slug']}/", 'products', image=f"assets/products/{photo}" if photo else None))
 
 # Short names for the "Label has" filters, from the Label Decoder's groups (build.CHECK_GROUPS).

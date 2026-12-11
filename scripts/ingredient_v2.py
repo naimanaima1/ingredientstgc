@@ -77,7 +77,7 @@ def page(g, draft=''):
     else:
         fact = f'<p class="iv2-fact">Not on any of the {len(labels)} labels we’ve read yet.</p>'
 
-    tags = ''.join(f'<a class="tag" href="{r}properties/{B.prop_slug(t)}/">{e(t)}</a>' for t in g['_tags'])
+    tags = ''.join(B.prop_tag(t, r) for t in g['_tags'])
     cta = (f'<a class="iv2-cta" href="#across">See the {len(hits)} product{"s" if len(hits) != 1 else ""} with it <span aria-hidden="true">&#8595;</span></a>'
            if len(hits) > 1 else '')
 
@@ -263,7 +263,7 @@ def page(g, draft=''):
     ld = {'@context': 'https://schema.org', '@type': 'DefinedTerm', 'name': h1, 'alternateName': names,
           'description': summary, 'url': f"{B.SITE}/{g['_slug']}/",
           'inDefinedTermSet': {'@type': 'DefinedTermSet', 'name': 'The Good Coil Ingredient Library', 'url': f'{B.SITE}/ingredients/'}}
-    html = B.shell(r, f"{title} in hair products: what it is and what it does · The Good Coil Library", desc, body,
+    html = B.shell(r, f"{title} in hair care: what it does · The Good Coil", desc, body,
                    f"{g['_slug']}/", current='ingredients')
     html = html.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1)
     html = html.replace('</head>', f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n</head>', 1)

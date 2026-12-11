@@ -177,6 +177,14 @@ PROPS = {
     'heat protectant': 'Ingredients used in products meant to go on before heat styling.',
 }
 prop_slug = lambda t: slugify(t)
+# The properties that get a page at /properties/<slug>/: every tag on an ingredient row (property_pages builds them).
+PROP_PAGES = {prop_slug(t) for i in ing for t in i['_tags']}
+
+def prop_tag(t, r):
+    """A property tag: a link when that property has its own page, plain text when it doesn't (product 'properties'
+    and fallback categories such as Preservative have no page)."""
+    return (f'<a class="tag" href="{r}properties/{prop_slug(t)}/">{e(t)}</a>' if prop_slug(t) in PROP_PAGES
+            else f'<span class="tag">{e(t)}</span>')
 
 # The quick check on product pages and in the label decoder.
 CHECK_GROUPS = [
@@ -493,7 +501,7 @@ def ingredient_page(g):
     deep = (g.get('how_it_works_deep_dive') or '').strip()
     howto = (g.get('how_to_use_and_pair') or '').strip()
     evid = (g.get('evidence_and_nuance') or '').strip()
-    tags = ''.join(f'<a class="tag" href="{r}properties/{prop_slug(t)}/">{e(t)}</a>' for t in g['_tags'])
+    tags = ''.join(prop_tag(t, r) for t in g['_tags'])
 
     if hits:
         p, items, n = hits[0]
@@ -632,7 +640,7 @@ def ingredient_page(g):
   <p class="source"><span>Source: {e(g['_source'])} · Ref {e(g['id'])}</span><a href="{r}data/ingredients.json">Get this as data (JSON)</a><a href="{r}about/">How we write these</a></p>
 <script>if(matchMedia('(max-width:760px)').matches)document.querySelectorAll('.inci').forEach(p=>{{const b=p.querySelector('.more-btn');if(!b)return;p.classList.add('clamped');b.hidden=false;b.onclick=()=>{{p.classList.remove('clamped');b.remove()}}}})</script>'''
     desc = f"{title} ({g['inci_name']}) in hair products: what it is, what it does, how it's written on labels, and notes for different hair."
-    write(f"{g['_slug']}/index.html", shell(r, f"{title} in hair products: what it is and what it does · The Good Coil Library", desc, body, f"{g['_slug']}/"))
+    write(f"{g['_slug']}/index.html", shell(r, f"{title} in hair care: what it does · The Good Coil", desc, body, f"{g['_slug']}/"))
     return len(hits)
 
 # ---------- index ----------
@@ -695,7 +703,7 @@ def property_pages():
   <section class="page-head"><span class="eyebrow"><span class="little-dot"></span>Property</span><h1>{e(t.capitalize())}</h1><p>{e(PROPS.get(t, ''))}</p></section>
   <p class="count-line">{len(members)} ingredients</p>
   <ul class="ing-list">{items}</ul>'''
-        write(f'properties/{prop_slug(t)}/index.html', shell('../../', f'{t.capitalize()} ingredients in hair care · The Good Coil Library', PROPS.get(t, f'{t} ingredients'), body, f'properties/{prop_slug(t)}/', 'props'))
+        write(f'properties/{prop_slug(t)}/index.html', shell('../../', f'{t.capitalize()} ingredients in hair care · The Good Coil Library', PROPS.get(t) or f'{len(members)} hair-care ingredients tagged {t}, each with what it does, how it shows up on labels and which products use it.', body, f'properties/{prop_slug(t)}/', 'props'))
     return tags
 
 # ---------- about ----------
@@ -763,7 +771,8 @@ def extras(tags, plan_urls=()):
     write('CNAME', 'library.thegoodcoil.com\n')
     write('.nojekyll', '')
     write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
-    urls = [''] + [f"{i['_slug']}/" for i in ing] + ['properties/'] + [f'properties/{prop_slug(t)}/' for t in tags] + ['ingredients/', 'about/', 'plans/', 'products/', 'label-check/', 'label-decoder/'] + [f"products/{p['_slug']}/" for p in products] + list(plan_urls)
+    import products as PR  # tools get no page (products.step_of), so they stay out of the sitemap
+    urls = [''] + [f"{i['_slug']}/" for i in ing] + ['properties/'] + [f'properties/{prop_slug(t)}/' for t in tags] + ['ingredients/', 'about/', 'plans/', 'products/', 'label-check/', 'label-decoder/'] + [f"products/{p['_slug']}/" for p in products if PR.step_of(p) != 'tool'] + list(plan_urls)
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           ''.join(f'  <url><loc>{SITE}/{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     write('favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#DCF473"/><circle cx="16" cy="16" r="10" fill="none" stroke="#432731" stroke-width="3"/><circle cx="16" cy="16" r="4" fill="#432731"/></svg>')
