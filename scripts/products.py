@@ -31,6 +31,14 @@ def props_of(p):
 def items_of(p):
     return B.split_label(p['full ingredient list']) if p.get('full ingredient list') else []
 
+def page_link(p, r, text=None):
+    """A product's name as a link: to its page, or for a tool (listed only, no page) to its shop link, else plain text."""
+    text = e(text if text is not None else B.product_full_name(p))
+    if step_of(p) != 'tool':
+        return f'<a href="{r}products/{p["_slug"]}/">{text}</a>'
+    url = (p.get('link') or '').strip()
+    return f'<a href="{e(url)}" target="_blank" rel="sponsored nofollow noopener">{text}</a>' if url.lower().startswith('https://') else text
+
 READ_MORE = '<a class="read-more" href="#check"><u>Read more</u><span aria-hidden="true">&#8595;</span></a>'
 
 def shop_link(p, r):

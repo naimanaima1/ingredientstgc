@@ -6,6 +6,7 @@ no "causes" or no weekly schedule simply leaves that key out.
 """
 import json, re, os, glob
 import build as B
+import products as PR  # PR.page_link: tools have no product page
 
 e = B.e
 LABELS = {'established': 'Established', 'promising': 'Promising', 'emerging': 'Emerging', 'cosmetic': 'Cosmetic support'}
@@ -151,7 +152,7 @@ def shortlist(r, rows):
     li = []
     for name, purpose in rows:
         p = idx.get(norm(name)) or next((q for k, q in idx.items() if norm(name) in k or k in norm(name)), None)
-        nm = f'<a href="{r}products/{p["_slug"]}/">{e(name)}</a>' if p else e(name)
+        nm = PR.page_link(p, r, name) if p else e(name)
         li.append(f'<li><b>{nm}</b><span>{e(purpose)}</span></li>')
     return f'<ul class="gd-short">{"".join(li)}</ul>'
 
@@ -176,7 +177,7 @@ def prod_card(r, entry, screen=False):
     label = B.product_full_name(p) if p else ref
     if re.match(r'TGC-\d+$', ref or '') and not p:
         return ''
-    name = f'<a href="{r}products/{p["_slug"]}/">{e(label)}</a>' if p else e(label)
+    name = PR.page_link(p, r, label) if p else e(label)
     flag = ''
     if screen and p:
         inci = (p.get('full ingredient list') or '').lower()
@@ -521,7 +522,7 @@ def page(d):
         rows = ''
         for name, job, how, ids in u['items']:
             picks = [cat[i] for i in ids if i in cat]
-            names = ', '.join(f'<a href="{r}products/{p["_slug"]}/">{e(B.product_full_name(p))}</a>' for p in picks)
+            names = ', '.join(PR.page_link(p, r) for p in picks)
             rows += f'''<li><div class="gd-job"><b>{e(name)}</b><span class="pill">{e(how)}</span></div>
           <p>{e(job)}</p>
           {f'<p class="gd-picks">From our catalog: {names}</p>' if names else '<p class="gd-picks gd-none">Nothing in our catalog yet.</p>'}</li>'''
