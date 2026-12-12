@@ -1,0 +1,496 @@
+{
+  "hub": {
+    "title": "Hair label guides",
+    "seo_title": "Hair Label Guides for Curly and Coily Hair | The Good Coil",
+    "desc": "Short, plain guides to reading hair product labels for curly and coily hair: protein, silicones, label order, and what your wash days are telling you.",
+    "lede": "Short guides to the questions people ask in the hair aisle. Each one answers the question first, then shows you how to check your own bottle."
+  },
+  "guides": [
+    {
+      "slug": "how-to-tell-if-a-hair-product-has-protein",
+      "row": "how-can-i-tell-if-a-hair-product-has-protein-in-it-my-low-po",
+      "title": "How to tell if a hair product has protein",
+      "seo_title": "How to Tell If a Hair Product Has Protein | The Good Coil",
+      "desc": "Protein hides under names like hydrolyzed keratin, silk and quinoa. Every name to look for on a curly hair label, and what its place on the list means.",
+      "lede": "Look for the word **hydrolyzed**, then for protein, keratin, silk, quinoa or an amino acid. Almost every protein on a hair label carries one of those words. The quickest check is to snap the label with the free [Label Scanner](/): it finds every protein and shows where each one sits on the list.",
+      "cta": "scan",
+      "sections": [
+        {
+          "h": "The names that mean protein",
+          "blocks": [
+            "Brands rarely write \"protein\" on its own. They use the ingredient's official name, and for protein that name usually starts with **hydrolyzed**: the protein has been broken into smaller pieces so it can reach the hair. These are the proteins the Library holds, with what each one does.",
+            {
+              "table": {
+                "head": [
+                  "Name on the label",
+                  "What it does"
+                ],
+                "rows": [
+                  [
+                    "[[Hydrolyzed Wheat Protein]]",
+                    "Patches weak spots in damaged cuticles for a while and helps hair hold moisture and stretch."
+                  ],
+                  [
+                    "[[Hydrolyzed Rice Protein]]",
+                    "Swells the strand slightly for volume and reinforces weak cuticles."
+                  ],
+                  [
+                    "[[Hydrolyzed Keratin]]",
+                    "The same kind of protein your hair is made of, in smaller pieces that bind to damaged spots."
+                  ],
+                  [
+                    "[[Cationic Hydrolyzed Keratin]]",
+                    "Keratin pieces with a positive charge."
+                  ],
+                  [
+                    "[[Hydrolyzed Silk]]",
+                    "A light protein that leaves a smooth, glossy film and softness."
+                  ],
+                  [
+                    "[[Hydrolyzed Soy Protein]]",
+                    "A plant protein."
+                  ],
+                  [
+                    "[[Hydrolyzed Corn Protein]]",
+                    "A plant protein."
+                  ],
+                  [
+                    "[[Hydrolyzed Quinoa]]",
+                    "A plant protein."
+                  ],
+                  [
+                    "[[Cationic Hydrolyzed Barley Protein]]",
+                    "Barley protein pieces with a positive charge."
+                  ],
+                  [
+                    "[[Arginine HCl]]",
+                    "An amino acid, one of protein's building blocks, that also hydrates the strand."
+                  ]
+                ]
+              }
+            },
+            "Other names to watch for: **keratin**, **collagen**, **silk amino acids** and anything ending in **amino acids** or **peptide**. You can see every protein in the Library, and the products that use them, on the [protein page](/properties/protein/)."
+          ]
+        },
+        {
+          "h": "Does it matter where the protein sits on the list?",
+          "blocks": [
+            "Yes, up to a point. US rules make brands list ingredients from most to least, but anything at 1% or less can go in any order. So a protein in the first five is a big part of the formula. One near the end could be a tiny amount, and the label won't tell you where the 1% line falls.",
+            "The scanner shows each protein's place, like **#8 of 20**, and marks anything in the first six as **near the top**."
+          ]
+        },
+        {
+          "h": "Do amino acids count as protein?",
+          "blocks": [
+            "Amino acids are protein's building blocks, so the Library groups them with protein. Some heads that dislike protein are fine with amino acids, and some aren't. Your own wash days are the only real test, and [Protein or moisture?](/learn/protein-or-moisture/) shows how to read them."
+          ]
+        },
+        {
+          "h": "Protein-sensitive? Check every product, not just the conditioner",
+          "blocks": [
+            "Protein turns up in leave-ins, curl creams, gels and daily moisturizers too. If you moisturize often with a product that has protein, it can add up to more protein than you meant to use. Check each product you put on in one wash day, not only the one labelled as a treatment.",
+            "Words like **panthenol**, **glycerin** and **cetearyl alcohol** are not protein. [[Panthenol]] and [[Glycerin]] hold water in the hair, and [[Cetearyl Alcohol]] adds slip."
+          ]
+        },
+        {
+          "h": "Check a label in ten seconds",
+          "blocks": [
+            {
+              "steps": [
+                "Open the [Label Scanner](/) on your phone.",
+                "Tap **Snap the label** and take a photo of the ingredient list. No photo? Tap **Paste a list** or **Find a product**.",
+                "Read the **Protein** tile: **Yes** or **No**, with the protein's name and its place on the list.",
+                "Tap the tile to see what that protein does."
+              ]
+            },
+            "The photo is read on your phone and isn't uploaded."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is keratin a protein?",
+          "a": "Yes. Keratin is the protein hair itself is made of. On labels it usually appears as Hydrolyzed Keratin."
+        },
+        {
+          "q": "Is panthenol a protein?",
+          "a": "No. Panthenol is a form of vitamin B5 that holds water in the hair. The Library sorts it as a water binder (humectant)."
+        },
+        {
+          "q": "Is behentrimonium methosulfate a protein or a sulfate?",
+          "a": "Neither. It's a conditioning agent that gives slip and smooths the cuticle, despite the 'sulfate' in its name."
+        }
+      ],
+      "sources": [
+        {
+          "t": "FDA: Summary of Cosmetics Labeling Requirements (ingredient order and the 1% rule)",
+          "u": "https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/summary-cosmetics-labeling-requirements"
+        },
+        {
+          "t": "NaturallyCurly: moisturizers that contain protein",
+          "u": "https://www.naturallycurly.com/?p=732458"
+        }
+      ]
+    },
+    {
+      "slug": "how-to-read-a-hair-product-label",
+      "row": "how-do-i-read-the-ingredient-list-on-a-shampoo-or-conditione",
+      "title": "How to read a hair product label",
+      "seo_title": "How to Read a Hair Product Ingredient Label | The Good Coil",
+      "desc": "The first five ingredients make up most of the bottle. How to read a shampoo or conditioner label for curly and coily hair, line by line.",
+      "lede": "Read the list from the top. US rules make brands list ingredients from most to least, so the first five usually make up most of the bottle. Below 1%, the order can be anything. To skip the squinting, snap the label with the free [Label Scanner](/) and it explains every ingredient for you.",
+      "cta": "scan",
+      "sections": [
+        {
+          "h": "Why the order matters, and where it stops mattering",
+          "blocks": [
+            "Ingredients must be listed in descending order of how much is in the bottle. Two groups are the exception: colors, and anything at 1% or less, can be listed in any order. So the top of the list tells you what the product mostly is, and the end of the list is a mix of small amounts in no particular order.",
+            "Fragrance can be listed as one word, **fragrance** or **parfum**, without naming what's in it."
+          ]
+        },
+        {
+          "h": "The first five: what they usually tell you",
+          "blocks": [
+            "Most shampoos, conditioners and leave-ins start with **water**. A product without water first will be thick, like a butter or an oil. After water, the next few names tell you what kind of product you're holding.",
+            {
+              "table": {
+                "head": [
+                  "Product",
+                  "What you'll often see near the top",
+                  "What those do"
+                ],
+                "rows": [
+                  [
+                    "Shampoo",
+                    "[[Sodium Laureth Sulfate]], [[Sodium C14-16 Olefin Sulfonate]], [[Cocamidopropyl Betaine]]",
+                    "The main cleanser comes first. Cocamidopropyl betaine boosts foam and softens the main cleanser."
+                  ],
+                  [
+                    "Conditioner",
+                    "[[Cetearyl Alcohol]], [[Behentrimonium Methosulfate]]",
+                    "A fatty alcohol for creaminess and slip, and a conditioning agent that detangles."
+                  ],
+                  [
+                    "Leave-in or curl cream",
+                    "[[Glycerin]], [[Aloe Barbadensis Leaf Juice]], butters and oils",
+                    "Water binders hold moisture; butters and oils soften and seal."
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "h": "Names that sound harsh but aren't",
+          "blocks": [
+            "**Cetearyl alcohol** is a fatty alcohol. It thickens conditioners and adds slip. The alcohols that can dry hair are short ones like **alcohol denat.**, which the Library sorts as drying alcohols.",
+            "**Behentrimonium methosulfate** isn't a sulfate cleanser. It's a conditioning agent that detangles and smooths.",
+            "That's why reading names one at a time beats scanning for scary words."
+          ]
+        },
+        {
+          "h": "Dandruff shampoos have two lists",
+          "blocks": [
+            "A medicated shampoo has a **Drug Facts** panel. The active ingredient, like **pyrithione zinc**, is listed on its own under Active ingredient. Everything else is under **Inactive ingredients**, again from most to least. Read the inactive list the same way. The scanner reads both and starts at the inactive list."
+          ]
+        },
+        {
+          "h": "Read a label in ten seconds",
+          "blocks": [
+            {
+              "steps": [
+                "Open the [Label Scanner](/) on your phone.",
+                "Tap **Snap the label** and photograph the ingredient list, or tap **Paste a list**.",
+                "See the big five first: water binders, oils and butters, silicones, protein and sulfates, each **Yes** or **No**.",
+                "Scroll to **Every ingredient, explained** for what each one is and does, in label order."
+              ]
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does the first ingredient mean there's the most of it?",
+          "a": "Yes. Ingredients above 1% must be listed from most to least, so the first one is the largest part of the formula."
+        },
+        {
+          "q": "Why can't I tell how much of an ingredient is in a product?",
+          "a": "US labels don't show percentages, and anything at 1% or less can be listed in any order. The order is the only clue."
+        },
+        {
+          "q": "Is cetearyl alcohol drying?",
+          "a": "No. It's a fatty alcohol that adds creaminess and slip. Drying alcohols are short ones like alcohol denat."
+        }
+      ],
+      "sources": [
+        {
+          "t": "FDA: Summary of Cosmetics Labeling Requirements",
+          "u": "https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/summary-cosmetics-labeling-requirements"
+        },
+        {
+          "t": "21 CFR 701.3: fragrance may be listed as fragrance",
+          "u": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-G/part-701"
+        },
+        {
+          "t": "FDA: OTC drug and cosmetic ingredients listed separately",
+          "u": "https://www.fda.gov/cosmetics/labeling/regulations/default.htm"
+        }
+      ]
+    },
+    {
+      "slug": "which-silicones-build-up-on-curly-hair",
+      "row": "which-silicones-build-up-on-curly-hair-and-how-do-i-wash-the",
+      "title": "Which silicones build up on curly hair, and how to wash them out",
+      "seo_title": "Which Silicones Build Up on Curly Hair? | The Good Coil",
+      "desc": "Not every silicone builds up. How to tell water-soluble, evaporating, amino and coating silicones apart on a label, and what washes them out.",
+      "lede": "Silicones that dissolve in water or evaporate leave little behind. Coating silicones like dimethicone and dimethiconol stay on until a stronger cleanser lifts them. The name usually tells you which kind you have, and the free [Label Scanner](/) names the kind for every silicone on a label.",
+      "cta": "scan",
+      "sections": [
+        {
+          "h": "Four kinds of silicone, and how to spot them",
+          "blocks": [
+            {
+              "table": {
+                "head": [
+                  "Kind",
+                  "Names on the label",
+                  "What it does"
+                ],
+                "rows": [
+                  [
+                    "Water-soluble",
+                    "[[PEG-6 Methyl Ether Dimethicone]] and other names starting with **PEG-** or **PPG-**",
+                    "Made to dissolve in water. Slip and shine without heavy residue."
+                  ],
+                  [
+                    "Evaporating",
+                    "[[Cyclopentasiloxane]]",
+                    "Spreads other ingredients evenly, then evaporates."
+                  ],
+                  [
+                    "Amino (charged)",
+                    "[[Amodimethicone]], [[Aminopropyl Dimethicone]], [[Bis-Aminopropyl Dimethicone]], [[Silicone Quaternium-18]]",
+                    "Clings to damaged spots on the cuticle instead of layering over itself."
+                  ],
+                  [
+                    "Coating",
+                    "[[Dimethicone]], [[Dimethiconol]]",
+                    "Coats the strand for slip, shine and frizz control. Stays on until a stronger cleanser removes it."
+                  ]
+                ]
+              }
+            },
+            "You can see every silicone in the Library, and the products that use them, on the [silicone page](/properties/silicone/)."
+          ]
+        },
+        {
+          "h": "Which ones build up?",
+          "blocks": [
+            "Water-soluble silicones don't build up, because water carries them away. Evaporating silicones leave the hair as they dry. Coating silicones are the ones to watch: dimethiconol, for example, doesn't dissolve in water and builds up if it isn't washed out regularly.",
+            "Buildup comes from how often a silicone goes on compared with how often it comes off. Co-washing often with a conditioner that has coating silicones, and rarely clarifying, is the pattern most likely to leave a film."
+          ]
+        },
+        {
+          "h": "What washes them out",
+          "blocks": [
+            "A shampoo with a stronger cleanser near the top of its list. These are the ones the Library describes as lifting silicones and residue:",
+            {
+              "list": [
+                "[[Sodium Lauryl Sulfate]]: dissolves heavy oils, waxes and silicones.",
+                "[[Sodium Laureth Sulfate]]: cuts through oil, product buildup and silicones, and is milder than sodium lauryl sulfate.",
+                "[[Sodium C14-16 Olefin Sulfonate]]: a sulfate-free cleanser that removes heavy oils, styling products and stubborn residue."
+              ]
+            },
+            "Some people find a shampoo with [[Cocamidopropyl Betaine]] is enough to keep silicones from building up. A clarifying shampoo about once a month is a common rhythm for curly and coily hair. Follow it with conditioner, because a clarifying wash takes oils off with the buildup."
+          ]
+        },
+        {
+          "h": "Signs you might have buildup",
+          "blocks": [
+            "Hair that looks flat, dull or limp, or products that suddenly seem to stop working, can point to buildup."
+          ]
+        },
+        {
+          "h": "Check your products for silicones",
+          "blocks": [
+            {
+              "steps": [
+                "Open the [Label Scanner](/) and snap or paste a label.",
+                "The **Silicones** tile shows **Yes** or **No** and names each one.",
+                "Scroll to **Every ingredient, explained**: each silicone is marked water-soluble, evaporating or amino where it's one of those."
+              ]
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does dimethicone cause hair loss?",
+          "a": "It's very unlikely. Dimethicone can build up and leave hair flat or dull, and a clarifying shampoo removes it."
+        },
+        {
+          "q": "Are silicones bad for curly hair?",
+          "a": "That depends on your routine. Water-soluble and evaporating silicones leave little behind. Coating silicones need a stronger cleanser now and then. The Curly Girl Method avoids silicones that don't dissolve in water for that reason."
+        },
+        {
+          "q": "How often should I clarify curly hair?",
+          "a": "About once a month is a common starting point. Clarify more often if you use coating silicones a lot or co-wash often."
+        }
+      ],
+      "sources": [
+        {
+          "t": "NaturallyCurly: water-soluble silicones and buildup",
+          "u": "https://www.naturallycurly.com/?p=715098"
+        },
+        {
+          "t": "NaturallyCurly: dimethiconol and clarifying",
+          "u": "https://www.naturallycurly.com/?p=734301"
+        },
+        {
+          "t": "NaturallyCurly: co-washing with silicones",
+          "u": "https://www.naturallycurly.com/?p=717454"
+        },
+        {
+          "t": "Hims & Hers: dimethicone buildup and hair loss",
+          "u": "https://www.forhers.com/blog/dimethicone-for-hair"
+        },
+        {
+          "t": "Hairlust: when products stop working",
+          "u": "https://hairlust.com/blogs/blog/silicone-free-shampoo-and-conditioner-is-it-bad"
+        },
+        {
+          "t": "Yahoo Life: how often to clarify curly hair",
+          "u": "https://www.yahoo.com/lifestyle/clarifying-shampoo-205100665.html"
+        }
+      ]
+    },
+    {
+      "slug": "protein-or-moisture",
+      "row": "how-do-i-know-if-my-natural-hair-needs-protein-or-moisture",
+      "title": "Protein or moisture? Read the answer in your last three wash days",
+      "seo_title": "Protein or Moisture? What Your Curls Need | The Good Coil",
+      "desc": "Stiff and brittle, or soft and mushy? How to read protein and moisture signs in curly and coily hair, and why three logged wash days beat one guess.",
+      "lede": "Hair that feels stiff, brittle or snaps easily often points to too much protein. Hair that feels mushy, limp and overly stretchy often points to too much moisture. One wash day rarely settles it, so compare your last three: what you used, and how your hair felt afterwards.",
+      "cta": "jara",
+      "sections": [
+        {
+          "h": "What each one feels like",
+          "blocks": [
+            {
+              "table": {
+                "head": [
+                  "How your hair feels or looks",
+                  "Often points to"
+                ],
+                "rows": [
+                  [
+                    "Stiff, brittle, less stretch, breaks easily",
+                    "Too much protein"
+                  ],
+                  [
+                    "Overly soft, mushy, very stretchy, limp, won't hold a shape",
+                    "Too much moisture"
+                  ],
+                  [
+                    "Limp curls that lose shape and definition, split ends",
+                    "Not enough protein"
+                  ],
+                  [
+                    "Dull, brittle, frizzy, curls won't clump, split ends",
+                    "Not enough moisture"
+                  ]
+                ]
+              }
+            },
+            "Breakage and split ends show up in more than one row. That's why a single sign can't tell you which way to go."
+          ]
+        },
+        {
+          "h": "Why one wash day can't tell you",
+          "blocks": [
+            "Three products on one wash day can mean twenty or more ingredients on your hair. If it comes out stiff, there's no way to know which one did it from that day alone. A pattern across several wash days is what points to the cause."
+          ]
+        },
+        {
+          "h": "Read it in your last three wash days",
+          "blocks": [
+            "For each of your last three wash days, write down three things:",
+            {
+              "steps": [
+                "Every product you used, and whether it has protein. The [Label Scanner](/) answers that in seconds.",
+                "How your hair felt once it was dry: stiff, soft, mushy, or just right.",
+                "Whether your curls still held their shape on day two or three."
+              ]
+            },
+            "Then look across the three. If the stiff days share a protein product, that's your lead. If the mushy, limp days had no protein at all, that's a lead the other way. Change one product at a time, so the next wash day tells you something clear.",
+            {
+              "table": {
+                "head": [
+                  "Example",
+                  "Products",
+                  "Protein?",
+                  "Felt",
+                  "Day 3"
+                ],
+                "rows": [
+                  [
+                    "Wash day 1",
+                    "Shampoo, deep conditioner, leave-in, gel",
+                    "Yes (deep conditioner)",
+                    "Stiff",
+                    "Held"
+                  ],
+                  [
+                    "Wash day 2",
+                    "Shampoo, conditioner, leave-in, gel",
+                    "No",
+                    "Soft",
+                    "Held"
+                  ],
+                  [
+                    "Wash day 3",
+                    "Co-wash, leave-in, curl cream",
+                    "No",
+                    "Mushy",
+                    "Fell flat"
+                  ]
+                ]
+              }
+            },
+            "This example is made up to show the method. Here the stiff day is the one with the protein mask, and the flat day had no protein and no gel."
+          ]
+        },
+        {
+          "h": "Check each product for protein",
+          "blocks": [
+            "Protein hides under names like hydrolyzed keratin, silk and quinoa. [How to tell if a hair product has protein](/learn/how-to-tell-if-a-hair-product-has-protein/) lists them all, and the scanner finds them for you."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What does protein overload feel like?",
+          "a": "Stiff and brittle, with less stretch than usual, and it may break off when dry."
+        },
+        {
+          "q": "What does moisture overload feel like?",
+          "a": "Overly soft, mushy and very stretchy. Curls look limp and don't hold their shape."
+        },
+        {
+          "q": "Can low porosity hair have too much protein?",
+          "a": "Yes. Any hair can get more protein than it wants, especially from daily products that contain it. Logging your wash days shows whether it's happening to yours."
+        }
+      ],
+      "sources": [
+        {
+          "t": "Curlsmith: does my hair need protein or moisture?",
+          "u": "https://help.curlsmith.com/en-US/im-not-sure-if-my-curls-need-protein-or-moisture-838192"
+        },
+        {
+          "t": "CurlyNikki: how do I know if I'm protein sensitive?",
+          "u": "https://www.curlynikki.com/how-do-i-know-if-im-protein-sensitive.html"
+        }
+      ]
+    }
+  ]
+}

@@ -17,6 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
 OUT = os.path.join(ROOT, '_site')
 SITE = 'https://library.thegoodcoil.com'
+INDEXNOW_KEY = 'a2f8585f7a190ec683d236d30a7edd11'  # public by design: IndexNow engines fetch {SITE}/<key>.txt to confirm pings come from us
 e = html.escape
 
 # ---------- data ----------
@@ -396,13 +397,13 @@ def utm(url, medium, campaign='jara_beta', content=''):
 
 
 def FOOT_FLAT(r):
-    return f'''<nav class="footer-links" aria-label="Footer"><a href="{r}ingredients/">All ingredients</a><a href="{r}plans/">Hair plans</a><a href="{r}products/">Products</a><a href="{r}properties/">By property</a><a href="{r}groups/">Ingredient families</a><a href="{r}label-decoder/">Full label breakdown</a><a href="{r}label-decoder/#compare">Compare labels</a><a href="{r}label-check/">Parabens &amp; phthalates</a><a href="{r}about/">How we write</a><a href="{r}about/#affiliate">Affiliate disclosure</a><a href="{utm('https://thegoodcoil.com', 'footer', 'ecosystem')}">The Good Coil</a><a href="{utm('https://itsjara.com', 'footer')}">JARA hair journal</a></nav>'''
+    return f'''<nav class="footer-links" aria-label="Footer"><a href="{r}ingredients/">All ingredients</a><a href="{r}plans/">Hair plans</a><a href="{r}products/">Products</a><a href="{r}properties/">By property</a><a href="{r}groups/">Ingredient families</a><a href="{r}label-decoder/">Full label breakdown</a><a href="{r}label-decoder/#compare">Compare labels</a><a href="{r}label-check/">Parabens &amp; phthalates</a><a href="{r}learn/">Hair label guides</a><a href="{r}about/">How we write</a><a href="{r}about/#affiliate">Affiliate disclosure</a><a href="{utm('https://thegoodcoil.com', 'footer', 'ecosystem')}">The Good Coil</a><a href="{utm('https://itsjara.com', 'footer')}">JARA hair journal</a></nav>'''
 
 def FOOT_COLS(r):
     L = lambda h, t: f'<a href="{r}{h}">{t}</a>'
     return f'''<nav class="footer-links footer-cols" aria-label="Footer">
     <div><h3>Browse</h3>{L('ingredients/','All ingredients')}{L('plans/','Hair plans')}{L('products/','Products')}{L('properties/','By property')}{L('groups/','Ingredient families')}</div>
-    <div><h3>Check a label</h3>{L('label-decoder/','Full label breakdown')}{L('label-decoder/#compare','Compare labels')}{L('label-check/','Parabens &amp; phthalates')}</div>
+    <div><h3>Check a label</h3>{L('label-decoder/','Full label breakdown')}{L('label-decoder/#compare','Compare labels')}{L('label-check/','Parabens &amp; phthalates')}{L('learn/','Hair label guides')}</div>
     <div><h3>About</h3>{L('about/','How we write')}{L('about/#affiliate','Affiliate disclosure')}<a href="{utm('https://thegoodcoil.com', 'footer', 'ecosystem')}">The Good Coil</a><a href="{utm('https://itsjara.com', 'footer')}">JARA hair journal</a></div>
   </nav>'''
 
@@ -875,6 +876,9 @@ def main():
     decoder.build()
     import scan  # the Label Scanner at /scan/ (snap a label; same rules as the decoder)
     plan_urls.append(scan.build())     # in the sitemap
+    write(f'{INDEXNOW_KEY}.txt', INDEXNOW_KEY)  # IndexNow key file: never remove it, every later ping depends on it
+    import learn  # hair label guides at /learn/ (content/learn.json), in the sitemap
+    plan_urls += learn.build()
     import ecosystem_tests  # TEST JARA landing + Good Coil homepage (noindex)
     ecosystem_tests.build()
     extras(tags, plan_urls)

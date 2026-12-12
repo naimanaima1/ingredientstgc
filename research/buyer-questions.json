@@ -40,8 +40,8 @@
       "target": "Guide: How to tell if a hair product has protein (every name it hides under)",
       "lands_on": "/ (Label Scanner) or the matching ingredient page",
       "priority": "High",
-      "status": "gap",
-      "page_url": ""
+      "status": "written",
+      "page_url": "https://library.thegoodcoil.com/learn/how-to-tell-if-a-hair-product-has-protein/"
     },
     {
       "id": "how-do-i-read-the-ingredient-list-on-a-shampoo-or-conditione",
@@ -61,8 +61,8 @@
       "target": "Guide: How to read a hair product label (what the first five ingredients tell you)",
       "lands_on": "/ (Label Scanner) or the matching ingredient page",
       "priority": "High",
-      "status": "gap",
-      "page_url": ""
+      "status": "written",
+      "page_url": "https://library.thegoodcoil.com/learn/how-to-read-a-hair-product-label/"
     },
     {
       "id": "is-dimethicone-bad-for-4c-hair",
@@ -106,8 +106,8 @@
       "target": "Guide: Which silicones build up on curly hair, and how to wash them out",
       "lands_on": "/ (Label Scanner) or the matching ingredient page",
       "priority": "High",
-      "status": "gap",
-      "page_url": ""
+      "status": "written",
+      "page_url": "https://library.thegoodcoil.com/learn/which-silicones-build-up-on-curly-hair/"
     },
     {
       "id": "my-sulfate-free-shampoo-still-makes-my-curls-feel-stripped-w",
@@ -231,8 +231,8 @@
       "target": "Guide: Protein or moisture? Read the answer in your last three wash days",
       "lands_on": "itsjara.com",
       "priority": "High",
-      "status": "gap",
-      "page_url": ""
+      "status": "written",
+      "page_url": "https://library.thegoodcoil.com/learn/protein-or-moisture/"
     },
     {
       "id": "is-my-curly-hair-buildup-from-my-products-or-from-hard-water",
