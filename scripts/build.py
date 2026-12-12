@@ -596,6 +596,8 @@ def ingredient_page(g):
     </div>
   </section>{STEP_FILTER_JS}''')
 
+    import learn  # the hair label guides for this ingredient's properties (scripts/learn.py)
+    sections.append(learn.box(g['_tags'], r))
     mytags = set(g['_tags'])
     related = [i for i in ing if i is not g and (set(i['_tags']) & mytags if mytags else i.get('category') == g.get('category'))]
     if related:

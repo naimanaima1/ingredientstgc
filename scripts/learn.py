@@ -134,8 +134,8 @@ def box(tags, r, heading='Guides for this'):
     if any('*' in g['tags'] for g in picks):
         heading = 'Read next'  # no guide for this topic yet: the general one
     items = ''.join(f'<li><a href="{r}learn/{g["slug"]}/">{e(g["title"])}</a></li>' for g in picks)
-    return (f'<section class="iv2-sec lg-next"><h2>{e(heading)}</h2><ul>{items}</ul>'
-            f'<p><a href="{r}learn/">All hair label guides</a></p></section>')
+    return (f'<section class="section lg-next"><div class="intro"><span class="eyebrow">Hair label guides</span><h2>{e(heading)}</h2></div>'
+            f'<div><ul class="lg-next-list">{items}</ul><p class="lg-next-all"><a href="{r}learn/">All hair label guides</a></p></div></section>')
 
 
 def build():
