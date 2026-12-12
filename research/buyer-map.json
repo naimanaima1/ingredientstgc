@@ -1,0 +1,400 @@
+{
+  "product": "The Good Coil Library",
+  "site": "https://library.thegoodcoil.com",
+  "date": "2026-12-12",
+  "built_from": "the Library's 509 published pages, itsjara.com and thegoodcoil.com, public label-reading guides, the r/curlyhair guide, a Sephora formula-change thread, competitor checkers",
+  "headline": "Curly and coily shoppers stuck on a label: who they are, and what they type before they buy.",
+  "lede": "The reader is a woman with type 3 to 4 hair standing in the aisle, or scrolling a product page, trying to work out what's in the bottle and whether it will work for her. Below, her questions are split by the way she moves from the free Library into JARA, each mapped to the Google searches and AI questions we want the Library named in, and to the page we have or the guide to plan. Research and plan only: no guide is written yet.",
+  "buyer": {
+    "who": "A woman in the US with type 3 to 4 curly or coily hair who buys drugstore and indie products, often for wash day, and can't read the ingredient list well enough to know if a product suits her hair.",
+    "believe": "What's in the bottle decides how her hair turns out, and her hair is different from the straight-hair advice on most labels. She wants to understand it herself, not be told good or bad.",
+    "without": "Pasting lists into CurlsBot (text only, pass/fail), Googling one ingredient at a time, asking r/curlyhair or r/Naturalhair, trusting a creator's video, or buying and finding out on wash day.",
+    "proof": "Proposed, not proven: there are no Library reviews or survey yet. The profile comes from JARA's own audience (type 3-4 hair journal), the Library's content, and public demand: CurlsBot reports over 37,000 users a month, and label-reading and protein-spotting guides from Curlsmith, Essence and Curl Warehouse target the same reader.",
+    "sources_note": "Where readers come from today: not measured yet. PostHog already loads on every Library page, so a referrer report there (search vs social vs thegoodcoil.com) would measure it, and Search Console would confirm which of the searches below already show the Library."
+  },
+  "funnel": [
+    {
+      "stage": "Top",
+      "name": "The Library, free",
+      "detail": "Label Scanner, ingredient and product pages, hair plans and the hair quizzes on thegoodcoil.com. No account.",
+      "lands_on": "/ (Label Scanner) or the matching ingredient page",
+      "job": "Answer the label question she searched, then hand her the next step: the quiz or JARA.",
+      "count": "scans run, ingredient-page visits from search, quiz starts (PostHog)"
+    },
+    {
+      "stage": "Middle",
+      "name": "JARA free hair diary",
+      "detail": "Free forever, no card: log each wash day and link products to how her hair turned out.",
+      "lands_on": "itsjara.com",
+      "job": "Turn a one-off label check into a habit: her first logged wash day.",
+      "count": "JARA sign-ups that came from the Library, first wash day logged"
+    },
+    {
+      "stage": "Bottom",
+      "name": "JARA Pro, $19 once",
+      "detail": "Insights: what her best wash days have in common, a winning recipe, and whether she's really keeping length.",
+      "lands_on": "itsjara.com (Pro)",
+      "job": "Show the pattern in her own wash days that she couldn't see herself.",
+      "count": "Pro purchases from Library-sourced users"
+    }
+  ],
+  "funnel_note": "The Library is the top: it answers label questions for free and points to the hair quiz and JARA. The free diary is the middle, and JARA Pro is the paid step. A visitor moves from 'what's in this bottle?' to 'did it work for me?', which is the question only her own wash-day log can answer.",
+  "tiers": [
+    {
+      "label": "The Library",
+      "price": "free, no account",
+      "name": "The shopper reading the back of the bottle",
+      "who": "Holding a product in the aisle or on a product page, about to buy or about to use it. Knows a few ingredient names she's been told to avoid or look for.",
+      "moment": "A new product went viral, a friend recommended one, or she's protein-sensitive or low porosity and needs to check before she spends money.",
+      "give": "A free scan of the label that says what's in it and what each ingredient does, with no verdict.",
+      "rows": [
+        {
+          "pain": "Can't tell if a product has protein, and her hair doesn't like too much of it",
+          "google": [
+            "how to tell if a product has protein",
+            "protein free conditioner for low porosity hair",
+            "hydrolyzed protein names list"
+          ],
+          "ai": "How can I tell if a hair product has protein in it? My low porosity hair gets stiff with too much protein.",
+          "have": [
+            {
+              "page": "/properties/protein/",
+              "note": "close, not the same search"
+            },
+            "/ (Label Scanner)"
+          ],
+          "add": "Guide: How to tell if a hair product has protein (every name it hides under)",
+          "priority": "High",
+          "stage": "Top"
+        },
+        {
+          "pain": "Doesn't know how to read a label or what the order of ingredients means",
+          "google": [
+            "how to read hair product ingredients",
+            "what do the first 5 ingredients mean hair",
+            "hair product label explained"
+          ],
+          "ai": "How do I read the ingredient list on a shampoo or conditioner? What do the first few ingredients tell me?",
+          "have": [
+            {
+              "page": "/ (Label Scanner)",
+              "note": "close: a tool, not a guide"
+            }
+          ],
+          "add": "Guide: How to read a hair product label (what the first five ingredients tell you)",
+          "priority": "High",
+          "stage": "Top"
+        },
+        {
+          "pain": "Wants to know if one specific ingredient is bad for curly or coily hair",
+          "google": [
+            "is dimethicone bad for curly hair",
+            "is cetearyl alcohol bad for hair",
+            "are sulfates bad for 4c hair"
+          ],
+          "ai": "Is dimethicone bad for 4c hair?",
+          "have": [
+            {
+              "page": "/dimethicone/",
+              "note": "close: explains it, doesn't answer 'is it bad' up top"
+            },
+            "/cetearyl-alcohol/",
+            "/sodium-laureth-sulfate/"
+          ],
+          "add": "Page upgrade, not a guide: open the 20 most-searched ingredient pages with a direct 'Is it bad for curly hair?' answer in your no-verdict voice",
+          "priority": "High",
+          "stage": "Top"
+        },
+        {
+          "pain": "Confused about which silicones build up and how to get them out",
+          "google": [
+            "water soluble silicones list",
+            "how to remove silicone buildup natural hair",
+            "which silicones are bad for curly hair"
+          ],
+          "ai": "Which silicones build up on curly hair, and how do I wash them out?",
+          "have": [
+            {
+              "page": "/properties/silicone/",
+              "note": "close, not the same search"
+            },
+            "/properties/clarifying/"
+          ],
+          "add": "Guide: Which silicones build up on curly hair, and how to wash them out",
+          "priority": "High",
+          "stage": "Top"
+        },
+        {
+          "pain": "Bought sulfate-free and it still strips her hair",
+          "google": [
+            "sulfate free shampoo still drying",
+            "sodium c14-16 olefin sulfonate curly hair",
+            "gentle cleansers for natural hair"
+          ],
+          "ai": "My sulfate-free shampoo still makes my curls feel stripped. Why?",
+          "have": [
+            {
+              "page": "/sodium-c14-16-olefin-sulfonate/",
+              "note": "close"
+            },
+            "/properties/mild-cleansing/"
+          ],
+          "add": "Guide: Sulfate-free isn't always gentle: the cleansers to look for on the label",
+          "priority": "Medium",
+          "stage": "Top"
+        },
+        {
+          "pain": "Wants to check a product against the Curly Girl Method without a pass/fail app",
+          "google": [
+            "is this product curly girl approved",
+            "cg approved checker",
+            "curly girl method ingredients to avoid"
+          ],
+          "ai": "How do I check if a product is Curly Girl Method friendly?",
+          "have": [
+            {
+              "page": "/ (scanner FAQ)",
+              "note": "close: one FAQ answer"
+            }
+          ],
+          "add": "Guide: How to check a product for the Curly Girl Method yourself",
+          "priority": "Medium",
+          "stage": "Top"
+        },
+        {
+          "pain": "Wants a cheaper product with the same ingredients",
+          "google": [
+            "dupe for curlsmith",
+            "cheaper alternative same ingredients hair",
+            "drugstore dupe for curly hair products"
+          ],
+          "ai": "Is there a cheaper dupe for my curly hair conditioner with the same ingredients?",
+          "have": [
+            "/dupes/cecred-hydrating-shampoo/"
+          ],
+          "add": "More dupe pages for the most-searched products (built from the catalog, not hand-written)",
+          "priority": "Medium",
+          "stage": "Top"
+        },
+        {
+          "pain": "Worried about parabens and other ingredients flagged in Black hair products",
+          "google": [
+            "are parabens bad for hair",
+            "toxic ingredients in black hair products",
+            "parabens phthalates hair products"
+          ],
+          "ai": "Which ingredients in Black hair products should I be careful about?",
+          "have": [
+            "/label-check/"
+          ],
+          "add": "Covered",
+          "priority": "Check",
+          "stage": "Top"
+        }
+      ]
+    },
+    {
+      "label": "JARA diary",
+      "price": "free, account",
+      "name": "The woman whose product stopped working",
+      "who": "Has a routine that used to work. Now her hair feels different and she can't tell if it's the product, her hair or the weather.",
+      "moment": "A favourite product suddenly behaves differently, or a new bottle looks different from the old one.",
+      "give": "A free diary that remembers which product was on which wash day and how her hair turned out.",
+      "rows": [
+        {
+          "pain": "A product that used to work suddenly doesn't, and she suspects a new formula",
+          "google": [
+            "why did my hair product stop working",
+            "hair product reformulated new formula",
+            "did they change the formula"
+          ],
+          "ai": "My favourite conditioner stopped working on my curls. Could it have been reformulated?",
+          "have": [],
+          "add": "Guide: Why your hair product stopped working: reformulation, buildup or your hair? (later: old vs new label side by side)",
+          "priority": "High",
+          "stage": "Middle"
+        },
+        {
+          "pain": "Can't tell if her hair needs protein or moisture",
+          "google": [
+            "protein or moisture natural hair",
+            "signs of protein overload",
+            "how to tell if hair needs protein"
+          ],
+          "ai": "How do I know if my natural hair needs protein or moisture?",
+          "have": [
+            {
+              "page": "/plans/moisture-and-protein/",
+              "note": "close: a plan, not the question"
+            }
+          ],
+          "add": "Guide: Protein or moisture? Read the answer in your last three wash days",
+          "priority": "High",
+          "stage": "Middle"
+        },
+        {
+          "pain": "Has buildup and doesn't know if it's the products or hard water",
+          "google": [
+            "hard water curly hair",
+            "chelating shampoo for natural hair",
+            "product buildup or hard water"
+          ],
+          "ai": "Is my curly hair buildup from my products or from hard water?",
+          "have": [
+            "/properties/chelating/",
+            {
+              "page": "thegoodcoil.com hard water quiz",
+              "note": "close"
+            }
+          ],
+          "add": "Guide: Buildup or hard water? What clarifying and chelating ingredients do",
+          "priority": "Medium",
+          "stage": "Middle"
+        },
+        {
+          "pain": "Starting out and doesn't know which products to try first",
+          "google": [
+            "natural hair routine for beginners 4c",
+            "wash day routine for 4c hair",
+            "curly hair routine products order"
+          ],
+          "ai": "What should a beginner wash-day routine for 4c hair look like?",
+          "have": [
+            {
+              "page": "/plans/",
+              "note": "close: plans by goal, not a beginner routine"
+            }
+          ],
+          "add": "Guide: Your first wash-day routine, product by product (what each one's ingredients do)",
+          "priority": "Medium",
+          "stage": "Middle"
+        },
+        {
+          "pain": "Tries products but forgets which one gave the good hair day",
+          "google": [
+            "how to figure out which hair products work",
+            "hair journal app",
+            "track hair products"
+          ],
+          "ai": "How can I figure out which hair products actually work for my curls?",
+          "have": [
+            {
+              "page": "itsjara.com/which-hair-products-work",
+              "note": "on JARA, not linked from the Library"
+            }
+          ],
+          "add": "Link, not a guide: a 'Which products work for you?' line on the scanner result and product pages that points to the JARA guide",
+          "priority": "Medium",
+          "stage": "Middle"
+        },
+        {
+          "pain": "Wants length but can't tell if her hair is growing or breaking",
+          "google": [
+            "how to retain length natural hair",
+            "is my hair growing or breaking",
+            "length retention tips 4c"
+          ],
+          "ai": "How do I keep length on 4c hair, and how can I tell if it's actually growing?",
+          "have": [
+            "/plans/mega-growth-and-retention/",
+            {
+              "page": "itsjara.com/how-to-track-length-retention",
+              "note": "on JARA"
+            }
+          ],
+          "add": "Covered",
+          "priority": "Check",
+          "stage": "Middle"
+        }
+      ]
+    },
+    {
+      "label": "JARA Pro",
+      "price": "$19 once",
+      "name": "The woman with a full shelf and no pattern",
+      "who": "Owns more products than she uses, has logged wash days, and wants to know what her best ones have in common.",
+      "moment": "A great wash day she can't repeat, or a shelf of half-used bottles and no idea which to rebuy.",
+      "give": "Insights from her own wash days: what her best days share, a winning recipe and real length numbers.",
+      "rows": [
+        {
+          "pain": "Gets a great wash day she can't repeat",
+          "google": [
+            "why are my wash days inconsistent",
+            "how to get the same curl results every time",
+            "good hair day one week bad the next"
+          ],
+          "ai": "Why do my curls look great one wash day and bad the next with the same products?",
+          "have": [],
+          "add": "Guide: Why your wash days are inconsistent (and how to repeat a good one)",
+          "priority": "High",
+          "stage": "Bottom"
+        },
+        {
+          "pain": "Doesn't know which products work well together",
+          "google": [
+            "what curly hair products work well together",
+            "product cocktail natural hair",
+            "leave in and gel combination"
+          ],
+          "ai": "Which curly hair products work well together, and how do I find my combination?",
+          "have": [],
+          "add": "Guide: Which products work together? Finding your winning combination",
+          "priority": "Medium",
+          "stage": "Bottom"
+        },
+        {
+          "pain": "Choosing between two similar products",
+          "google": [
+            "mielle vs shea moisture leave in",
+            "which conditioner is better for 4c hair",
+            "compare hair product ingredients"
+          ],
+          "ai": "Which is better for my curls, product A or product B? Compare their ingredients.",
+          "have": [
+            {
+              "page": "/label-decoder/ (compare)",
+              "note": "close: a tool, no pages for popular pairs"
+            }
+          ],
+          "add": "Comparison pages for the most-compared product pairs (built from the catalog)",
+          "priority": "Medium",
+          "stage": "Bottom"
+        },
+        {
+          "pain": "Spends too much on products she doesn't finish",
+          "google": [
+            "product junkie natural hair",
+            "too many hair products what to keep",
+            "stop buying hair products"
+          ],
+          "ai": "I'm a product junkie with too many curl products. How do I decide what to keep?",
+          "have": [],
+          "add": "Guide: Product junkie? A shelf check to decide what to keep",
+          "priority": "Medium",
+          "stage": "Bottom"
+        },
+        {
+          "pain": "Wants proof her routine is actually working over months",
+          "google": [
+            "is my hair routine working",
+            "how long to try a new hair product",
+            "measure hair growth at home"
+          ],
+          "ai": "How long should I try a new curly hair routine before deciding if it works?",
+          "have": [],
+          "add": "Guide: How long to give a new product (and how to know it's working)",
+          "priority": "Medium",
+          "stage": "Bottom"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    "Is there a step after JARA Pro, like a paid Shelf Audit? If so it becomes the bottom of the funnel and the 'product junkie' and 'what to keep' questions land on it.",
+    "Connect Search Console (and share PostHog referrers) so the 'proposed' searches get checked against real impressions before we rank the guides.",
+    "Name brands in guide titles ('dupe for Curlsmith', 'Mielle vs Shea Moisture')? Readers type them, and comparison pages pull strong intent.",
+    "Let me use your Chrome to ask ChatGPT, Perplexity, Gemini and Claude these questions, so we know where the Library is and isn't named today (skipped here: no browser).",
+    "Which three High guides first? My pick: how to tell if a product has protein, why your product stopped working, and how to read a hair product label."
+  ],
+  "page": "https://claude.ai/artifact/UzCCQpLdKVb2Cvba4DwK56"
+}

@@ -1,0 +1,421 @@
+{
+  "product": "The Good Coil Library",
+  "site": "https://library.thegoodcoil.com",
+  "updated": "2026-12-12",
+  "page": "https://claude.ai/artifact/UzCCQpLdKVb2Cvba4DwK56",
+  "stages": [
+    {
+      "stage": "top",
+      "name": "The Library, free",
+      "lands_on": "/ (Label Scanner) or the matching ingredient page"
+    },
+    {
+      "stage": "middle",
+      "name": "JARA free hair diary",
+      "lands_on": "itsjara.com"
+    },
+    {
+      "stage": "bottom",
+      "name": "JARA Pro, $19 once",
+      "lands_on": "itsjara.com (Pro)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "how-can-i-tell-if-a-hair-product-has-protein-in-it-my-low-po",
+      "stage": "top",
+      "tier": "The Library",
+      "pain": "Can't tell if a product has protein, and her hair doesn't like too much of it",
+      "ai_question": "How can I tell if a hair product has protein in it? My low porosity hair gets stiff with too much protein.",
+      "searches": [
+        "how to tell if a product has protein",
+        "protein free conditioner for low porosity hair",
+        "hydrolyzed protein names list"
+      ],
+      "searches_checked": false,
+      "have": [
+        "/properties/protein/",
+        "/ (Label Scanner)"
+      ],
+      "target": "Guide: How to tell if a hair product has protein (every name it hides under)",
+      "lands_on": "/ (Label Scanner) or the matching ingredient page",
+      "priority": "High",
+      "status": "gap",
+      "page_url": ""
+    },
+    {
+      "id": "how-do-i-read-the-ingredient-list-on-a-shampoo-or-conditione",
+      "stage": "top",
+      "tier": "The Library",
+      "pain": "Doesn't know how to read a label or what the order of ingredients means",
+      "ai_question": "How do I read the ingredient list on a shampoo or conditioner? What do the first few ingredients tell me?",
+      "searches": [
+        "how to read hair product ingredients",
+        "what do the first 5 ingredients mean hair",
+        "hair product label explained"
+      ],
+      "searches_checked": false,
+      "have": [
+        "/ (Label Scanner)"
+      ],
+      "target": "Guide: How to read a hair product label (what the first five ingredients tell you)",
+      "lands_on": "/ (Label Scanner) or the matching ingredient page",
+      "priority": "High",
+      "status": "gap",
+      "page_url": ""
+    },
+    {
+      "id": "is-dimethicone-bad-for-4c-hair",
+      "stage": "top",
+      "tier": "The Library",
+      "pain": "Wants to know if one specific ingredient is bad for curly or coily hair",
+      "ai_question": "Is dimethicone bad for 4c hair?",
+      "searches": [
+        "is dimethicone bad for curly hair",
+        "is cetearyl alcohol bad for hair",
+        "are sulfates bad for 4c hair"
+      ],
+      "searches_checked": false,
+      "have": [
+        "/dimethicone/",
+        "/cetearyl-alcohol/",
+        "/sodium-laureth-sulfate/"
+      ],
+      "target": "Page upgrade, not a guide: open the 20 most-searched ingredient pages with a direct 'Is it bad for curly hair?' answer in your no-verdict voice",
+      "lands_on": "/ (Label Scanner) or the matching ingredient page",
+      "priority": "High",
+      "status": "gap",
+      "page_url": ""
+    },
+    {
+      "id": "which-silicones-build-up-on-curly-hair-and-how-do-i-wash-the",
+      "stage": "top",
+      "tier": "The Library",
+      "pain": "Confused about which silicones build up and how to get them out",
+      "ai_question": "Which silicones build up on curly hair, and how do I wash them out?",
+      "searches": [
+        "water soluble silicones list",
+        "how to remove silicone buildup natural hair",
+        "which silicones are bad for curly hair"
+      ],
+      "searches_checked": false,
+      "have": [
+        "/properties/silicone/",
+        "/properties/clarifying/"
+      ],
+      "target": "Guide: Which silicones build up on curly hair, and how to wash them out",
+      "lands_on": "/ (Label Scanner) or the matching ingredient page",
+      "priority": "High",
+      "status": "gap",
+      "page_url": ""
+    },
+    {
+      "id": "my-sulfate-free-shampoo-still-makes-my-curls-feel-stripped-w",
+      "stage": "top",
+      "tier": "The Library",
+      "pain": "Bought sulfate-free and it still strips her hair",
+      "ai_question": "My sulfate-free shampoo still makes my curls feel stripped. Why?",
+      "searches": [
+        "sulfate free shampoo still drying",
+        "sodium c14-16 olefin sulfonate curly hair",
+        "gentle cleansers for natural hair"
+      ],
+      "searches_checked": false,
+      "have": [
+        "/sodium-c14-16-olefin-sulfonate/",
+        "/properties/mild-cleansing/"
+      ],
+      "target": "Guide: Sulfate-free isn't always gentle: the cleansers to look for on the label",
+      "lands_on": "/ (Label Scanner) or the matching ingredient page",
+      "priority": "Medium",
+      "status": "gap",
+      "page_url": ""
+    },
+    {
+      "id": "how-do-i-check-if-a-product-is-curly-girl-method-friendly",
+      "stage": "top",
+      "tier": "The Library",
+      "pain": "Wants to check a product against the Curly Girl Method without a pass/fail app",
+      "ai_question": "How do I check if a product is Curly Girl Method friendly?",
+      "searches": [
+        "is this product curly girl approved",
+        "cg approved checker",
+        "curly girl method ingredients to avoid"
+      ],
+      "searches_checked": false,
+      "have": [
+        "/ (scanner FAQ)"
+      ],
+      "target": "Guide: How to check a product for the Curly Girl Method yourself",
+      "lands_on": "/ (Label Scanner) or the matching ingredient page",
+      "priority": "Medium",
+      "status": "gap",
+      "page_url": ""
+    },
+    {
+      "id": "is-there-a-cheaper-dupe-for-my-curly-hair-conditioner-with-t",
+      "stage": "top",
+      "tier": "The Library",
+      "pain": "Wants a cheaper product with the same ingredients",
+      "ai_question": "Is there a cheaper dupe for my curly hair conditioner with the same ingredients?",
+      "searches": [
+        "dupe for curlsmith",
+        "cheaper alternative same ingredients hair",
+        "drugstore dupe for curly hair products"
+      ],
+      "searches_checked": false,
+      "have": [
+        "/dupes/cecred-hydrating-shampoo/"
+      ],
+      "target": "More dupe pages for the most-searched products (built from the catalog, not hand-written)",
+      "lands_on": "/ (Label Scanner) or the matching ingredient page",
+      "priority": "Medium",
+      "status": "gap",
+      "page_url": ""
+    },
+    {
+      "id": "which-ingredients-in-black-hair-products-should-i-be-careful",
+      "stage": "top",
+      "tier": "The Library",
+      "pain": "Worried about parabens and other ingredients flagged in Black hair products",
+      "ai_question": "Which ingredients in Black hair products should I be careful about?",
+      "searches": [
+        "are parabens bad for hair",
+        "toxic ingredients in black hair products",
+        "parabens phthalates hair products"
+      ],
+      "searches_checked": false,
+      "have": [
+        "/label-check/"
+      ],
+      "target": null,
+      "lands_on": "/ (Label Scanner) or the matching ingredient page",
+      "priority": "Check",
+      "status": "covered",
+      "page_url": ""
+    },
+    {
+      "id": "my-favourite-conditioner-stopped-working-on-my-curls-could-i",
+      "stage": "middle",
+      "tier": "JARA diary",
+      "pain": "A product that used to work suddenly doesn't, and she suspects a new formula",
+      "ai_question": "My favourite conditioner stopped working on my curls. Could it have been reformulated?",
+      "searches": [
+        "why did my hair product stop working",
+        "hair product reformulated new formula",
+        "did they change the formula"
+      ],
+      "searches_checked": false,
+      "have": [],
+      "target": "Guide: Why your hair product stopped working: reformulation, buildup or your hair? (later: old vs new label side by side)",
+      "lands_on": "itsjara.com",
+      "priority": "High",
+      "status": "gap",
+      "page_url": ""
+    },
+    {
+      "id": "how-do-i-know-if-my-natural-hair-needs-protein-or-moisture",
+      "stage": "middle",
+      "tier": "JARA diary",
+      "pain": "Can't tell if her hair needs protein or moisture",
+      "ai_question": "How do I know if my natural hair needs protein or moisture?",
+      "searches": [
+        "protein or moisture natural hair",
+        "signs of protein overload",
+        "how to tell if hair needs protein"
+      ],
+      "searches_checked": false,
+      "have": [
+        "/plans/moisture-and-protein/"
+      ],
+      "target": "Guide: Protein or moisture? Read the answer in your last three wash days",
+      "lands_on": "itsjara.com",
+      "priority": "High",
+      "status": "gap",
+      "page_url": ""
+    },
+    {
+      "id": "is-my-curly-hair-buildup-from-my-products-or-from-hard-water",
+      "stage": "middle",
+      "tier": "JARA diary",
+      "pain": "Has buildup and doesn't know if it's the products or hard water",
+      "ai_question": "Is my curly hair buildup from my products or from hard water?",
+      "searches": [
+        "hard water curly hair",
+        "chelating shampoo for natural hair",
+        "product buildup or hard water"
+      ],
+      "searches_checked": false,
+      "have": [
+        "/properties/chelating/",
+        "thegoodcoil.com hard water quiz"
+      ],
+      "target": "Guide: Buildup or hard water? What clarifying and chelating ingredients do",
+      "lands_on": "itsjara.com",
+      "priority": "Medium",
+      "status": "gap",
+      "page_url": ""
+    },
+    {
+      "id": "what-should-a-beginner-wash-day-routine-for-4c-hair-look-lik",
+      "stage": "middle",
+      "tier": "JARA diary",
+      "pain": "Starting out and doesn't know which products to try first",
+      "ai_question": "What should a beginner wash-day routine for 4c hair look like?",
+      "searches": [
+        "natural hair routine for beginners 4c",
+        "wash day routine for 4c hair",
+        "curly hair routine products order"
+      ],
+      "searches_checked": false,
+      "have": [
+        "/plans/"
+      ],
+      "target": "Guide: Your first wash-day routine, product by product (what each one's ingredients do)",
+      "lands_on": "itsjara.com",
+      "priority": "Medium",
+      "status": "gap",
+      "page_url": ""
+    },
+    {
+      "id": "how-can-i-figure-out-which-hair-products-actually-work-for-m",
+      "stage": "middle",
+      "tier": "JARA diary",
+      "pain": "Tries products but forgets which one gave the good hair day",
+      "ai_question": "How can I figure out which hair products actually work for my curls?",
+      "searches": [
+        "how to figure out which hair products work",
+        "hair journal app",
+        "track hair products"
+      ],
+      "searches_checked": false,
+      "have": [
+        "itsjara.com/which-hair-products-work"
+      ],
+      "target": "Link, not a guide: a 'Which products work for you?' line on the scanner result and product pages that points to the JARA guide",
+      "lands_on": "itsjara.com",
+      "priority": "Medium",
+      "status": "gap",
+      "page_url": ""
+    },
+    {
+      "id": "how-do-i-keep-length-on-4c-hair-and-how-can-i-tell-if-it-s-a",
+      "stage": "middle",
+      "tier": "JARA diary",
+      "pain": "Wants length but can't tell if her hair is growing or breaking",
+      "ai_question": "How do I keep length on 4c hair, and how can I tell if it's actually growing?",
+      "searches": [
+        "how to retain length natural hair",
+        "is my hair growing or breaking",
+        "length retention tips 4c"
+      ],
+      "searches_checked": false,
+      "have": [
+        "/plans/mega-growth-and-retention/",
+        "itsjara.com/how-to-track-length-retention"
+      ],
+      "target": null,
+      "lands_on": "itsjara.com",
+      "priority": "Check",
+      "status": "covered",
+      "page_url": ""
+    },
+    {
+      "id": "why-do-my-curls-look-great-one-wash-day-and-bad-the-next-wit",
+      "stage": "bottom",
+      "tier": "JARA Pro",
+      "pain": "Gets a great wash day she can't repeat",
+      "ai_question": "Why do my curls look great one wash day and bad the next with the same products?",
+      "searches": [
+        "why are my wash days inconsistent",
+        "how to get the same curl results every time",
+        "good hair day one week bad the next"
+      ],
+      "searches_checked": false,
+      "have": [],
+      "target": "Guide: Why your wash days are inconsistent (and how to repeat a good one)",
+      "lands_on": "itsjara.com (Pro)",
+      "priority": "High",
+      "status": "gap",
+      "page_url": ""
+    },
+    {
+      "id": "which-curly-hair-products-work-well-together-and-how-do-i-fi",
+      "stage": "bottom",
+      "tier": "JARA Pro",
+      "pain": "Doesn't know which products work well together",
+      "ai_question": "Which curly hair products work well together, and how do I find my combination?",
+      "searches": [
+        "what curly hair products work well together",
+        "product cocktail natural hair",
+        "leave in and gel combination"
+      ],
+      "searches_checked": false,
+      "have": [],
+      "target": "Guide: Which products work together? Finding your winning combination",
+      "lands_on": "itsjara.com (Pro)",
+      "priority": "Medium",
+      "status": "gap",
+      "page_url": ""
+    },
+    {
+      "id": "which-is-better-for-my-curls-product-a-or-product-b-compare-",
+      "stage": "bottom",
+      "tier": "JARA Pro",
+      "pain": "Choosing between two similar products",
+      "ai_question": "Which is better for my curls, product A or product B? Compare their ingredients.",
+      "searches": [
+        "mielle vs shea moisture leave in",
+        "which conditioner is better for 4c hair",
+        "compare hair product ingredients"
+      ],
+      "searches_checked": false,
+      "have": [
+        "/label-decoder/ (compare)"
+      ],
+      "target": "Comparison pages for the most-compared product pairs (built from the catalog)",
+      "lands_on": "itsjara.com (Pro)",
+      "priority": "Medium",
+      "status": "gap",
+      "page_url": ""
+    },
+    {
+      "id": "i-m-a-product-junkie-with-too-many-curl-products-how-do-i-de",
+      "stage": "bottom",
+      "tier": "JARA Pro",
+      "pain": "Spends too much on products she doesn't finish",
+      "ai_question": "I'm a product junkie with too many curl products. How do I decide what to keep?",
+      "searches": [
+        "product junkie natural hair",
+        "too many hair products what to keep",
+        "stop buying hair products"
+      ],
+      "searches_checked": false,
+      "have": [],
+      "target": "Guide: Product junkie? A shelf check to decide what to keep",
+      "lands_on": "itsjara.com (Pro)",
+      "priority": "Medium",
+      "status": "gap",
+      "page_url": ""
+    },
+    {
+      "id": "how-long-should-i-try-a-new-curly-hair-routine-before-decidi",
+      "stage": "bottom",
+      "tier": "JARA Pro",
+      "pain": "Wants proof her routine is actually working over months",
+      "ai_question": "How long should I try a new curly hair routine before deciding if it works?",
+      "searches": [
+        "is my hair routine working",
+        "how long to try a new hair product",
+        "measure hair growth at home"
+      ],
+      "searches_checked": false,
+      "have": [],
+      "target": "Guide: How long to give a new product (and how to know it's working)",
+      "lands_on": "itsjara.com (Pro)",
+      "priority": "Medium",
+      "status": "gap",
+      "page_url": ""
+    }
+  ]
+}
