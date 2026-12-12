@@ -130,6 +130,9 @@
           "t": "NaturallyCurly: moisturizers that contain protein",
           "u": "https://www.naturallycurly.com/?p=732458"
         }
+      ],
+      "tags": [
+        "protein"
       ]
     },
     {
@@ -235,6 +238,9 @@
           "t": "FDA: OTC drug and cosmetic ingredients listed separately",
           "u": "https://www.fda.gov/cosmetics/labeling/regulations/default.htm"
         }
+      ],
+      "tags": [
+        "*"
       ]
     },
     {
@@ -362,6 +368,9 @@
           "t": "Yahoo Life: how often to clarify curly hair",
           "u": "https://www.yahoo.com/lifestyle/clarifying-shampoo-205100665.html"
         }
+      ],
+      "tags": [
+        "silicone"
       ]
     },
     {
@@ -490,6 +499,9 @@
           "t": "CurlyNikki: how do I know if I'm protein sensitive?",
           "u": "https://www.curlynikki.com/how-do-i-know-if-im-protein-sensitive.html"
         }
+      ],
+      "tags": [
+        "protein"
       ]
     }
   ]

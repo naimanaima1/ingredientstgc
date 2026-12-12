@@ -203,6 +203,7 @@ a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
 .words li.hit .ig span.hl{background:var(--citrus);color:#432731;padding:1px 4px;margin:0 -4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .wh{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px;padding:0 4px 8px;font-size:13px;font-weight:800;color:var(--muted)}
 @media(max-width:600px){.words li{grid-template-columns:minmax(0,1fr);gap:4px}.wh{display:none}}
+.guide-link{margin-top:18px;font-weight:700}.guide-link a{color:var(--link)}
 .fine{font-size:13px;color:var(--muted);margin-top:28px;max-width:80ch;line-height:1.6}
 .toast{visibility:hidden;position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:14px 20px;font-weight:800;transition:transform .25s;z-index:5}
 .toast.on{visibility:visible;transform:translate(-50%,0)}
@@ -242,6 +243,7 @@ a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
   <h3 class="h3 r" id="words-h" tabindex="-1">Every ingredient, explained</h3>
   <div class="wh r" aria-hidden="true"><span>Ingredient and what it is</span><span>What it does</span></div>
   <ol class="words r" id="words"></ol>
+  <p class="r guide-link"><a href="/learn/how-to-read-a-hair-product-label/">How to read a hair product label →</a> · <a href="/learn/">All hair label guides</a></p>
   <div class="end r">
    <label class="btn snap" for="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan another label</label>
    <button class="lk" type="button" id="end-find">Find a product</button>
@@ -291,6 +293,8 @@ const MAIN = [['humectant','Water binders',['humectant']],['oilbutter','Oils & b
 CAT.heat = { k: 'heat', n: 'Heat protectants', f: 'basics', d: 'Tagged in the Library as used in products that go on before heat styling.', i: 999 };
 const FAMD = k => (E.fams.find(f => f[0] === k) || [])[2] || '';
 const famCats = k => E.cats.filter(c => c[2] === k).map(c => c[0]);
+// The guide behind each answer (content/learn.json). Absolute paths: the scanner lives on / and /scan/.
+const GUIDE = { protein: ['/learn/how-to-tell-if-a-hair-product-has-protein/', 'How to tell if a product has protein'], silicone: ['/learn/which-silicones-build-up-on-curly-hair/', 'Which silicones build up, and how to wash them out'] };
 const MORE = [['slip','Slip & conditioning',['quat','fatty','silicone','cond'],FAMD('slip')],['texture','Hold & texture',famCats('texture'),FAMD('texture')],
  ['uvheat','UV & heat protection',['uv','heat'],'UV filters absorb sunlight to protect the product or the hair. Heat protectants are ingredients the Library tags as used before heat styling.'],
  ['lipid','Ceramides',['lipid']],['bond','Bond builders',['bond']],['amino','Amino acids & peptides',['amino','peptide']],
@@ -422,7 +426,7 @@ function decode(text, how) {
     const who = hits.map(x => `${esc(x.t)}<i>#${x.n}${x.n <= 6 ? ' · near the top' : ''}${tag(x)}</i>`).join(', ');
     const notes = hits.map(note).filter(Boolean);
     const libs = hits.filter(x => x.lib).map(x => `<p><a href="https://library.thegoodcoil.com/${esc(x.lib[0])}/">${esc(x.t)}</a>: ${esc(x.lib[1])}</p>`).join('');
-    return `<li class="chk yes" id="c-${key}"><button type="button" aria-expanded="false" data-k="${key}"><span class="cn">${esc(name)}</span><span class="mk">Yes${hits.length > 1 ? ' · ' + hits.length : ''}</span><span class="who">${who}</span><span class="chev">What is it?</span></button><div class="more" hidden><p>${esc(desc || CAT[cats[0]].d)}</p>${[...new Set(notes)].map(n => `<p class="eu">EU: ${esc(n)}</p>`).join('')}${libs}</div></li>`;
+    return `<li class="chk yes" id="c-${key}"><button type="button" aria-expanded="false" data-k="${key}"><span class="cn">${esc(name)}</span><span class="mk">Yes${hits.length > 1 ? ' · ' + hits.length : ''}</span><span class="who">${who}</span><span class="chev">What is it?</span></button><div class="more" hidden><p>${esc(desc || CAT[cats[0]].d)}</p>${GUIDE[key] ? `<p><a href="${GUIDE[key][0]}">Read: ${esc(GUIDE[key][1])} →</a></p>` : ''}${[...new Set(notes)].map(n => `<p class="eu">EU: ${esc(n)}</p>`).join('')}${libs}</div></li>`;
   };
   $('sc-list').innerHTML = MORE.map(c => row(c[0], c[1], c[2], c[3])).join('');
   $('tiles').innerHTML = MAIN.map(c => {

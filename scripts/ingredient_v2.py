@@ -15,6 +15,7 @@ Delete this file and its lines in build.py when the preview is done.
 """
 import json
 import build as B
+import learn
 
 e = B.e
 
@@ -193,6 +194,7 @@ def page(g, draft=''):
 
     mytags = set(g['_tags'])
     related = [i for i in B.ing if i is not g and (set(i['_tags']) & mytags if mytags else i.get('category') == g.get('category'))]
+    S.append(learn.box(g['_tags'], r))  # the hair label guides for this ingredient (scripts/learn.py)
     if related:
         rel = ''.join(f'<a href="{r}{i["_slug"]}/">{e(i["_short"])}</a>' for i in related)
         what = g['_tags'][0] if g['_tags'] else (g.get('category') or 'like it')

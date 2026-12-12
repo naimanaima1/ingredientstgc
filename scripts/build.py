@@ -697,13 +697,15 @@ def property_pages():
   {fam_html}
   <ul class="prop-list">{rows}</ul>'''
     write('properties/index.html', shell('../', 'Ingredients by property · The Good Coil Library', 'Hair-care ingredients grouped by what they do: humectants, oils and butters, proteins, film-formers and more.', body, 'properties/', 'props'))
+    import learn  # the hair label guides each property page points to
     for t in tags:
         members = sorted([i for i in ing if t in i['_tags']], key=lambda i: i['_title'].lower())
         items = ''.join(f'''<li><a href="../../{i['_slug']}/"><b>{e(i['_title'])}</b><span>{e(i.get('category', ''))}</span></a></li>''' for i in members)
         body = f'''  <a class="crumb" href="../">← All properties</a>
   <section class="page-head"><span class="eyebrow"><span class="little-dot"></span>Property</span><h1>{e(t.capitalize())}</h1><p>{e(PROPS.get(t, ''))}</p></section>
   <p class="count-line">{len(members)} ingredients</p>
-  <ul class="ing-list">{items}</ul>'''
+  <ul class="ing-list">{items}</ul>
+{learn.box([t], '../../', 'Guides on ' + t)}'''
         write(f'properties/{prop_slug(t)}/index.html', shell('../../', f'{t.capitalize()} ingredients in hair care · The Good Coil Library', PROPS.get(t) or f'{len(members)} hair-care ingredients tagged {t}, each with what it does, how it shows up on labels and which products use it.', body, f'properties/{prop_slug(t)}/', 'props'))
     return tags
 

@@ -113,8 +113,37 @@ def hub(d):
     return B.shell(r, h['seo_title'], h['desc'], body, 'learn/', 'learn')
 
 
+_D = None
+def guides():
+    global _D
+    if _D is None:
+        _D = json.load(open(SRC, encoding='utf-8'))
+    return _D['guides']
+
+
+def for_tags(tags):
+    """The guides for a page with these property tags: the ones tagged to them, else the '*' guide (reading a label)."""
+    tags = {t.lower() for t in tags}
+    hit = [g for g in guides() if tags & set(g['tags'])]
+    return hit or [g for g in guides() if '*' in g['tags']]
+
+
+def box(tags, r, heading='Guides for this'):
+    """A short "read next" block for ingredient and property pages. Internal links only."""
+    picks = for_tags(tags)
+    if any('*' in g['tags'] for g in picks):
+        heading = 'Read next'  # no guide for this topic yet: the general one
+    items = ''.join(f'<li><a href="{r}learn/{g["slug"]}/">{e(g["title"])}</a></li>' for g in picks)
+    return (f'<section class="iv2-sec lg-next"><h2>{e(heading)}</h2><ul>{items}</ul>'
+            f'<p><a href="{r}learn/">All hair label guides</a></p></section>')
+
+
 def build():
     d = json.load(open(SRC, encoding='utf-8'))
+    for g in d['guides']:  # every guide is reachable: its tags are '*' or a property that has a page
+        for t in g['tags']:
+            assert t == '*' or B.prop_slug(t) in B.PROP_PAGES, f'learn.json: guide {g["slug"]} tag {t!r} has no property page'
+    assert any('*' in g['tags'] for g in d['guides']), "learn.json: one guide needs tag '*' for pages no other guide fits"
     B.write('learn/index.html', hub(d))
     for g in d['guides']:
         B.write(f'learn/{g["slug"]}/index.html', page(g, d['guides']))
