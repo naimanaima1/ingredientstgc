@@ -3,6 +3,8 @@
 **A free ingredient library for curly and coily hair.**
 Live at **[library.thegoodcoil.com](https://library.thegoodcoil.com)**
 
+![The Good Coil Library: a sample label highlights each ingredient, then the decoder shows what the label has](docs/demo.gif)
+
 Snap or paste a product label and see what each ingredient is and what it does, in plain words. Descriptions, not verdicts: every head of hair is different.
 
 ## What's on the site
