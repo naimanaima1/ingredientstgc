@@ -1,6 +1,25 @@
 # The Good Coil Library
 
-Source for **library.thegoodcoil.com**: a library of hair-care ingredients, each described by what it is and what it does. It's part of [The Good Coil](https://thegoodcoil.com) and feeds [JARA](https://itsjara.com).
+**A free ingredient library for curly and coily hair.**
+Live at **[library.thegoodcoil.com](https://library.thegoodcoil.com)**
+
+Snap or paste a product label and see what each ingredient is and what it does, in plain words. Descriptions, not verdicts: every head of hair is different.
+
+## What's on the site
+
+- **Label Scanner:** snap a label and see protein, ceramides, silicones and sulfates at a glance.
+- **Label Decoder:** paste any ingredient list, or compare two or three labels side by side.
+- **200+ ingredient pages and 250+ product pages**, with each label read and sorted.
+- **Hair plans:** step-by-step routines for edges, growth and retention, and moisture and protein balance.
+- **Dupe pages:** the closest matches in the catalog for much-searched products.
+
+## How it's built
+
+No framework, no database and no server. A Python script (standard library only) builds every page from two Google Sheets. A GitHub Action rebuilds the site every night and publishes it to GitHub Pages. [JARA](https://itsjara.com), the hair journal from the same maker, copies the ingredient data each night.
+
+---
+
+*Everything below is for maintaining the site.*
 
 ## How it works
 
