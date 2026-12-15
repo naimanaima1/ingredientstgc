@@ -5,3 +5,4 @@ __pycache__/
 !data/programs.csv
 !data/program-steps.csv
 !data/groups.csv
+stash-review.csv
