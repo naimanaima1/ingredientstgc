@@ -820,6 +820,9 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(os.path.join(OUT, 'assets'))
     shutil.copy(os.path.join(ROOT, 'src', 'site.css'), os.path.join(OUT, 'assets', 'site.css'))
+    google_verification = os.path.join(ROOT, 'google421d4dd997781b92.html')
+    if os.path.exists(google_verification):
+        shutil.copy(google_verification, os.path.join(OUT, 'google421d4dd997781b92.html'))
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     counts = {i['id']: ingredient_page(i) for i in ing}
     index_page(counts)
